@@ -6,3 +6,10 @@
 - Added title, controls, pause, restart, return, exit and screenshot capture.
 - Added replay tests, screenshots, local macOS packaging, release preset and documentation.
 - Corrected parallax drift and preserved the bundled engine signature.
+
+# 0.2.0 • Phase 2
+
+- Added J and left click, buffered three-stage ground attacks, direction lock and recovery.
+- Added editable attack resources, hit detection, reusable damage handling and spring-mounted dummy.
+- Added procedural sword poses, trails, impact effects, health and combo indicators.
+- Added the Sword Yard, title selection, contact captures, automated combat checks and independent macOS development packaging.

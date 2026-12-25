@@ -1,7 +1,7 @@
 config_version=5
 [application]
 config/name="BlackBloom"
-config/version="0.1.0"
+config/version="0.2.0"
 run/main_scene="res://scenes/main/title.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/use_custom_user_dir=true
@@ -18,6 +18,8 @@ common/physics_ticks_per_second=60
 [layer_names]
 2d_physics/layer_1="Terrain"
 2d_physics/layer_2="Player"
+2d_physics/layer_3="Sword"
+2d_physics/layer_4="Hurtbox"
 [input]
 move_left={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":65),Object(InputEventKey,"keycode":4194319)]}
 move_right={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":68),Object(InputEventKey,"keycode":4194321)]}
@@ -25,3 +27,4 @@ jump={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":32)]}
 pause={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":4194305)]}
 restart={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":82)]}
 interact={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":69)]}
+attack={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":74),Object(InputEventMouseButton,"button_index":1)]}

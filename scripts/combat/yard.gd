@@ -1,0 +1,54 @@
+extends StaticBody2D
+
+@onready var combat := $Arulvendan/CombatController
+
+func _physics_process(_delta: float) -> void:
+	queue_redraw()
+
+func _draw() -> void:
+	var ink := Color("0b1725")
+	var gold := Color("ffd087")
+	var font := ThemeDB.fallback_font
+	for x in [240,1004]:
+		draw_rect(Rect2(x,135,36,330),ink)
+		for y in [182,410,440]:
+			draw_rect(Rect2(x-4,y,44,7),gold)
+	draw_rect(Rect2(240,464,800,130),ink)
+	for i in 20:
+		draw_rect(Rect2(240+i*40,464,39,13),Color("285050"))
+	draw_line(Vector2(240,464),Vector2(1040,464),gold,2)
+	draw_rect(Rect2(450,154,380,54),ink)
+	draw_string(font,Vector2(450,178),"T H E   S W O R D   Y A R D",HORIZONTAL_ALIGNMENT_CENTER,380,15,gold)
+	draw_string(font,Vector2(450,197),"J  or  Left click   •   Chain three strikes      R   •   Reset",HORIZONTAL_ALIGNMENT_CENTER,380,11)
+	for index in 3:
+		var x := 460+index*122
+		var active: bool = combat.stage == index+1
+		draw_rect(Rect2(x,503,116,29),Color("763833") if active else Color("19313a"))
+		draw_string(font,Vector2(x,522),["I   Quick","II   Reverse","III   Finisher"][index],HORIZONTAL_ALIGNMENT_CENTER,116,13,gold)
+		if active:
+			draw_rect(Rect2(x,532,116*combat.elapsed/combat.strikes[index].duration(),3),gold)
+	var hint := "Tap again during each of the first two swings"
+	if $Dummy/Hurtbox.health == 0:
+		hint = "Training complete    •    R to reset"
+	elif combat.queued:
+		hint = "Next strike queued"
+	draw_string(font,Vector2(440,556),hint,HORIZONTAL_ALIGNMENT_CENTER,400,11)
+
+# Opt-in viewport captures for reviewing each contact pose.
+var capture_hits := false
+
+func _ready() -> void:
+	$Dummy/Hurtbox.damage_received.connect(_on_hit)
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.keycode == KEY_F8 and event.pressed and not event.echo:
+		capture_hits = not capture_hits
+
+func _on_hit(_amount: int, _direction: float, _source: Vector2, _impulse: float) -> void:
+	if not capture_hits:
+		return
+	var index: int = combat.stage
+	var midpoint: float = combat.strikes[index-1].active * 0.5
+	await get_tree().create_timer(midpoint,false,true).timeout
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("user://Strike%d.png" % index)

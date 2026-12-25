@@ -1,5 +1,22 @@
 # Black Bloom • The Last Bloom
 
+## Phase 2 • Sword combat • 0.2.0
+
+Launch builds/BlackBloomCombat.app or import project.godot in Godot 4.8 stable and press F5. Select Combat Test. Tap J or left click three times, roughly 0.3 seconds apart. The dummy should show 66 HP. R resets the yard. Movement Test opens the original forest trail.
+
+![Finishing strike](docs/Strike3.png)
+
+See docs/combat-system.md and docs/testing-report.md. The verification commands below still apply. Add `"$GODOT" --headless --fixed-fps 60 --script tests/combat.gd`. The current packager builds BlackBloomCombat.app and preserves BlackBloomLocal.app. Use the following commands for a release after installing the Godot 4.8 stable templates.
+
+```sh
+cd /Users/yogeshwarsakthi/Downloads/bb/BlackBloom
+GODOT="$HOME/Downloads/Godot.app/Contents/MacOS/Godot"
+"$GODOT" --headless --export-release macOS builds/BlackBloomCombatRelease.app
+open builds/BlackBloomCombatRelease.app
+```
+
+## Phase 1 archive • original build and setup
+
 Phase 1, version 0.1.0. Guide Arulvendan from the Chera village forest to the hanging lamp. Cross the first ledge, drop into the basin and jump up four steps. The lamp marks the end of this movement prototype. There is no combat or progression.
 
 ![Trail](docs/ForestTrail.png)

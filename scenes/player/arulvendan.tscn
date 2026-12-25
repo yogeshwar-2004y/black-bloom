@@ -1,6 +1,26 @@
 [gd_scene format=3]
 [ext_resource type="Script" path="res://scripts/player/arulvendan.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/player/figure.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/player/combat_controller.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/combat/attack_hitbox.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/combat/combat_data.gd" id="5"]
+[sub_resource type="Resource" id="quick"]
+script = ExtResource("5")
+[sub_resource type="Resource" id="reverse"]
+script = ExtResource("5")
+startup = 0.09
+recovery = 0.20
+damage = 10
+impulse = 180.0
+[sub_resource type="Resource" id="finish"]
+script = ExtResource("5")
+startup = 0.15
+active = 0.16
+recovery = 0.30
+damage = 16
+impulse = 330.0
+[sub_resource type="RectangleShape2D" id="blade"]
+size = Vector2(52,30)
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(28, 72)
 [node name="Arulvendan" type="CharacterBody2D"]
@@ -12,3 +32,15 @@ shape = SubResource("body")
 [node name="Figure" type="Node2D" parent="."]
 script = ExtResource("2")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Figure"]
+[node name="CombatController" type="Node2D" parent="."]
+script = ExtResource("3")
+strikes = Array[ExtResource("5")]([SubResource("quick"), SubResource("reverse"), SubResource("finish")])
+[node name="AttackHitbox" type="Area2D" parent="CombatController"]
+collision_layer = 4
+collision_mask = 8
+monitoring = false
+monitorable = false
+script = ExtResource("4")
+[node name="Shape" type="CollisionShape2D" parent="CombatController/AttackHitbox"]
+shape = SubResource("blade")
+disabled = true

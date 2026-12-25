@@ -8,14 +8,17 @@ signal state_changed(state: State)
 @export var braking := 2600.0
 @export var gravity := 1450.0
 @export var jump_velocity := -540.0
+@onready var combat := $CombatController
 var state := State.IDLE
 
 func _physics_process(delta: float) -> void:
 	var axis := Input.get_axis("move_left", "move_right")
-	velocity.x = move_toward(velocity.x, axis * speed, delta * (braking if axis == 0 else acceleration))
-	if axis:
-		$Figure.scale.x = signf(axis)
-	if is_on_floor() and Input.is_action_just_pressed("jump"):
+	combat.advance(delta,axis)
+	var target: float = axis * speed * (combat.move_scale if combat.stage else 1.0)
+	velocity.x = move_toward(velocity.x, target, delta * (braking if axis == 0 else acceleration))
+	if axis and not combat.stage:
+		$Figure.scale = Vector2(signf(axis),1)
+	if not combat.stage and is_on_floor() and Input.is_action_just_pressed("jump"):
 		velocity.y = jump_velocity
 	elif not is_on_floor():
 		velocity.y += gravity * delta
@@ -26,3 +29,5 @@ func _physics_process(delta: float) -> void:
 	if next != state:
 		state = next
 		state_changed.emit(state)
+	if combat.stage and not is_on_floor():
+		combat.cancel()

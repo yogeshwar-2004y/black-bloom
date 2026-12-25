@@ -25,11 +25,12 @@ func _ready() -> void:
 		_button(panel,"Restart Level",_restart)
 		_button(panel,"Main Menu",_title)
 	else:
-		_button(panel,"New Game",_start)
+		_button(panel,"Movement Test",_start)
+		_button(panel,"Combat Test",_combat)
 		_button(panel,"Controls",_controls)
 		_button(panel,"Exit",get_tree().quit)
 		_label(controls,"Controls",46,gold)
-		_label(controls,"A / D   or   ← / →     Move\nSpace     Jump\nEsc     Pause or resume\nR     Restart level\nE     Interact (reserved)",23,ivory)
+		_label(controls,"A / D   or   ← / →     Move\nSpace     Jump\nJ / Left click     Sword combo\nEsc     Pause or resume\nR     Restart level\nE     Interact (reserved)",23,ivory)
 		_button(controls,"Back",_controls)
 	controls.hide()
 	visible = not in_game
@@ -76,7 +77,7 @@ func _controls() -> void:
 	if controls.visible:
 		controls.get_child(-1).grab_focus()
 	else:
-		panel.get_child(4).grab_focus()
+		panel.get_child(5).grab_focus()
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
@@ -92,6 +93,9 @@ func _toggle() -> void:
 	get_tree().paused = visible
 	if visible:
 		panel.get_child(3).grab_focus()
+
+func _combat() -> void:
+	get_tree().change_scene_to_file("res://scenes/levels/phase_2_combat_test.tscn")
 
 func _start() -> void:
 	get_tree().change_scene_to_file("res://scenes/levels/phase_1_test_level.tscn")

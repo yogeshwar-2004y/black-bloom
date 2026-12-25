@@ -30,3 +30,28 @@ Manual checks on Apple M2 using OpenGL Compatibility included restart, run, jump
 ## Fixes and limitations
 
 Fixed a test variable inference error with an explicit boolean. The first graphical run lost foreground trees near the end. Replaced automatic parallax inside CanvasLayer with explicit camera offsets and confirmed tree coverage at the gate. Copying the bare engine executable failed macOS signature validation. Preserving the complete Godot application inside the wrapper resolved launch. The template release failed for lack of macos.zip. Export-pack succeeded and the bundled pack matched the generated file byte for byte. Headless runs reported system CA lookup errors and used built-in certificates. The graphical game log showed no script errors.
+
+## Phase 2 • Godot 4.8 stable on macOS
+
+Headless editor scan and arena launch succeeded. Ran tests/combat.gd and tests/trail.gd at fixed 30, 60 and 120 render FPS with 60 Hz physics. All six final processes returned zero. The environment's pre-existing CA lookup warning persisted. No gameplay errors were logged. The following observations are from the 60 FPS run and the local application.
+
+| Cases | Expected and observed | Result |
+|---|---|---|
+| C01–02 | J began stage 1 and changed the blade angle | Pass |
+| C03–05 | Disabled on startup, enabled at 0.117 s, disabled at 0.267 s | Pass |
+| C06–08 | Right hit left 92 HP, distant strike left HP unchanged | Pass |
+| C09–10 | Left hit displaced target left. Holding J produced one stage and one hit | Pass |
+| C11–13 | Recorded stages 1, 2, 3 in order despite extra presses | Pass |
+| C14–15 | Late tap expired, buffered tap queued at window opening, very early tap expired | Pass |
+| C16 | Full chain left 66 HP from 100 | Pass |
+| C17–18 | Flash and 8 damage, right displacement 2.11 px at sample, finisher peak 5.91 px | Pass |
+| C19–21 | Mouse restarted attack after recovery. Movement reached 280 px/s and jump had negative vertical velocity | Pass |
+| C22 | Walking off the trail ledge cleared controller and pose. Airborne press ignored | Pass |
+| C23–25 | Title opened yard, R reset to 100, returning to title freed controller | Pass |
+| C26 | 45 consecutive swing starts, health stopped at zero, no stuck state or physics errors. No obvious stalls in interactive play | Pass |
+
+R01–R10 all passed. The original trail test retained all assertions, with one extra Down and Up to cross the new menu entry. Title and trail loaded, both directions and braking worked, jump reached −515.83 px/s at sample, landings included the basin at y 639.93 and all four stairs. Wall stops were x 753.99 and 3569.99. Camera maximum sampled step was 7.33 px. Four movement clips, pause, resume, both restart paths and return passed.
+
+Manual verification used Finder to open BlackBloomCombat.app independently. Selected Combat Test, observed 100 HP, a two-hit sequence leaving 82 HP, the depleted display, reset and a full sequence leaving 66 HP. Strike1.png, Strike2.png and Strike3.png show contacts. Fixed FPS runs test deterministic behavior, not hardware throughput.
+
+Two test assumptions were corrected. The spring was already returning when a velocity assertion sampled it, so the test now measures maximum displacement across contact. A press two ticks after starting was inside buffer range. A one-tick press verified expiry while the later valid press still queued. The normal macOS export failed due to missing macos.zip. The local bundled game pack matched combat.pck byte for byte.

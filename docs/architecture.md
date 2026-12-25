@@ -9,3 +9,7 @@ At 60 physics ticks per second the controller accelerates toward the input targe
 The level owns a bounded 3584 × 864 Camera2D targeting the player with a 150 px upward offset and smoothing speed 7. The forest uses three screen-space layers offset by fractions of camera displacement, plus a static sky and animated fireflies.
 
 Scenes compose nodes. Scripts separate player, camera, terrain, forest and UI behavior. Assets and resources reserve locations for future artwork and data. Tests hold the input replay and macOS packager. Builds are local outputs. Docs include screenshots and test evidence.
+
+## Phase 2
+
+Combat Test opens scenes/levels/phase_2_combat_test.tscn. This bounded yard uses a fixed camera, the existing forest and pause scenes, a reusable player and scenes/combat/training_dummy.tscn. Movement Test still opens the original, unmodified trail. The player calls CombatController before moving and cancels an active strike on losing the floor. Figure pauses its locomotion clip until combat releases it. See combat-system.md for the physics and signal contracts.

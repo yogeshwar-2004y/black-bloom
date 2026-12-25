@@ -41,10 +41,12 @@ func run() -> void:
 	check("T01",current_scene.name=="Title")
 	await photo("title")
 	await tap(KEY_DOWN)
+	await tap(KEY_DOWN)
 	await tap(KEY_ENTER)
 	var shown: bool = current_scene.controls.visible
 	await tap(KEY_ESCAPE)
 	check("T02",shown and current_scene.panel.visible)
+	await tap(KEY_UP)
 	await tap(KEY_UP)
 	await tap(KEY_ENTER)
 	await ticks(6)
