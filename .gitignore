@@ -1,0 +1,6 @@
+.godot/
+.DS_Store
+builds/*
+!builds/README.md
+export_credentials.cfg
+!builds/.gdignore

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/ui/menu.gd" id="1"]
+[node name="Pause" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1")
+in_game = true

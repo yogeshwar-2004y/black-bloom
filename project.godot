@@ -1,0 +1,27 @@
+config_version=5
+[application]
+config/name="BlackBloom"
+config/version="0.1.0"
+run/main_scene="res://scenes/main/title.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+config/use_custom_user_dir=true
+config/custom_user_dir_name="BlackBloom"
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+[physics]
+common/physics_ticks_per_second=60
+[layer_names]
+2d_physics/layer_1="Terrain"
+2d_physics/layer_2="Player"
+[input]
+move_left={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":65),Object(InputEventKey,"keycode":4194319)]}
+move_right={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":68),Object(InputEventKey,"keycode":4194321)]}
+jump={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":32)]}
+pause={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":4194305)]}
+restart={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":82)]}
+interact={"deadzone":0.5,"events":[Object(InputEventKey,"keycode":69)]}

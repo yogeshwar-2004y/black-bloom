@@ -1,0 +1,24 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/player/arulvendan.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/camera/follow.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/managers/terrain.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/environment/forest.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause.tscn" id="5"]
+[node name="ForestTrail" type="Node2D"]
+[node name="Forest" parent="." instance=ExtResource("4")]
+[node name="Terrain" type="StaticBody2D" parent="."]
+script = ExtResource("3")
+[node name="Arulvendan" parent="." instance=ExtResource("1")]
+position = Vector2(240,544)
+[node name="Follow" type="Camera2D" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("2")
+target = NodePath("../Arulvendan")
+limit_left = 0
+limit_top = 0
+limit_right = 3584
+limit_bottom = 864
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+limit_smoothed = true
+process_callback = 0
+[node name="Pause" parent="." instance=ExtResource("5")]

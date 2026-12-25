@@ -1,0 +1,5 @@
+# Black Bloom 0.1.0 • macOS local build
+
+Double-click BlackBloomLocal.app in Finder. Press Return to start. Use Escape to return to the menu, then Exit. The standalone bundle contains a full copy of Godot 4.8 stable and Resources/game.pck. Keep the bundle intact. The adjacent game.pck is a duplicate for inspection. No separate Godot installation is needed to play this bundle.
+
+This local debug build is unsigned at the wrapper level and intended for this Mac. It is larger than a template export. Rebuild with tests/package_local.sh following the root README. The template release would be named BlackBloom.app.
