@@ -3,18 +3,24 @@ extends CanvasLayer
 @export var in_game := false
 var panel := VBoxContainer.new()
 var controls := VBoxContainer.new()
+var footer := Label.new()
+var bindings := Label.new()
+var settings: Button
+var held := 0
+var repeat_after := 0.0
+var disconnected := false
 var ivory := Color("fff0cd")
 var gold := Color("ffc574")
 
 func _ready() -> void:
 	var shade := ColorRect.new()
 	shade.size = Vector2(1280,720)
-	shade.color = Color("071322aa" if in_game else "07132244")
+	shade.color = Color("071322aa" if in_game else "07132255")
 	add_child(shade)
 	for box in [panel,controls]:
 		add_child(box)
-		box.position = Vector2(360 if in_game else 66,136)
-		box.custom_minimum_size = Vector2(560,448)
+		box.position = Vector2(360 if in_game else 66,60)
+		box.custom_minimum_size = Vector2(560,574)
 		box.alignment = BoxContainer.ALIGNMENT_CENTER
 		box.add_theme_constant_override("separation",12)
 	_label(panel,"B L A C K   B L O O M" if in_game else "T H E   L A S T   B L O O M",17,gold)
@@ -27,12 +33,33 @@ func _ready() -> void:
 	else:
 		_button(panel,"Movement Test",_start)
 		_button(panel,"Combat Test",_combat)
-		_button(panel,"Controls",_controls)
+	_button(panel,"Input Settings",_controls)
+	settings = panel.get_child(-1)
+	if not in_game:
 		_button(panel,"Exit",get_tree().quit)
-		_label(controls,"Controls",46,gold)
-		_label(controls,"A / D   or   ← / →     Move\nSpace     Jump\nJ / Left click     Sword combo\nEsc     Pause or resume\nR     Restart level\nE     Interact (reserved)",23,ivory)
-		_button(controls,"Back",_controls)
+	_label(controls,"Input Settings",40,gold)
+	bindings.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	bindings.add_theme_font_size_override("font_size",19)
+	controls.add_child(bindings)
+	for callback in [_swap,_keys,_zone,_rumble,_defaults,_controls]:
+		_button(controls,"",callback)
+		controls.get_child(-1).custom_minimum_size = Vector2(374,43)
+	footer.position = Vector2(0,656)
+	footer.size = Vector2(1280,44)
+	footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	footer.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	footer.add_theme_font_size_override("font_size",19)
+	footer.add_theme_color_override("font_color",ivory)
+	var band := ColorRect.new()
+	band.position = footer.position
+	band.size = footer.size
+	band.color = Color("071322de")
+	add_child(band)
+	add_child(footer)
+	Controls.changed.connect(_refresh)
+	Controls.lost_pad.connect(_lost)
 	controls.hide()
+	_refresh()
 	visible = not in_game
 	if visible:
 		panel.get_child(3).grab_focus()
@@ -64,10 +91,12 @@ func _button(box: VBoxContainer, caption: String, callback: Callable) -> void:
 		var style := StyleBoxFlat.new()
 		style.bg_color = Color("0a1929ed" if mode=="normal" else "214049")
 		style.border_color = Color("457072") if mode=="normal" else gold
-		style.set_border_width_all(1)
+		style.set_border_width_all(3 if mode=="focus" else 1)
 		style.set_corner_radius_all(5)
 		b.add_theme_stylebox_override(mode,style)
-	b.mouse_entered.connect(b.grab_focus)
+	b.mouse_entered.connect(func():
+		if Controls.device < 0:
+			b.grab_focus())
 	b.pressed.connect(callback)
 	box.add_child(b)
 
@@ -75,20 +104,108 @@ func _controls() -> void:
 	controls.visible = not controls.visible
 	panel.visible = not controls.visible
 	if controls.visible:
-		controls.get_child(-1).grab_focus()
+		controls.get_child(2).grab_focus()
 	else:
-		panel.get_child(5).grab_focus()
+		settings.grab_focus()
+	_refresh()
+
+func _refresh() -> void:
+	if Controls.device >= 0:
+		disconnected = false
+	var back := "Back" if controls.visible else ("Resume" if in_game else "Focus Exit")
+	footer.text = "%s     •     %s   Navigate       %s   Select       %s   %s" % [
+		"Controller disconnected" if disconnected else Controls.family,Controls.label("navigate"),Controls.label("confirm"),Controls.label("cancel"),back]
+	bindings.text = "%s   Move     •     %s   Jump     •     %s   Attack\n%s   Pause     •     %s\n%s   Dodge and %s   Interact (reserved)" % [
+		Controls.label("move"),Controls.label("jump"),Controls.label("attack"),Controls.label("pause"),Controls.label("restart") if Controls.device>=0 else "R   Restart",Controls.label("dodge"),Controls.label("interact")]
+	controls.get_child(2).text = "Gamepad   ·   "+("Swap jump / attack" if Controls.swapped else "Standard")
+	controls.get_child(3).text = "Keyboard   ·   "+("W / K" if Controls.alternate_keys else "Space / J")
+	controls.get_child(4).text = "Stick dead zone   ·   %d%%" % roundi(Controls.ZONES[Controls.zone]*100)
+	controls.get_child(5).text = "Vibration   ·   "+("On" if Controls.vibration else "Off")
+	controls.get_child(6).text = "Restore defaults"
+	controls.get_child(7).text = "Back"
+
+func _swap() -> void:
+	Controls.swapped = not Controls.swapped
+	Controls.save()
+
+func _keys() -> void:
+	Controls.alternate_keys = not Controls.alternate_keys
+	Controls.save()
+
+func _zone() -> void:
+	Controls.zone = (Controls.zone+1)%Controls.ZONES.size()
+	Controls.save()
+
+func _rumble() -> void:
+	Controls.vibration = not Controls.vibration
+	Controls.save()
+	Controls.buzz(false)
+
+func _defaults() -> void:
+	Controls.zone = 2
+	Controls.swapped = false
+	Controls.alternate_keys = false
+	Controls.vibration = true
+	Controls.save()
+
+func _lost() -> void:
+	disconnected = true
+	held = 0
+	if in_game and not visible:
+		_toggle()
+	_refresh()
+
+func _step(direction: int) -> void:
+	var box := controls if controls.visible else panel
+	var first := 2 if controls.visible else 3
+	var focus := get_viewport().gui_get_focus_owner()
+	var index := focus.get_index() if focus and focus.get_parent()==box else first
+	box.get_child(first+posmod(index-first+direction,box.get_child_count()-first)).grab_focus()
+
+func _process(delta: float) -> void:
+	if not visible or held == 0:
+		return
+	repeat_after -= delta
+	if repeat_after <= 0:
+		_step(held)
+		repeat_after = 0.14
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("pause"):
-		if in_game:
-			_toggle()
-		elif controls.visible:
+	Controls.observe(event)
+	if event.is_action_pressed("pause") or (visible and event.is_action_pressed("cancel")):
+		get_viewport().set_input_as_handled()
+		if controls.visible:
 			_controls()
-	elif in_game and event.is_action_pressed("restart"):
+		elif in_game:
+			_toggle()
+		else:
+			panel.get_child(-1).grab_focus()
+		return
+	if in_game and event.is_action_pressed("restart"):
 		_restart()
+		return
+	if not visible:
+		return
+	if event.is_action("menu_down") or event.is_action("menu_up"):
+		get_viewport().set_input_as_handled()
+		var direction := int(Input.is_action_pressed("menu_down"))-int(Input.is_action_pressed("menu_up"))
+		# Keep a held direction latched through minor stick jitter.
+		if event is InputEventJoypadMotion and held and direction == 0 and event.axis_value*held > 0.34:
+			return
+		if direction != held:
+			held = direction
+			repeat_after = 0.40
+			if held:
+				_step(held)
+	elif event.is_action("confirm"):
+		get_viewport().set_input_as_handled()
+		var button := get_viewport().gui_get_focus_owner() as Button
+		if button and event.is_action_pressed("confirm"):
+			held = 0
+			button.pressed.emit()
 
 func _toggle() -> void:
+	held = 0
 	visible = not visible
 	get_tree().paused = visible
 	if visible:
@@ -109,7 +226,7 @@ func _title() -> void:
 	get_tree().change_scene_to_file("res://scenes/main/title.tscn")
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.keycode == KEY_F9 and event.pressed and not event.echo:
+	if event.is_action_pressed("capture"):
 		await RenderingServer.frame_post_draw
 		var path := "user://%s.png" % get_tree().current_scene.name
 		get_viewport().get_texture().get_image().save_png(path)

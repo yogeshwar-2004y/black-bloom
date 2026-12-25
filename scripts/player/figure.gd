@@ -58,6 +58,10 @@ func _draw() -> void:
 	var pose: String = get_parent().State.keys()[get_parent().state]
 	var run := pose == "RUN" and not attack
 	var air := pose in ["JUMP","FALL"]
+	if not air:
+		draw_set_transform(Vector2(0,1),0,Vector2(1,0.19))
+		draw_circle(Vector2.ZERO,23 if run else 19,Color("050913a0"))
+		draw_set_transform(Vector2.ZERO)
 	var wave := sin(phase)
 	var lift := absf(wave)*4 if run else wave*1.5
 	var gold := Color("ffcf68")
@@ -109,6 +113,8 @@ func _draw_blade(grip: Vector2, gold: Color) -> void:
 	if active_progress >= 0:
 		var arc := 1.55 if attack == 3 else 0.84
 		var tint := Color("ffad46") if attack == 3 else Color("99ffed")
+		for radius in [32,25,18,11]:
+			draw_circle(grip+Vector2.from_angle(angle)*33,radius,Color(tint,0.07))
 		for i in 12:
 			var a := angle - (1 if attack != 2 else -1)*arc*(i+1)/12.0
 			tint.a = (12-i)*0.044

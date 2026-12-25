@@ -17,6 +17,9 @@ var queued := false
 var pressed := false
 var buffered_until := -1.0
 
+func _ready() -> void:
+	$AttackHitbox.hit_connected.connect(func(_target): Controls.buzz(stage == 3))
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("attack") and player.is_on_floor():
 		pressed = true

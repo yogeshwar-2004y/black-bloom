@@ -13,3 +13,20 @@
 ## Sword yard
 
 Choose Combat Test. Tap J or left click once for each swing while grounded. Aim for 0.3 seconds between presses. Hold a direction to move at reduced speed. A direction change applies to the next swing. Jump is available after recovery. R restores the target to 100 HP. Escape pauses. F8 toggles automatic contact captures in this arena, replacing Strike1.png through Strike3.png in the game's application support folder. Restart clears capture mode.
+
+## Controller-first defaults • 0.2.1
+
+| Action | PlayStation | Xbox | Keyboard and mouse |
+|---|---|---|---|
+| Move and navigate | Left stick or D-pad | Left stick or D-pad | A/D or arrows for motion, up/down for menus |
+| Jump or confirm | Cross | A | Space to jump, Enter to confirm |
+| Strike | Square | X | J or left click |
+| Back or resume | Circle | B | Escape |
+| Pause | Options | Menu | Escape |
+| Restart | Options → Restart Level | Menu → Restart Level | R |
+| Dodge (reserved) | Circle | B | Shift |
+| Interact (reserved) | Triangle | Y | E |
+
+Input Settings is available on title and pause screens. Select a row and confirm to cycle. Swap jump and strike while keeping menu buttons fixed, select W/K instead of Space/J, choose 15–40% movement dead zone in 5% increments or toggle impact rumble. Defaults are 25%, standard layout and vibration enabled. Settings persist in user://controls.cfg. Back returns focus to settings. Cancel on the title focuses Exit for a separate confirmation.
+
+Use the D-pad or tilt vertically past 50% for menu choices. Hold for 400 ms to start repeating every 140 ms. The active pad disconnecting pauses play. Reconnect and confirm Resume, or continue with the keyboard. Generic mapped gamepads use directional face labels. Button names follow the model exposed by Godot.

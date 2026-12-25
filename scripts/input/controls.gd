@@ -1,0 +1,126 @@
+extends Node
+
+signal changed
+signal lost_pad
+const FILE := "user://controls.cfg"
+const BASE := {"jump":JOY_BUTTON_A,"attack":JOY_BUTTON_X,"dodge":JOY_BUTTON_B,
+	"interact":JOY_BUTTON_Y,"confirm":JOY_BUTTON_A,"cancel":JOY_BUTTON_B,
+	"pause":JOY_BUTTON_START,"move_left":JOY_BUTTON_DPAD_LEFT,"move_right":JOY_BUTTON_DPAD_RIGHT,
+	"menu_up":JOY_BUTTON_DPAD_UP,"menu_down":JOY_BUTTON_DPAD_DOWN}
+const AXES := {"move_left":-1,"move_right":1,"menu_up":-1,"menu_down":1}
+const ZONES := [0.15,0.20,0.25,0.30,0.35,0.40]
+var device := -1
+var family := "Keyboard"
+var zone := 2
+var swapped := false
+var alternate_keys := false
+var vibration := true
+var layout := {}
+var settings_path := FILE
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	if OS.has_feature("editor") and OS.get_cmdline_args().has("--script"):
+		settings_path = "user://test-input.cfg"
+	else:
+		read_settings()
+	apply()
+	Input.joy_connection_changed.connect(connection)
+	for id in Input.get_connected_joypads():
+		print("Detected gamepad ",Input.get_joy_name(id))
+		if device < 0:
+			connection(id,true)
+
+func read_settings() -> void:
+	var config := ConfigFile.new()
+	if config.load(settings_path) == OK:
+		zone = clampi(config.get_value("input","zone",2),0,ZONES.size()-1)
+		swapped = config.get_value("input","swap",false)
+		alternate_keys = config.get_value("input","keys",false)
+		vibration = config.get_value("input","rumble",true)
+
+func save() -> void:
+	var config := ConfigFile.new()
+	config.set_value("input","zone",zone)
+	config.set_value("input","swap",swapped)
+	config.set_value("input","keys",alternate_keys)
+	config.set_value("input","rumble",vibration)
+	if config.save(settings_path) != OK:
+		push_warning("Cannot save input settings")
+	apply()
+
+func apply() -> void:
+	layout = BASE.duplicate()
+	if swapped:
+		layout.jump = JOY_BUTTON_X
+		layout.attack = JOY_BUTTON_A
+	for action in layout:
+		for event in InputMap.action_get_events(action):
+			if event is InputEventJoypadButton or event is InputEventJoypadMotion or (event is InputEventKey and action in ["attack","jump"]):
+				InputMap.action_erase_event(action,event)
+		var button := InputEventJoypadButton.new()
+		button.device = -1
+		button.button_index = layout[action]
+		InputMap.action_add_event(action,button)
+		if action in AXES:
+			var motion := InputEventJoypadMotion.new()
+			motion.device = -1
+			motion.axis = JOY_AXIS_LEFT_Y if action.begins_with("menu") else JOY_AXIS_LEFT_X
+			motion.axis_value = AXES[action]
+			InputMap.action_add_event(action,motion)
+			InputMap.action_set_deadzone(action,maxf(0.5,ZONES[zone]) if action.begins_with("menu") else ZONES[zone])
+	for action in ["attack","jump"]:
+		var key := InputEventKey.new()
+		key.keycode = (KEY_K if alternate_keys else KEY_J) if action=="attack" else (KEY_W if alternate_keys else KEY_SPACE)
+		InputMap.action_add_event(action,key)
+	changed.emit()
+
+func connection(id: int, connected: bool) -> void:
+	if connected:
+		select_device(id,Input.get_joy_name(id))
+	elif device == id:
+		select_device(-1,"")
+		lost_pad.emit()
+		for other in Input.get_connected_joypads():
+			if other != id:
+				select_device(other,Input.get_joy_name(other))
+				break
+
+func select_device(id: int, model: String) -> void:
+	var name_lower := model.to_lower()
+	var kind := "Keyboard" if id < 0 else "Gamepad"
+	for token in ["dualshock","dualsense","playstation","ps4","ps5","sony"]:
+		if name_lower.contains(token):
+			kind = "PlayStation"
+	if name_lower.contains("xbox") or name_lower.contains("xinput"):
+		kind = "Xbox"
+	if kind != family or device != id:
+		device = id
+		family = kind
+		changed.emit()
+
+func observe(event: InputEvent) -> void:
+	if (event is InputEventJoypadMotion and absf(event.axis_value)>ZONES[zone] and event.axis in [JOY_AXIS_LEFT_X,JOY_AXIS_LEFT_Y]) or (event is InputEventJoypadButton and event.pressed):
+		if device != event.device:
+			select_device(event.device,Input.get_joy_name(event.device))
+	elif (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
+		select_device(-1,"")
+
+func label(action: String) -> String:
+	if device < 0:
+		if action == "attack":
+			return ("K" if alternate_keys else "J")+" / Click"
+		if action == "jump":
+			return "W" if alternate_keys else "Space"
+		return {"confirm":"Enter","cancel":"Esc","pause":"Esc","dodge":"Shift","interact":"E","move":"A/D or arrows","navigate":"↑ ↓","restart":"R"}[action]
+	if action == "move" or action == "navigate":
+		return "Left stick / D-pad"
+	if action == "pause" or action == "restart":
+		var start := "Options" if family=="PlayStation" else ("Menu" if family=="Xbox" else "Start")
+		return start+" → Restart" if action=="restart" else start
+	var names := {"Xbox":["A","B","X","Y"],"PlayStation":["Cross","Circle","Square","Triangle"],"Gamepad":["South","East","West","North"]}
+	return names[family][layout[action]]
+
+func buzz(strong: bool) -> void:
+	if vibration and device in Input.get_connected_joypads():
+		Input.start_joy_vibration(device,0.28,0.54 if strong else 0.16,0.10 if strong else 0.055)

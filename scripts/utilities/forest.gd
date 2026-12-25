@@ -1,69 +1,51 @@
 extends Node2D
 
-var rng := RandomNumberGenerator.new()
-var layers: Array[Node2D] = []
-var motes := Node2D.new()
+const PLATE := preload("res://assets/environments/backgrounds/sacred_grove.png")
 var time := 0.0
+var travel := Vector2.ZERO
+var mist := Sprite2D.new()
+var grove := Sprite2D.new()
+var atmosphere := Node2D.new()
 
 func _ready() -> void:
-	for depth in 3:
-		var trees := Node2D.new()
-		layers.append(trees)
-		trees.draw.connect(_grove.bind(trees,depth))
-		add_child(trees)
-	add_child(motes)
-	motes.draw.connect(_sparkles)
+	grove.texture = PLATE
+	grove.centered = false
+	grove.scale = Vector2.ONE*maxf(1420.0/PLATE.get_width(),800.0/PLATE.get_height())
+	add_child(grove)
+	var noise := FastNoiseLite.new()
+	noise.frequency = 0.017
+	var texture := NoiseTexture2D.new()
+	texture.noise = noise
+	texture.seamless = true
+	texture.width = 512
+	texture.height = 128
+	var ramp := Gradient.new()
+	ramp.colors = PackedColorArray([Color(0.35,0.71,0.76,0),Color(0.62,0.86,0.83,0.25)])
+	texture.color_ramp = ramp
+	mist.texture = texture
+	mist.scale = Vector2(3.8,2)
+	var material_fx := ShaderMaterial.new()
+	material_fx.shader = preload("res://assets/effects/mist.gdshader")
+	mist.material = material_fx
+	add_child(mist)
+	atmosphere.draw.connect(_sparkles)
+	add_child(atmosphere)
 
 func _process(delta: float) -> void:
-	# CanvasLayer is screen aligned. Apply only a fraction of camera travel.
 	var camera := get_viewport().get_camera_2d()
 	if camera:
-		var travel := camera.get_screen_center_position() - Vector2(640,360)
-		for depth in layers.size():
-			layers[depth].position = -travel * Vector2(0.08,0.04)*(depth+1)
+		travel = camera.get_screen_center_position()-Vector2(640,360)
 	time += delta
-	motes.queue_redraw()
+	grove.position = -travel*Vector2(0.055,0.22)
+	mist.position = Vector2(750+sin(time*0.14)*93,403+sin(time*0.29)*11)-travel*Vector2(0.13,0.32)
+	atmosphere.queue_redraw()
 
 func _sparkles() -> void:
 	for i in 65:
-		var p := Vector2(fmod(i*239+time*6,1280),150+i*137%490+12*sin(time+i))
-		motes.draw_circle(p,5,Color(1,0.85,0.3,0.08))
-		motes.draw_circle(p,1.6,Color(1,0.9,0.55,0.55+0.4*sin(i+time)))
-
-func _draw() -> void:
-	for y in range(0,720,2):
-		draw_rect(Rect2(0,y,1280,2),Color("10152e").lerp(Color("64b4a3"),smoothstep(0,560,y)))
-	var moon := Vector2(906,214)
-	for r in range(310,70,-4):
-		draw_circle(moon,r,Color(0.8,1,0.85,0.009))
-	draw_circle(moon,76,Color("fff1c4"))
-	for i in 9:
-		var width := 24+i*15
-		draw_rect(Rect2(906-width/2.0,318+i*18,width,18),Color("40777a"))
-		draw_rect(Rect2(900-width/2.0,318+i*18,width+12,4),Color("366875"))
-		for x in range(912-width/2,906+width/2,14):
-			draw_rect(Rect2(x,324+i*18,4,9),Color("285562"))
-	draw_circle(Vector2(906,310),6,Color("efbd79"))
-
-func _grove(layer: Node2D, depth: int) -> void:
-	rng.seed = 242+depth
-	var shade := Color(["356772","1d4856","102b39"][depth])
-	for i in range(-1,19):
-		var x := i*156.0+rng.randf_range(-55,55)
-		if absf(x-906)<160 or (depth==2 and i%3!=1):
-			continue
-		var base := Vector2(x,820)
-		var bend := Vector2(x+rng.randf_range(-60,60),rng.randf_range(120,255))
-		var top := bend+Vector2(rng.randf_range(-115,115),-410)
-		var w := Vector2(12+depth*10,0)
-		layer.draw_colored_polygon([base-w*2,bend-w,top-w,top+w,bend+w,base+w*2],shade)
-		for side in [-1,1]:
-			var tip := bend+Vector2(side*rng.randf_range(80,210),-rng.randf_range(60,200))
-			layer.draw_colored_polygon([bend-w,bend+w,tip],shade)
-			for j in 14:
-				var leaf := tip+Vector2(rng.randf_range(-97,97),rng.randf_range(-60,8))
-				layer.draw_circle(leaf,rng.randf_range(22,60),shade)
-				if j%4==0:
-					layer.draw_line(leaf,leaf+Vector2(0,rng.randf_range(70,225)),shade,2)
-		for j in 18:
-			layer.draw_circle(Vector2(x+rng.randf_range(-120,120),rng.randf_range(525,730)),rng.randf_range(25,105),shade)
+		var p := Vector2(fposmod(i*239+time*6-travel.x*0.23,1280),150+i*137%490+12*sin(time+i))
+		atmosphere.draw_circle(p,5,Color(1,0.85,0.3,0.08))
+		atmosphere.draw_circle(p,1.5,Color(1,0.9,0.55,0.55+0.4*sin(i+time)))
+	for i in 19:
+		var leaf := Vector2(fposmod(i*113+time*18+20*sin(time+i)-travel.x*0.38,1310)-15,fposmod(i*171+time*24,760)-20)
+		var axis := Vector2.from_angle(sin(time+i)*1.3)*5
+		atmosphere.draw_colored_polygon([leaf-axis,leaf+axis.orthogonal()*0.38,leaf+axis,leaf-axis.orthogonal()*0.22],Color(0.79,0.63,0.24,0.42))

@@ -13,3 +13,7 @@ Scenes compose nodes. Scripts separate player, camera, terrain, forest and UI be
 ## Phase 2
 
 Combat Test opens scenes/levels/phase_2_combat_test.tscn. This bounded yard uses a fixed camera, the existing forest and pause scenes, a reusable player and scenes/combat/training_dummy.tscn. Movement Test still opens the original, unmodified trail. The player calls CombatController before moving and cancels an active strike on losing the floor. Figure pauses its locomotion clip until combat releases it. See combat-system.md for the physics and signal contracts.
+
+## Controller-first input
+
+The Controls autoload in scripts/input/controls.gd extends project.godot actions with device-independent bindings. Settings update InputMap, save a ConfigFile and notify the UI. The persistent pause or title layer tracks intentional input even while paused. It handles menu actions before gameplay. The player consumes a pending unhandled jump on the next physics step, so confirming Resume cannot trigger a jump. Combat still accepts non-echo presses with one buffered follow-up. On hit, Controls checks the active device and user preference before requesting a short pulse. Keep hardware identifiers and prompt selection inside Controls. The tests inject Godot events and isolate settings from player preferences.

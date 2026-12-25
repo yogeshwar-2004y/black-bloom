@@ -13,3 +13,7 @@
 - Added editable attack resources, hit detection, reusable damage handling and spring-mounted dummy.
 - Added procedural sword poses, trails, impact effects, health and combo indicators.
 - Added the Sword Yard, title selection, contact captures, automated combat checks and independent macOS development packaging.
+
+# 0.2.1 • Controller-first foundation
+
+Added permanent project standards, configurable input presets, analog and D-pad navigation, contextual prompts, disconnect pause, optional vibration, painted grove and terrain, atmospheric effects, contact shadows and controller regression coverage. Existing gameplay and prior test history remain available.

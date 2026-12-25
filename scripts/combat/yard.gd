@@ -1,5 +1,7 @@
 extends StaticBody2D
 
+const STONE := preload("res://assets/environments/tilesets/stone.png")
+
 @onready var combat := $Arulvendan/CombatController
 
 func _physics_process(_delta: float) -> void:
@@ -14,12 +16,12 @@ func _draw() -> void:
 		for y in [182,410,440]:
 			draw_rect(Rect2(x-4,y,44,7),gold)
 	draw_rect(Rect2(240,464,800,130),ink)
-	for i in 20:
-		draw_rect(Rect2(240+i*40,464,39,13),Color("285050"))
+	draw_texture_rect(STONE,Rect2(240,464,800,267),false)
+	draw_rect(Rect2(240,495,800,96),Color("091522cc"))
 	draw_line(Vector2(240,464),Vector2(1040,464),gold,2)
 	draw_rect(Rect2(450,154,380,54),ink)
 	draw_string(font,Vector2(450,178),"T H E   S W O R D   Y A R D",HORIZONTAL_ALIGNMENT_CENTER,380,15,gold)
-	draw_string(font,Vector2(450,197),"J  or  Left click   •   Chain three strikes      R   •   Reset",HORIZONTAL_ALIGNMENT_CENTER,380,11)
+	draw_string(font,Vector2(450,197),"%s   •   Chain three strikes      %s" % [Controls.label("attack"),Controls.label("restart")+"   Reset" if Controls.device<0 else Controls.label("restart")],HORIZONTAL_ALIGNMENT_CENTER,380,11)
 	for index in 3:
 		var x := 460+index*122
 		var active: bool = combat.stage == index+1
@@ -29,7 +31,7 @@ func _draw() -> void:
 			draw_rect(Rect2(x,532,116*combat.elapsed/combat.strikes[index].duration(),3),gold)
 	var hint := "Tap again during each of the first two swings"
 	if $Dummy/Hurtbox.health == 0:
-		hint = "Training complete    •    R to reset"
+		hint = "Training complete    •    "+Controls.label("restart")
 	elif combat.queued:
 		hint = "Next strike queued"
 	draw_string(font,Vector2(440,556),hint,HORIZONTAL_ALIGNMENT_CENTER,400,11)
@@ -41,7 +43,7 @@ func _ready() -> void:
 	$Dummy/Hurtbox.damage_received.connect(_on_hit)
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.keycode == KEY_F8 and event.pressed and not event.echo:
+	if event.is_action_pressed("capture_hits"):
 		capture_hits = not capture_hits
 
 func _on_hit(_amount: int, _direction: float, _source: Vector2, _impulse: float) -> void:

@@ -55,3 +55,21 @@ R01–R10 all passed. The original trail test retained all assertions, with one 
 Manual verification used Finder to open BlackBloomCombat.app independently. Selected Combat Test, observed 100 HP, a two-hit sequence leaving 82 HP, the depleted display, reset and a full sequence leaving 66 HP. Strike1.png, Strike2.png and Strike3.png show contacts. Fixed FPS runs test deterministic behavior, not hardware throughput.
 
 Two test assumptions were corrected. The spring was already returning when a velocity assertion sampled it, so the test now measures maximum displacement across contact. A press two ticks after starting was inside buffer range. A one-tick press verified expiry while the later valid press still queued. The normal macOS export failed due to missing macos.zip. The local bundled game pack matched combat.pck byte for byte.
+
+## Controller-first regression • 0.2.1
+
+All nine final Godot 4.8 headless runs returned zero at fixed 30, 60 and 120 FPS with 60 Hz physics. Each controller run executed 31 checks. The original combat and trail scripts also passed at every rate. The existing headless CA lookup warning persisted. No gameplay script errors or leak warnings remained.
+
+| Checks | Observed result | Method |
+|---|---|---|
+| P01–P06 | Connection handler selected a device, PS and Xbox prompt sets matched, D-pad and stick navigated, confirm opened settings | Synthetic |
+| P07–P12 | Swapped bindings, changed dead zone, reloaded saved preference, toggled vibration, restored defaults and backed out | Synthetic |
+| P13–P19 | Entered yard, held attack left 92 HP, combo left 58 HP, drift rejected, analog speed 149.33, D-pad speed −280, jump rose | Synthetic |
+| P20–P27 | Pause and resume without jumping, fresh dummy on restart, keyboard and pad switching, disconnect pause, reconnect and return to title | Synthetic events and direct connection callbacks |
+| P28–P31 | Held direction delayed then repeated, swapped South attacked and West jumped | Synthetic |
+| Desktop | Godot logged PS4 Controller. PlayStation labels and visible focus appeared. Verified illustrated forest and stone surfaces in a separate preview. | macOS runtime inspection |
+| Physical controller | User confirmed movement, menu operation, jumping and combat on the detected controller | User report |
+
+Hardware reconnect, physical rumble, Xbox and generic hardware remain unverified. Dodge awaits implementation. Retest actual controller families where available, including hot-plug during a swing, reconnect while paused, reset, drift and vibration. Simulated input cannot establish motor response, latency or physical comfort. The final pack was refreshed after correcting the initial footer. The keyboard-only headless runs cannot detect a real controller.
+
+Fixed an unused Button allocation reported as a leak, duplicate Restart wording and the initial back label. The new input branch retains the existing movement and combat tests. No distribution release was built.

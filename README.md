@@ -1,5 +1,28 @@
 # Black Bloom • The Last Bloom
 
+## Controller-first build • 0.2.1
+
+Launch builds/BlackBloomInput.app. Choose Movement Test, Combat Test or Input Settings. Pause also offers Input Settings. See [controls](docs/controls.md) for the layout. Earlier releases below are historical.
+
+![Sacred Grove movement test](docs/SacredGrove.png)
+
+Apply [the permanent project requirements](AGENTS.md) to every future development prompt. See [art direction](docs/visual-integration.md) and [verification](docs/testing-report.md).
+
+From the project root use Godot 4.8 stable with the Compatibility renderer.
+
+```sh
+export GODOT="$HOME/Downloads/Godot.app/Contents/MacOS/Godot"
+"$GODOT" --headless --editor --quit
+for rate in 30 60 120; do
+  for suite in controller combat trail; do
+    "$GODOT" --headless --fixed-fps "$rate" --script "tests/$suite.gd" || exit 1
+  done
+done
+sh tests/package_local.sh
+```
+
+With matching export templates installed, run `"$GODOT" --headless --export-release macOS builds/BlackBloomInputRelease.app` for a release build.
+
 ## Phase 2 • Sword combat • 0.2.0
 
 Launch builds/BlackBloomCombat.app or import project.godot in Godot 4.8 stable and press F5. Select Combat Test. Tap J or left click three times, roughly 0.3 seconds apart. The dummy should show 66 HP. R resets the yard. Movement Test opens the original forest trail.

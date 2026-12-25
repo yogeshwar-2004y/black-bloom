@@ -7,3 +7,7 @@ This local debug build is unsigned at the wrapper level and intended for this Ma
 ## Phase 2 • 0.2.0
 
 Open BlackBloomCombat.app and select Combat Test. This local development bundle includes its own Godot 4.8 runtime and a copy of combat.pck. The original bundle and game.pck remain available for comparison.
+
+## Current • 0.2.1
+
+Open BlackBloomInput.app for controller support and illustrated environments. input.pck is the matching exported game pack. GrovePreview.app was a temporary inspection copy. Older builds preserve earlier phases.

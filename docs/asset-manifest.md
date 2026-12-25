@@ -10,3 +10,10 @@ All character poses use scripts/player/figure.gd. Each clip interpolates two pha
 | FALL | 2 | 90 × 96 | 0.6 s loop at render rate | feet, 0/0 |
 
 scripts/utilities/forest.gd draws the sky, temple, forest and motes. scripts/managers/terrain.gd draws grass, stone and the gate. scripts/ui/menu.gd uses system serif and engine fallback fonts. All graphics are prototype work. No audio or external art is included.
+
+## Controller-first visual prototype
+
+- assets/environments/backgrounds/sacred_grove.png — generated painterly environment, 1672 × 941, top-left origin.
+- assets/environments/tilesets/stone.png — generated moss and granite illustration, 2172 × 724, horizontal contact edge.
+- assets/effects/mist.gdshader — scrolling, feathered procedural noise.
+- docs/SacredGrove.png — captured gameplay. See visual-integration.md for remaining production art.

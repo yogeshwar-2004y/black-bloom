@@ -4,6 +4,7 @@ extends StaticBody2D
 const RUNS := [[-1,0,0],[0,24,17],[24,34,15],[34,40,17],[40,53,20],
 	[53,61,18],[61,69,16],[69,76,14],[76,84,12],[84,93,14],[93,112,16],[112,113,0]]
 const TILE := 32
+const STONE := preload("res://assets/environments/tilesets/stone.png")
 
 func _ready() -> void:
 	for span in RUNS:
@@ -18,17 +19,15 @@ func _draw() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 123
 	for span in RUNS:
-		for col in range(span[0],span[1]):
-			var p := Vector2(col,span[2])*TILE
-			draw_rect(Rect2(p,Vector2(32,960)),Color("09131f"))
-			draw_rect(Rect2(p,Vector2(31,rng.randf_range(18,54))),Color("14313a"))
-			draw_rect(Rect2(p,Vector2(32,9)),Color("35756a"))
-			draw_rect(Rect2(p,Vector2(32,2)),Color("b1e0aa"))
-			for j in 9:
-				var v := p + Vector2(rng.randf_range(0,32),2)
-				draw_line(v,v+Vector2(rng.randf_range(-6,6),-rng.randf_range(3,14)),Color("70b58b"),1.5)
-			if col % 5 == 1:
-				draw_polyline([p+Vector2(-4,14),p+Vector2(0,20),p+Vector2(4,14)],Color("d39f56"),2)
+		var start := Vector2(span[0],span[2])*TILE
+		var width: float = (span[1]-span[0])*TILE
+		var source := Rect2(rng.randf_range(0,STONE.get_width()-width*2.7),0,width*2.7,STONE.get_height())
+		draw_rect(Rect2(start,Vector2(width,960)),Color("07131c"))
+		draw_texture_rect_region(STONE,Rect2(start,Vector2(width,268)),source)
+		draw_line(start,start+Vector2(width,0),Color("b1e0aa"),2)
+		for j in range(int(width/3)):
+			var v := start + Vector2(rng.randf_range(0,width),2)
+			draw_line(v,v+Vector2(rng.randf_range(-6,6),-rng.randf_range(3,11)),Color("70b58b"),1.2)
 	# Stone gateway and suspended lamp
 	for x in [3240,3400]:
 		draw_rect(Rect2(x,327,31,185),Color("172331"))
