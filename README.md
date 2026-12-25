@@ -1,5 +1,15 @@
 # Black Bloom • The Last Bloom
 
+## Phase 3 • 0.3.0
+
+Open builds/BlackBloom30.app on the development Mac and select **Dark Forest**. Approach the Stalker and tap West (Square or X) for each sword hit. Use South to jump, East to dodge and North to enter the Lotus Sanctum after the kill. Keyboard equivalents are J, Space, Shift and E. Start or Escape pauses. Retry resets the current encounter.
+
+![Guardian](docs/phase3/bb-LiveRootSweep.png)
+
+[AI](docs/enemy-ai.md) · [Health](docs/player-health.md) · [Dodge](docs/dodge-system.md) · [Boss guide](docs/boss-combat.md) · [Controller evidence](docs/controller-testing.md) · [Tests](docs/testing-report.md)
+
+Use Godot 4.8 stable. Set GODOT to the local binary and run sh tests/package_local.sh to rebuild this development bundle. Earlier versions below describe their original builds and scripts. Include AGENTS.md in future development prompts.
+
 ## Phase 2.2 • 0.2.2
 
 Launch **builds/BlackBloom22Refined.app** on the development Mac. Movement Test plays the 90-second forest arrangement. Combat Test plays the faster yard variation. The title plays a quieter theme. All three are original temporary compositions. Audio Settings on the title and pause menus offers independent Master, Music, SFX and Ambience levels. Existing settings carry forward.
@@ -28,7 +38,7 @@ From the project root use Godot 4.8 stable with the Compatibility renderer.
 export GODOT="$HOME/Downloads/Godot.app/Contents/MacOS/Godot"
 "$GODOT" --headless --editor --quit
 for rate in 30 60 120; do
-  for suite in controller combat trail feedback; do
+  for suite in controller combat trail feedback guardian journey; do
     "$GODOT" --headless --fixed-fps "$rate" --script "tests/$suite.gd" || exit 1
   done
 done

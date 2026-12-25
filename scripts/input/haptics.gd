@@ -2,6 +2,9 @@ extends Node
 
 # Weak motor, strong motor and duration in seconds.
 var profiles := {
+	"guardian": Vector3(0.34,0.72,0.14),
+	"corruption": Vector3(0.15,0.62,0.34),
+	"victory": Vector3(0.55,0.85,0.24),
 	"light": Vector3(0.22,0.10,0.045),
 	"reverse": Vector3(0.20,0.50,0.100),
 	"finish": Vector3(0.42,0.90,0.115),

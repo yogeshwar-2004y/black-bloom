@@ -236,4 +236,56 @@ void effects(){
     a.save("sfx/"+names[j],j>=9?.057:(j==7?.08:.114),false);
  }
 }
-int main(){nature();effects();score(1);score(0);score(2);}
+// Two related orchestral variations in compound metre.
+void guardian(bool corruption){
+ const double beat=60./(corruption?136:108);
+ Track a(24*6*beat);
+ int bass[]={38,34,31,33,38,41,36,33,34,31,38,33};
+ int melody[]={74,72,69,65,67,64,69,73,77,76,74,69,72,67,65,64};
+ for(int b=0;b<24;b++){
+    double start=b*6*beat;
+    int k=bass[(b+(b>=12?4:0))%12];
+    a.bow(start-.17,6*beat+.22,k,.22,-.1);
+    a.bow(start-.13,6*beat+.32,k+19,.105,.48);
+    a.bow(start,6*beat,50,.125,-.4);
+    for(int j=0;j<12;j++){
+      double t=start+j*beat*.5;
+      if(j%3==0||j==10||corruption)
+        a.bow(t,.43*beat,k+(j%3==0?0:(j%2?12:7)),.19,j%2?.28:-.3,true);
+      if(j==0||j==6||j==10||(corruption&&(j==3||j==8||j==11)))
+        a.drum(t,j%6?119:61,j%6?.17:.38,j%2?.16:-.16);
+      if(j%3==1)a.pluck(t,k+24+(j==4?7:0),.083,.38,.72);
+    }
+    if(b%4!=3){
+      int lead=melody[(b*2)%16]+(b>=16?0:-12);
+      a.bow(start,3.4*beat,lead,.18,-.23);
+      a.flute(start+beat*3.2,beat*2.43,melody[(b*2+1)%16],.15,-.75);
+    }
+ }
+ a.room(.54,2.6);
+ a.save(corruption?"music/corruption":"music/guardian",.123);
+}
+void calls(){
+ string names[]={"alert","lunge","wound","wither","awaken","slam","bark","rupture","release","evade"};
+ for(int j=0;j<10;j++){
+    double len[]={.72,.49,.37,1.1,2.1,.85,.52,1.6,2.6,.33};
+    Track a(len[j]);
+    double y=0,p=0;
+    for(int i=0;i<a.n;i++){
+      double t=double(i)/a.n;
+      y+=(nz()-y)*(.05+.33*t);
+      p+=T*(j==0?175:(j>=4?49:97))*(1.54-t+.09*sin(38*t))/R;
+      double voice=j==1||j==9?0:(sin(p)+.4*sin(2.04*p)+.23*sin(3.7*p))*(1+1.4*y);
+      a.put(i,(voice+2*y)*ramp(t*19)*pow(1-t,1.6),.2*sin(7*t));
+    }
+    if(j>=4&&j<9)a.drum(0,51,.75,0);
+    if(j==8)for(int k:{50,57,64,65,74})a.pluck(.045*(k-50),k,.4,.17,1.4);
+    a.room(.38,.7,false);
+    a.save("sfx/"+names[j],.089,false);
+ }
+}
+int main(int argc,char**){
+ if(argc==1){nature();effects();score(1);score(0);score(2);}
+ rng.seed(429);
+ guardian(false);guardian(true);calls();
+}

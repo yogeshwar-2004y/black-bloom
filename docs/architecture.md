@@ -17,3 +17,9 @@ Combat Test opens scenes/levels/phase_2_combat_test.tscn. This bounded yard uses
 ## Controller-first input
 
 The Controls autoload in scripts/input/controls.gd extends project.godot actions with device-independent bindings. Settings update InputMap, save a ConfigFile and notify the UI. The persistent pause or title layer tracks intentional input even while paused. It handles menu actions before gameplay. The player consumes a pending unhandled jump on the next physics step, so confirming Resume cannot trigger a jump. Combat still accepts non-echo presses with one buffered follow-up. On hit, Controls checks the active device and user preference before requesting a short pulse. Keep hardware identifiers and prompt selection inside Controls. The tests inject Godot events and isolate settings from player preferences.
+
+## Phase 3
+
+The two phase_3 level scenes instance the existing player, forest and pause layer, a fixed 1280 × 720 camera, a static floor and walls and one creature. The player owns separate health and dodge nodes. Layer 1 is terrain, 2 player, 3 sword, 4 target hurtbox and 5 player health. Creature bodies collide with terrain alone. The sword queries layer 4. Enemy attacks use explicit local distance tests against the player and the shared damage API. All fighters share the same parent coordinate system.
+
+Creature handles physics and transitions. Portrait renders the active state. The encounter listens for impacts and owns HUD, hit pause, scene progression and completion. The shared menu presents Retry and Main Menu using the existing input actions. No additional autoload is needed. See [Stalker](enemy-ai.md), [health](player-health.md), [dodge](dodge-system.md), [Guardian](forest-guardian.md) and [timings](boss-combat.md).

@@ -107,7 +107,7 @@ func run() -> void:
 	await scene_changed
 	await ticks(145)
 	check("A11 forest",audio.current=="forest" and audio.tracks.forest.playing and not audio.tracks.combat.playing)
-	check("A12 bounded",audio.voices.size()==8 and audio.tracks.size()==3)
+	check("A12 bounded",audio.voices.size()==8 and audio.tracks.size()==5)
 	await edges(14,3570,1.0)
 	change_scene_to_file("res://scenes/levels/phase_2_combat_test.tscn")
 	await scene_changed

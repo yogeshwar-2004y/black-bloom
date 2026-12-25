@@ -74,7 +74,10 @@ func _process(delta: float) -> void:
 	var speed := absf(player.velocity.x)
 	var wave := sin(phase*TAU)
 	angle = 0.42+0.035*wave
-	if reaction>0:
+	if player.dodge.remaining>0:
+		angle = -0.35
+		_set_frame(AIR,7 if player.dodge.remaining>0.20 else 13,"evade")
+	elif reaction>0:
 		_set_frame(AIR,10 if knock else (8 if reaction>0.12 else 9),"knockback" if knock else "hurt")
 	elif player.state==2:
 		angle = 2.83
@@ -150,6 +153,9 @@ func _draw() -> void:
 	if pose in ["breathe","idle"]:
 		size.y += sin(phase*TAU)*0.009
 	var src := Rect2(bounds.position*sheet.get_size()/600,bounds.size*sheet.get_size()/600)
+	if pose=="evade":
+		for i in [3,2,1]:
+			draw_texture_rect_region(sheet,Rect2((bounds.position-pivot)*size-Vector2(12*i,0),bounds.size*size),src,Color(0.48,1,0.92,0.32/i))
 	draw_texture_rect_region(sheet,Rect2((bounds.position-pivot)*size,bounds.size*size),src)
 	grip = (Vector2(mark.z,mark.w)-pivot)*size
 	if active_progress>=0:

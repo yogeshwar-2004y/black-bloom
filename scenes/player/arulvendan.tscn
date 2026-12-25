@@ -1,4 +1,6 @@
 [gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/player/dodge_controller.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/player/health_component.gd" id="7"]
 [ext_resource type="Script" path="res://scripts/player/arulvendan.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/player/figure.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/player/combat_controller.gd" id="3"]
@@ -45,3 +47,12 @@ script = ExtResource("4")
 [node name="Shape" type="CollisionShape2D" parent="CombatController/AttackHitbox"]
 shape = SubResource("blade")
 disabled = true
+[node name="Dodge" type="Node" parent="."]
+script = ExtResource("6")
+[node name="Health" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("7")
+[node name="Shape" type="CollisionShape2D" parent="Health"]
+shape = SubResource("body")
+position = Vector2(0,-36)

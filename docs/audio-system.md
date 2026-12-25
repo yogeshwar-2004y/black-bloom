@@ -31,3 +31,9 @@ python3 tools/score/encode.py "$scratch"
 ```
 
 For production replacements, retain the path and loop contract or update Soundscape and the duration checks together. Review full repeats on speakers and headphones, check mono balance and confirm the hit transients remain clear. Rebuild and rerun the packaged mix test.
+
+## Phase 3 additions
+
+The total is now 30 original temporary OGG assets. The same offline renderer adds guardian.ogg (80 seconds, 108 BPM) and corruption.ogg (63.529 seconds, 136 BPM) in music/. Low strings, compound metre, drums and a returning flute response intensify at half health. Both loop in full and use the same two-second crossfade. The Stalker uses the forest bed. Victory returns to forest. Previous themes and saved settings are preserved.
+
+New sfx/ one-shots are alert for detection, lunge for lunges, rush and sweep, wound for injury, wither for Stalker defeat, awaken for Guardian entrance, slam for ground impact, bark for a Guardian hit, rupture for transformation, release for victory and evade for dodge. All are synthesized for this project without external recordings. Pass phase3 to the compiled renderer in a fresh scratch directory to render only the additions.

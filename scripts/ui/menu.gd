@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 @export var in_game := false
+var ended := false
 var panel := VBoxContainer.new()
 var controls := VBoxContainer.new()
 var mix := VBoxContainer.new()
@@ -49,8 +50,9 @@ func _ready() -> void:
 	if not in_game:
 		Soundscape.location("title")
 	else:
-		Soundscape.location("combat" if get_parent().name=="SwordYard" else "forest")
+		Soundscape.location({"SwordYard":"combat","Sanctum":"guardian"}.get(get_parent().name,"forest"))
 	if not in_game:
+		_button(panel,"Dark Forest",_forest)
 		_button(panel,"Exit",Soundscape.close_game)
 	_label(controls,"Input Settings",40,gold)
 	bindings.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -160,10 +162,10 @@ func _refresh() -> void:
 		if i==3:
 			detail = "On" if Controls.vibration else "Off"
 		mix.get_child(i+2).text = caption+"    ·    "+detail
-	var back := "Back" if controls.visible or mix.visible else ("Resume" if in_game else "Focus Exit")
+	var back := "Back" if controls.visible or mix.visible else ("Main Menu" if ended else ("Resume" if in_game else "Focus Exit"))
 	footer.text = "%s     •     %s   Navigate       %s   Select       %s   %s" % [
 		"Controller disconnected" if disconnected else Controls.family,Controls.label("navigate"),Controls.label("confirm"),Controls.label("cancel"),back]
-	bindings.text = "%s   Move     •     %s   Jump     •     %s   Attack\n%s   Pause     •     %s\n%s   Dodge and %s   Interact (reserved)" % [
+	bindings.text = "%s   Move     •     %s   Jump     •     %s   Attack\n%s   Pause     •     %s\n%s   Dodge and %s   Interact" % [
 		Controls.label("move"),Controls.label("jump"),Controls.label("attack"),Controls.label("pause"),Controls.label("restart") if Controls.device>=0 else "R   Restart",Controls.label("dodge"),Controls.label("interact")]
 	controls.get_child(2).text = "Gamepad   ·   "+("Swap jump / attack" if Controls.swapped else "Standard")
 	controls.get_child(3).text = "Keyboard   ·   "+("W / K" if Controls.alternate_keys else "Space / J")
@@ -207,7 +209,7 @@ func _step(direction: int) -> void:
 	var first := 2 if controls.visible or mix.visible else 3
 	var focus := get_viewport().gui_get_focus_owner()
 	var index := focus.get_index() if focus and focus.get_parent()==box else first
-	box.get_child(first+posmod(index-first+direction,box.get_child_count()-first)).grab_focus()
+	box.get_child(first+posmod(index-first+direction,2 if ended else box.get_child_count()-first)).grab_focus()
 
 func _process(delta: float) -> void:
 	if not visible or held == 0:
@@ -219,6 +221,9 @@ func _process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	Controls.observe(event)
+	if ended and (event.is_action_pressed("pause") or event.is_action_pressed("cancel")):
+		_title()
+		return
 	if event.is_action_pressed("pause") or (visible and event.is_action_pressed("cancel")):
 		get_viewport().set_input_as_handled()
 		if mix.visible:
@@ -287,3 +292,25 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		await RenderingServer.frame_post_draw
 		var path := "user://%s.png" % get_tree().current_scene.name
 		get_viewport().get_texture().get_image().save_png(path)
+
+func _forest() -> void:
+	get_tree().change_scene_to_file("res://scenes/levels/phase_3_forest_encounter.tscn")
+
+func result(won: bool) -> void:
+	ended = true
+	held = 0
+	get_tree().paused = true
+	controls.hide()
+	mix.hide()
+	panel.show()
+	show()
+	panel.get_child(0).text = "THE DARK FOREST"
+	panel.get_child(1).text = "Victory" if won else "Fallen"
+	var resume := panel.get_child(3)
+	panel.remove_child(resume)
+	resume.queue_free()
+	panel.get_child(3).text = "Retry"
+	settings.hide()
+	mix_button.hide()
+	panel.get_child(3).grab_focus()
+	_refresh()

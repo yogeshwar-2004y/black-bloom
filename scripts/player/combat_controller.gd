@@ -22,7 +22,10 @@ func _ready() -> void:
 	attack_started.connect(func(index): Soundscape.play("swing%d" % index))
 
 func _connect_hit(_target: Area2D) -> void:
-	Haptics.pulse(["light","reverse","finish"][stage-1])
+	if _target.get_parent().is_in_group("guardian"):
+		Haptics.pulse("victory" if _target.health==0 else "guardian")
+	else:
+		Haptics.pulse(["light","reverse","finish"][stage-1])
 	Soundscape.play("finish" if stage==3 else "impact")
 	Soundscape.play("straw",0.43)
 

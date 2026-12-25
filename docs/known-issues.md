@@ -1,3 +1,9 @@
+# Phase 3 review items
+
+The Mac build is a local development bundle with an embedded engine. Distribution signing, other devices, long-session performance and hardware reconnect remain unverified. The user confirmed Circle and Square. Phase 3 rumble feel needs a physical review. The score and effects are original temporary audio.
+
+The nine-pose illustrated sheets reuse frames and can pop between actions. The Guardian matte may show fine fringes. The hero may be harder to see during a close overlap with a flashing Guardian. Further work includes dedicated dodge and death frames, smoother creature animation, articulated roots and a listening pass. Enemy navigation targets bounded flat rooms. The scripted victory demonstrates feasibility and does not establish final difficulty. Earlier phase notes follow.
+
 # Known limitations
 
 The working macOS application uses the full debug-capable engine and shows DEBUG in the title bar. The standard release template 4.8.stable/macos.zip was absent and the shell could not resolve GitHub. Follow README.md to produce a release after installing templates. No signing for distribution or testing on another Mac was performed.

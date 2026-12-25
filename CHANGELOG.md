@@ -30,3 +30,9 @@ Added permanent project standards, configurable input presets, analog and D-pad 
 - Enlarged Figure by 18% around its foot pivot, preserved facing scale and protected the outer swing margins. Moved dummy health clear of the sword and adjusted draw order.
 - Replaced runtime previews with three original temporary themes, a forest bed and 14 effects. Added independent ambience, two-second crossfades and a Master peak limiter.
 - Preserved physics, damage, bindings and haptic patterns. Added matched captures, edge checks and a real-time packaged mix test. Built BlackBloom22Refined.app for local Mac play.
+
+## 0.3.0 • Dark Forest and Forest Guardian
+
+- Added the Bloom-Touched Stalker and two-phase Guardian, illustrated Lotus Sanctum, telegraphs and health displays.
+- Added damage reactions, dodge, death, victory, controller retry and return to title.
+- Added two original temporary music loops and ten effects, new haptic requests and six-suite verification. Packaged BlackBloom30.app separately.

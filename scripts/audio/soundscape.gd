@@ -2,10 +2,11 @@ extends Node
 
 signal cue_played(cue: String)
 const BUSES := ["Master","Music","SFX","Ambience"]
-const THEMES := ["title","forest","combat"]
-const CUES := ["step","jump","land","swing1","swing2","swing3","impact","straw","finish","select","confirm","pause","resume","leaves"]
+const THEMES := ["title","forest","combat","guardian","corruption"]
+const CUES := ["step","jump","land","swing1","swing2","swing3","impact","straw","finish","select","confirm","pause","resume","leaves","alert","lunge","wound","wither","awaken","slam","bark","rupture","release","evade"]
 const FADE_SECONDS := 2.0
 const PATHS := {
+	"guardian":"music/guardian", "corruption":"music/corruption",
 	"title":"music/main_menu_theme", "forest":"music/forest_exploration",
 	"combat":"music/combat_theme", "grove":"ambience/forest_ambience",
 	"step":"sfx/footsteps", "land":"sfx/landing", "impact":"sfx/sword_impact",

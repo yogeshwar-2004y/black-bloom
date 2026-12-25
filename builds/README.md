@@ -1,3 +1,7 @@
+# Black Bloom 0.3.0
+
+Open BlackBloom30.app and select Dark Forest. The self-contained development bundle contains its own Godot engine and game.pck. Earlier builds remain separate.
+
 # Phase 2.2 refinement
 
 Open BlackBloom22Refined.app. The self-contained development bundle includes the 0.2.2 game pack and its 18 imported audio resources. Earlier builds below retain the previous artwork scale and audio.

@@ -1,3 +1,22 @@
+# Phase 3 • 26 December 2026
+
+Godot 4.8 stable 6b1d9928d on Apple M2. Baseline 963a991 passed all 12 prior runs before branching. Final runs used 60 Hz physics. Each cell represents a completed suite with zero failures.
+
+| Suite in tests/ | 30 FPS | 60 FPS | 120 FPS |
+|---|---|---|---|
+| trail.gd | Pass | Pass | Pass |
+| combat.gd | Pass | Pass | Pass |
+| controller.gd | Pass | Pass | Pass |
+| feedback.gd | Pass | Pass | Pass |
+| guardian.gd | Pass | Pass | Pass |
+| journey.gd | Pass | Pass | Pass |
+
+Guardian covers E01–E15, P01–P10, D01–D09 and B01–B20. Fixtures reposition combatants, accelerate some HP thresholds and isolate the wave. Lunge reduced HP to 86, the first blade hit left 40 on the Stalker, and sweep, slam and distant wave left 80, 56 and 32 HP respectively. Dodging rush preserved 32. Jumping the sweep and slam preserved 100. Contact alone did no damage. Retry restored health and phase. The first rush test exposed physics ordering and the first visual pass showed a pale sprite matte. Both were corrected. The initial graphical targeted replay had additional inconsistent inputs and failed checks. Final targeted checks ran headless. The separate graphical journey passed.
+
+Journey uses only simulated pad actions from title to victory without health edits or teleportation. It ended with 100 HP in the grove and 14 in the sanctum at each rate and in the graphical 60 FPS replay. See [physical observations](controller-testing.md). The packaged Mac app independently displayed the title and entered Dark Forest using a mouse click. Its embedded runtime loaded 30 audio resources and passed all five wrap checks, crossfade settling, pause continuity, independent muting and a yard combo peak of 0.544 linear. Run tests/mix_check.gd by absolute path as shown below with BlackBloom30.app. The offline CA lookup message persists. An early forced exit reported undrained resources. Final replay suites use mixer teardown.
+
+[Menu](phase3/bb-Entry30.png) · [Lunge](phase3/bb-LiveLunge.png) · [Sweep](phase3/bb-LiveRootSweep.png) · [Slam](phase3/bb-LiveGroundSlam.png) · [Rush](phase3/bb-LiveThornRush.png) · [Fallen](phase3/bb-Fallen30.png) · [Victory](phase3/bb-Cleared30.png)
+
 # Phase 2.2 refinement • 26 December 2026
 
 Godot 4.8 stable on Apple M2, macOS. The trail, combat, controller and feedback suites each returned zero at fixed 30, 60 and 120 FPS with 60 Hz physics. All 12 runs passed. Headless runs still log the offline system certificate lookup warning. Earlier reports below describe older builds.

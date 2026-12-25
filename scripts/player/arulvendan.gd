@@ -9,6 +9,8 @@ signal state_changed(state: State)
 @export var gravity := 1450.0
 @export var jump_velocity := -540.0
 @onready var combat := $CombatController
+@onready var dodge := $Dodge
+@onready var health := $Health
 var state := State.IDLE
 
 var step_distance := 0.0
@@ -20,6 +22,15 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	var axis := Input.get_axis("move_left", "move_right")
+	var disabled: bool = health.dead or health.stun>0
+	var evading: bool = dodge.advance(delta,axis,not disabled and not combat.stage and is_on_floor() and not jump_requested and not combat.pressed)
+	if disabled or evading:
+		jump_requested = false
+		combat.pressed = false
+		velocity.x = dodge.direction*dodge.speed if evading else move_toward(velocity.x,0,delta*1200)
+		velocity.y += gravity*delta
+		move_and_slide()
+		return
 	combat.advance(delta,axis)
 	var target: float = axis * speed * (combat.move_scale if combat.stage else 1.0)
 	velocity.x = move_toward(velocity.x, target, delta * (braking if axis == 0 else acceleration))

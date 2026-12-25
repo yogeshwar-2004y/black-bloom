@@ -1,0 +1,24 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/enemy/creature.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/enemy/portrait.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/combat/damage_receiver.gd" id="3"]
+[sub_resource type="RectangleShape2D" id="box"]
+size = Vector2(74,64)
+[node name="Creature" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1")
+boss = false
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0,-32)
+shape = SubResource("box")
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("3")
+max_health = 48
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0,-32)
+shape = SubResource("box")
+[node name="Portrait" type="Node2D" parent="."]
+script = ExtResource("2")

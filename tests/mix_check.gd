@@ -34,12 +34,15 @@ func run() -> void:
 		tap.buffer_length = 4.0
 		AudioServer.add_bus_effect(AudioServer.get_bus_index(bus),tap)
 		taps[bus] = tap
-	var lengths := {"title":64.0,"forest":90.0,"combat":68.571}
-	var scenes := ["main/title","levels/phase_1_test_level","levels/phase_2_combat_test"]
+	var lengths := {"title":64.0,"forest":90.0,"guardian":80.0,"corruption":63.529,"combat":68.571}
+	var scenes := ["main/title","levels/phase_1_test_level","levels/phase_3_boss_arena","levels/phase_2_combat_test"]
 	for theme in lengths:
 		reset()
-		change_scene_to_file("res://scenes/%s.tscn" % scenes.pop_front())
-		await scene_changed
+		if theme=="corruption":
+			current_scene.get_node("Creature/Hurtbox").take_damage(85,1,Vector2.ZERO,0)
+		else:
+			change_scene_to_file("res://scenes/%s.tscn" % scenes.pop_front())
+			await scene_changed
 		await wait(2.25)
 		var player: AudioStreamPlayer = audio.tracks[theme]
 		var duration := player.stream.get_length()

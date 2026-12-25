@@ -24,8 +24,8 @@ Choose Combat Test. Tap J or left click once for each swing while grounded. Aim 
 | Back or resume | Circle | B | Escape |
 | Pause | Options | Menu | Escape |
 | Restart | Options → Restart Level | Menu → Restart Level | R |
-| Dodge (reserved) | Circle | B | Shift |
-| Interact (reserved) | Triangle | Y | E |
+| Dodge | Circle | B | Shift |
+| Interact | Triangle | Y | E |
 
 Input Settings is available on title and pause screens. Select a row and confirm to cycle. Swap jump and strike while keeping menu buttons fixed, select W/K instead of Space/J, choose 15–40% movement dead zone in 5% increments or toggle impact rumble. Defaults are 25%, standard layout and vibration enabled. Settings persist in user://controls.cfg. Back returns focus to settings. Cancel on the title focuses Exit for a separate confirmation.
 
