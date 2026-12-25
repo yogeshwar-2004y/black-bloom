@@ -1,3 +1,9 @@
+# Phase 4 forest mix
+
+Original temporary project audio. The existing 90-second forest_exploration.ogg was rendered again with tools/score/render.cpp after reducing sustained bass and low string gain. An 88 Hz, 12 dB/octave high-pass filter on Music also affects the other themes. Five reusable players use two-second crossfades. Stalker proximity switches to combat inside 400 units and releases beyond 600 or on defeat. Area gain changes smoothly against the forest bed.
+
+The new tools/score/wild.cpp source supplies falls and canopy loops plus 14 one-shots. A listener follows the hero. Five pooled Ambience voices use distance attenuation, randomized pitch and a shared 330 ms interval. The river and canopy have separate spatial loops. Fruit and checkpoint cues use SFX. Master, Music, SFX and Ambience default to 80%, 45%, 70% and 35% and retain user settings. Haptics use discrete gameplay events only. All 46 Ogg resources ship inside the pack.
+
 # Phase 2.2 • Original temporary audio
 
 All 18 stereo Vorbis files under assets/audio are original temporary project audio. The offline score and sound design use synthesized instruments and noise. No external recording, sample pack or third-party composition is used. No third-party music credit is required. These arrangements still need listening review and production orchestration.

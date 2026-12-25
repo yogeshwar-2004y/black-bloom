@@ -1,3 +1,7 @@
+# Phase 4
+
+The player identified the controller as Xbox even though Godot reported PS4 Controller. The observed gate state had both abilities and all four seed upgrades. Y triggered a failing resource load in 0.4.0. In 0.4.1 the simulated Y event entered the Sanctum from the recovery shortcut. Check the physical gate, reconnect and unlock rumble on the corrected build. Earlier device observations below are historical.
+
 # Controller verification • 0.3.0
 
 On the development Mac the desktop runtime detected a PS4 Controller with vibration support. The player confirmed Circle dodge and Square combat in Phase 3. Earlier observations covered movement, menus, jumping and vibration. Phase 3 vibration feel, physical reconnect and a full human boss clear remain unverified. No physical Xbox test was performed.

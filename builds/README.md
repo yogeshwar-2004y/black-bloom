@@ -1,3 +1,9 @@
+# Black Bloom 0.4.1
+
+**Interrupted 0.4.0 run** — Open ResumeSanctum.app beside BlackBloom41.app to reconstruct both abilities and four seeds at the final lamp. Press Y to enter. Keep the two apps together. The shortcut always recreates this fixed checkpoint.
+
+Open BlackBloom41.app and choose Living Forest. Use GODOT=/path/to/Godot sh tests/package_local.sh from the project root with Godot 4.8. Close this version before rebuilding it. Keep a different bundle path for a concurrently running build. The package embeds the debug-capable engine and its own game.pck.
+
 # Black Bloom 0.3.0
 
 Open BlackBloom30.app and select Dark Forest. The self-contained development bundle contains its own Godot engine and game.pck. Earlier builds remain separate.

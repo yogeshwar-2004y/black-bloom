@@ -103,6 +103,19 @@ func run() -> void:
 	audio.play("impact")
 	await wait(0.25)
 	verify("muted effects with music",AudioServer.is_bus_mute(AudioServer.get_bus_index("SFX")) and peak("Master")>0.005)
+	change_scene_to_file("res://scenes/levels/phase_4_living_forest.tscn")
+	await scene_changed
+	audio.volumes[3]=0.35
+	audio.apply_mix()
+	current_scene.hero.position = Vector2(1640,475)
+	await wait(2.35)
+	reset()
+	await wait(0.50)
+	var river := peak("Ambience")
+	var total := peak("Master")
+	verify("river mix",river>0.001 and total<1 and audio.tracks.forest.playing,[river,total])
+	for source in current_scene.beds+current_scene.voices:
+		source.stop()
 	audio.silence()
 	await wait(0.2)
 	quit(failures)

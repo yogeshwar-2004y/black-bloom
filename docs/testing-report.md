@@ -1,3 +1,20 @@
+# Phase 4 • 26 December 2026 • 0.4.1
+
+Godot 4.8 stable on Apple M2. The Phase 3 baseline passed 18 runs. Final tests passed 24 of 24 runs with 60 Hz physics and simulated 30, 60 and 120 FPS. These rates are test inputs, not measured rendering performance.
+
+| Suite | Evidence at all three rates |
+|---|---|
+| trail, combat, controller, feedback | Movement, menus, switching, reconnect simulation, keyboard, pad, prompt overrides, combo and motor requests passed |
+| guardian, journey | Original Stalker, dodge, two Guardian phases and victory passed |
+| wood | F01–10, W01–10, A01–12, P05–08 and P10. Focused scene checks include placement, lamp recovery, seed, wildlife paths, cue dispatch, interactions, crumble collision and boss handoff |
+| crossing | A13 and P01–12. Simulated D-pad, stick and face buttons traversed from title to Guardian victory. Reached the wall branch at y −415 and exited with 14 HP. No teleports or injected damage |
+
+The 0.4.0 desktop session displayed the gate, both skills and 120 HP. The player identified an Xbox pad and reported Y failed. Godot reported PS4 Controller. The log shows Interact reached the scene loader and the arena failed to open after a running pack was replaced. A later title load failed too. 0.4.1 uses a separate bundle and preloads the arena. A standalone copy of the crossing test run against the shipped pack at simulated 60 FPS passed through victory. ResumeSanctum.app with tests/gate.gd and a simulated PS4 device name displayed Y at (10300, −555) and entered Sanctum with 120 HP. Physical retest of the corrected gate is pending.
+
+S01–07 and S11–12 use state, sample dispatch and playback checks. For S08 the same four cascaded one-pole low-pass filters at 100 Hz measured the old and new stereo 32 kHz source renders at −31.07 and −39.19 dBFS RMS. Full-band RMS changed from −18.67 to −18.68 dBFS. For S09 the player reported the audio was OK. Extended listening and individual speaker tests remain open. For S10 the packaged real-time mixer passed both mute directions and all five loop wraps. The combo master peak was 0.541 and the river master peak was 0.064. The export log lists 46 Vorbis resources. Headless Godot logged a system CA lookup warning. No game script errors appeared in the final runs.
+
+Run the eight named scripts via Godot --headless --fixed-fps 60 --script tests/wood.gd, substituting the suite and rate. Use the packaged executable with --headless --script and the absolute path of tests/mix_check.gd at real time. Use the recovery launcher executable for tests/gate.gd.
+
 # Phase 3 • 26 December 2026
 
 Godot 4.8 stable 6b1d9928d on Apple M2. Baseline 963a991 passed all 12 prior runs before branching. Final runs used 60 Hz physics. Each cell represents a completed suite with zero failures.

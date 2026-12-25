@@ -1,3 +1,15 @@
+# Black Bloom • Phase 4 • 0.4.1
+
+**Interrupted 0.4.0 run** — Open ResumeSanctum.app beside BlackBloom41.app to reconstruct both abilities and four seeds at the final lamp. Press Y to enter. Keep the two apps together. The shortcut always recreates this fixed checkpoint.
+
+Open builds/BlackBloom41.app on the development Mac and choose **Living Forest**. Travel from Chera to the Lotus Sanctum. Collect three blue fruits for Double Jump and three amber fruits for Wall Grip. Lamp progress lasts through retries until you return to title or quit.
+
+[Route and screenshots](docs/living-forest.md) · [Testing](docs/testing-report.md) · [Known issues](docs/known-issues.md)
+
+![River Crossing](docs/phase4/bb-River40.png)
+
+Earlier builds and development notes follow.
+
 # Black Bloom • The Last Bloom
 
 ## Phase 3 • 0.3.0

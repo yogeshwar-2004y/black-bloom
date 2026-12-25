@@ -1,3 +1,10 @@
+# 0.4.1 • Living Forest • 26 December 2026
+
+- Connected Chera, the river, shrine, Stalker clearing, vertical forest and existing Guardian arena.
+- Added wildlife, positional calls, eight lamps, four optional health rewards, six ability fruits, double jumps, wall kicks, moving and crumbling ledges, vines and spring caps.
+- Remixed the exploration track, added adaptive ambience and preserved the sword haptic profiles.
+- Preloaded the Sanctum, retained upgrades on boss retry and separated the corrected bundle from 0.4.0.
+
 # 0.1.0 • Phase 1
 
 - Initialized Godot project, input settings, 16:9 scaling, collision layers and Git exclusions.

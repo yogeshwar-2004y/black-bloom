@@ -1,3 +1,9 @@
+# Phase 4 review
+
+Use BlackBloom41.app. An earlier 0.4.0 session reported a missing Sanctum after its pack was replaced while running. The new app preloads the arena and supports a retry on transition failure. Never rebuild over an active game. A running older session cannot transfer its pickups to the new app.
+
+Progress is session-only. Wildlife and traversal use limited illustrated key poses. Ear movement and landing detail need additional animation. Waterfall motion is concentrated in the river surface and spray. The wildlife calls are synthesized. Independent listening, hardware reconnect and sustained frame-time testing remain open. This is a local Mac development build. See [art handoff](living-forest.md).
+
 # Phase 3 review items
 
 The Mac build is a local development bundle with an embedded engine. Distribution signing, other devices, long-session performance and hardware reconnect remain unverified. The user confirmed Circle and Square. Phase 3 rumble feel needs a physical review. The score and effects are original temporary audio.

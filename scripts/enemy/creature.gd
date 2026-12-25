@@ -4,6 +4,7 @@ enum {IDLE,PATROL,ALERT,CHASE,ATTACK_TELEGRAPH,ATTACK,ATTACK_RECOVERY,STAGGER,HU
 signal changed(state: int)
 signal impact(point: Vector2, heavy: bool)
 @export var boss := false
+@export var patrol_offset := 0.0
 @export var sight := 400.0
 @onready var hero := $"../Arulvendan"
 @onready var hp := $Hurtbox
@@ -99,8 +100,8 @@ func _physics_process(delta: float) -> void:
 				if age>=0.60:
 					enter(PATROL)
 			else:
-				if position.x<=648 or position.x>=986 or is_on_wall():
-					face = 1 if position.x<=648 else -1
+				if position.x<=648+patrol_offset or position.x>=986+patrol_offset or is_on_wall():
+					face = 1 if position.x<=648+patrol_offset else -1
 				velocity.x = face*58
 		ALERT:
 			if age>=0.42:
@@ -112,7 +113,7 @@ func _physics_process(delta: float) -> void:
 				move = cycle[pattern%cycle.size()]
 			var reach := 108 if not boss else (244 if move=="Root Sweep" else 514)
 			if not boss and distance>sight+110:
-				face = 1 if position.x<818 else -1
+				face = 1 if position.x<818+patrol_offset else -1
 				enter(PATROL)
 			elif distance<=reach:
 				enter(ATTACK_TELEGRAPH)

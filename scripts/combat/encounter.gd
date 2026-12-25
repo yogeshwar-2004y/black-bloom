@@ -13,6 +13,15 @@ var freeze := 0.0
 
 func _ready() -> void:
 	if foe.boss:
+		if get_tree().has_meta("forest_run"):
+			var progress: Vector3i = get_tree().get_meta("forest_run")
+			var skills := preload("res://scripts/wood/traversal.gd").new()
+			skills.wind = progress.x
+			skills.root = progress.y
+			hero.traversal = skills
+			hero.add_child(skills)
+			hero.health.max_health += progress.z*5
+			hero.health.health = hero.health.max_health
 		var plate: Sprite2D = $Forest/Sky.grove
 		plate.texture = preload("res://assets/environments/backgrounds/lotus_sanctum.png")
 		plate.scale = Vector2.ONE*maxf(1281.0/plate.texture.get_width(),721.0/plate.texture.get_height())

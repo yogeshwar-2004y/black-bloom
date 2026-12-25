@@ -48,17 +48,23 @@ func _ready() -> void:
 	_button(mix,"Back",_mix)
 	mix.hide()
 	if not in_game:
+		if get_tree().has_meta("forest_run"):
+			get_tree().remove_meta("forest_run")
 		Soundscape.location("title")
+		if get_tree().has_meta("recover_gate"):
+			_living.call_deferred()
 	else:
 		Soundscape.location({"SwordYard":"combat","Sanctum":"guardian"}.get(get_parent().name,"forest"))
 	if not in_game:
-		_button(panel,"Dark Forest",_forest)
+		_button(panel,"Encounter Test",_forest)
+		_button(panel,"Living Forest",_living)
+		panel.add_theme_constant_override("separation",7)
 		_button(panel,"Exit",Soundscape.close_game)
 	_label(controls,"Input Settings",40,gold)
 	bindings.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	bindings.add_theme_font_size_override("font_size",19)
 	controls.add_child(bindings)
-	for callback in [_swap,_keys,_zone,_rumble,_defaults,_controls]:
+	for callback in [_swap,_keys,_zone,_rumble,_defaults,_prompts,_controls]:
 		_button(controls,"",callback)
 		controls.get_child(-1).custom_minimum_size = Vector2(374,43)
 	footer.position = Vector2(0,656)
@@ -164,7 +170,7 @@ func _refresh() -> void:
 		mix.get_child(i+2).text = caption+"    ·    "+detail
 	var back := "Back" if controls.visible or mix.visible else ("Main Menu" if ended else ("Resume" if in_game else "Focus Exit"))
 	footer.text = "%s     •     %s   Navigate       %s   Select       %s   %s" % [
-		"Controller disconnected" if disconnected else Controls.family,Controls.label("navigate"),Controls.label("confirm"),Controls.label("cancel"),back]
+		"Controller disconnected" if disconnected else Controls.prompt_family(),Controls.label("navigate"),Controls.label("confirm"),Controls.label("cancel"),back]
 	bindings.text = "%s   Move     •     %s   Jump     •     %s   Attack\n%s   Pause     •     %s\n%s   Dodge and %s   Interact" % [
 		Controls.label("move"),Controls.label("jump"),Controls.label("attack"),Controls.label("pause"),Controls.label("restart") if Controls.device>=0 else "R   Restart",Controls.label("dodge"),Controls.label("interact")]
 	controls.get_child(2).text = "Gamepad   ·   "+("Swap jump / attack" if Controls.swapped else "Standard")
@@ -172,7 +178,12 @@ func _refresh() -> void:
 	controls.get_child(4).text = "Stick dead zone   ·   %d%%" % roundi(Controls.ZONES[Controls.zone]*100)
 	controls.get_child(5).text = "Vibration   ·   "+("On" if Controls.vibration else "Off")
 	controls.get_child(6).text = "Restore defaults"
-	controls.get_child(7).text = "Back"
+	controls.get_child(7).text = "Button labels   ·   "+Controls.STYLES[Controls.style]
+	controls.get_child(8).text = "Back"
+
+func _prompts() -> void:
+	Controls.style = (Controls.style+1)%Controls.STYLES.size()
+	Controls.save()
 
 func _swap() -> void:
 	Controls.swapped = not Controls.swapped
@@ -191,6 +202,7 @@ func _rumble() -> void:
 	Controls.save()
 
 func _defaults() -> void:
+	Controls.style = 0
 	Controls.zone = 2
 	Controls.swapped = false
 	Controls.alternate_keys = false
@@ -281,7 +293,11 @@ func _start() -> void:
 
 func _restart() -> void:
 	get_tree().paused = false
-	get_tree().reload_current_scene()
+	if get_tree().current_scene.has_method("respawn"):
+		hide()
+		get_tree().current_scene.respawn()
+	else:
+		get_tree().reload_current_scene()
 
 func _title() -> void:
 	get_tree().paused = false
@@ -292,6 +308,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		await RenderingServer.frame_post_draw
 		var path := "user://%s.png" % get_tree().current_scene.name
 		get_viewport().get_texture().get_image().save_png(path)
+
+func _living() -> void:
+	get_tree().change_scene_to_file("res://scenes/levels/phase_4_living_forest.tscn")
 
 func _forest() -> void:
 	get_tree().change_scene_to_file("res://scenes/levels/phase_3_forest_encounter.tscn")

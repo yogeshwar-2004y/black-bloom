@@ -3,9 +3,10 @@ extends Node
 signal cue_played(cue: String)
 const BUSES := ["Master","Music","SFX","Ambience"]
 const THEMES := ["title","forest","combat","guardian","corruption"]
-const CUES := ["step","jump","land","swing1","swing2","swing3","impact","straw","finish","select","confirm","pause","resume","leaves","alert","lunge","wound","wither","awaken","slam","bark","rupture","release","evade"]
+const CUES := ["step","jump","land","swing1","swing2","swing3","impact","straw","finish","select","confirm","pause","resume","leaves","alert","lunge","wound","wither","awaken","slam","bark","rupture","release","evade","windfruit","rootfruit","lamp","gift","twig","creak"]
 const FADE_SECONDS := 2.0
 const PATHS := {
+	"falls":"ambience/falls", "canopy":"ambience/canopy",
 	"guardian":"music/guardian", "corruption":"music/corruption",
 	"title":"music/main_menu_theme", "forest":"music/forest_exploration",
 	"combat":"music/combat_theme", "grove":"ambience/forest_ambience",
@@ -31,6 +32,11 @@ func _ready() -> void:
 		if AudioServer.get_bus_index(channel) < 0:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count-1,channel)
+	var cut := AudioEffectHighPassFilter.new()
+	cut.cutoff_hz = 88
+	cut.resonance = 0.1
+	cut.db = AudioEffectFilter.FILTER_12DB
+	AudioServer.add_bus_effect(AudioServer.get_bus_index("Music"),cut)
 	AudioServer.add_bus_effect(0,AudioEffectHardLimiter.new())
 	if OS.get_cmdline_args().has("--script"):
 		settings_path = "user://mix-test.cfg"

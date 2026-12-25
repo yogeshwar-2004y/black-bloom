@@ -133,10 +133,10 @@ void score(int mode){
  for(int b=0;b<int(progression.size());b++){
     int chord=progression[b]; auto v=chords[chord];
     double time=b*beat*4, swell=.76+.23*sin(T*(b+5.)/progression.size()*2);
-    if(b%2==0)a.bow(time-.35,8*beat,38,.083,0);
+    if(b%2==0)a.bow(time-.35,8*beat,38,mode==1?.009:.083,0);
     for(int j=0;j<5;j++){
        double g[]={.22,.145,.135,.092,.046};
-       a.bow(time-.37+u()*.18,4*beat+.06,v[j],g[j]*swell,(j%2?-.37:.34)*(j?1:.18));
+       a.bow(time-.37+u()*.18,4*beat+.06,v[j],g[j]*swell*(mode==1 && j==0?.28:1.),(j%2?-.37:.34)*(j?1:.18));
     }
     // Alternating harp/veena answers, leaving air for the reed.
     int arp[][6]={{1,2,4,3,2,1},{2,3,1,4,2,3},{1,3,2,4,3,2},{2,1,3,2,4,1}};
@@ -288,4 +288,5 @@ int main(int argc,char**){
  if(argc==1){nature();effects();score(1);score(0);score(2);}
  rng.seed(429);
  guardian(false);guardian(true);calls();
+ return 0;
 }

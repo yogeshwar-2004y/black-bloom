@@ -9,6 +9,12 @@ const BASE := {"jump":JOY_BUTTON_A,"attack":JOY_BUTTON_X,"dodge":JOY_BUTTON_B,
 	"menu_up":JOY_BUTTON_DPAD_UP,"menu_down":JOY_BUTTON_DPAD_DOWN}
 const AXES := {"move_left":-1,"move_right":1,"menu_up":-1,"menu_down":1}
 const ZONES := [0.15,0.20,0.25,0.30,0.35,0.40]
+const STYLES := ["Auto","Xbox","PlayStation"]
+var style := 0
+
+func prompt_family() -> String:
+	return family if device<0 or style==0 else STYLES[style]
+
 var device := -1
 var family := "Keyboard"
 var zone := 2
@@ -24,6 +30,9 @@ func _ready() -> void:
 		settings_path = "user://test-input.cfg"
 	else:
 		read_settings()
+	if OS.get_cmdline_user_args().has("--recover-sanctum"):
+		style = 1
+		get_tree().set_meta("recover_gate",true)
 	apply()
 	Input.joy_connection_changed.connect(connection)
 	for id in Input.get_connected_joypads():
@@ -34,6 +43,7 @@ func _ready() -> void:
 func read_settings() -> void:
 	var config := ConfigFile.new()
 	if config.load(settings_path) == OK:
+		style = clampi(config.get_value("input","prompts",0),0,2)
 		zone = clampi(config.get_value("input","zone",2),0,ZONES.size()-1)
 		swapped = config.get_value("input","swap",false)
 		alternate_keys = config.get_value("input","keys",false)
@@ -41,6 +51,7 @@ func read_settings() -> void:
 
 func save() -> void:
 	var config := ConfigFile.new()
+	config.set_value("input","prompts",style)
 	config.set_value("input","zone",zone)
 	config.set_value("input","swap",swapped)
 	config.set_value("input","keys",alternate_keys)
@@ -116,7 +127,7 @@ func label(action: String) -> String:
 	if action == "move" or action == "navigate":
 		return "Left stick / D-pad"
 	if action == "pause" or action == "restart":
-		var start := "Options" if family=="PlayStation" else ("Menu" if family=="Xbox" else "Start")
+		var start := "Options" if prompt_family()=="PlayStation" else ("Menu" if prompt_family()=="Xbox" else "Start")
 		return start+" → Restart" if action=="restart" else start
 	var names := {"Xbox":["A","B","X","Y"],"PlayStation":["Cross","Circle","Square","Triangle"],"Gamepad":["South","East","West","North"]}
-	return names[family][layout[action]]
+	return names[prompt_family()][layout[action]]

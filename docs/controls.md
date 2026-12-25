@@ -1,3 +1,11 @@
+## Controller labels
+
+Input Settings → Button labels cycles Auto, Xbox and PlayStation. The override is saved independently from button layout. ResumeSanctum.app selects Xbox labels for recovery. Keyboard input still shows keyboard prompts.
+
+# Living Forest
+
+Use Cross / A / Space once on the ground and again in the air after three Windfruits. After three Rootfruits, double jump into golden roots and tap the same action again to kick away. Use Triangle / Y / E at the vine and gate. Hold right during the vine climb to leap right. These prompts follow the current device and action mapping.
+
 # Controls
 
 | Input | Effect |

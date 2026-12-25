@@ -14,6 +14,7 @@ signal state_changed(state: State)
 var state := State.IDLE
 
 var step_distance := 0.0
+var traversal: Node
 var jump_requested := false
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -36,6 +37,8 @@ func _physics_process(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, target, delta * (braking if axis == 0 else acceleration))
 	if axis and not combat.stage:
 		$Figure.face(axis)
+	if traversal:
+		traversal.tick(delta,axis)
 	if not combat.stage and is_on_floor() and jump_requested:
 		velocity.y = jump_velocity
 		Soundscape.play("jump")
