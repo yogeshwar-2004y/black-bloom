@@ -21,6 +21,7 @@ position = Vector2(260,280)
 shape = SubResource("wall")
 position = Vector2(1020,280)
 [node name="Arulvendan" parent="." instance=ExtResource("1")]
+z_index = 1
 position = Vector2(610,464)
 [node name="Dummy" parent="." instance=ExtResource("2")]
 position = Vector2(674,464)

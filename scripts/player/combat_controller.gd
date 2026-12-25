@@ -36,7 +36,7 @@ func _begin(index: int, axis: float) -> void:
 	queued = false
 	buffered_until = -1
 	facing = signf(axis) if axis else signf(figure.transform.x.x)
-	figure.scale = Vector2(facing,1)
+	figure.face(facing)
 	attack_started.emit(stage)
 
 func cancel() -> void:

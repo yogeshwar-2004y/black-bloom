@@ -2,13 +2,15 @@
 
 ## Phase 2.2 • 0.2.2
 
-Launch builds/BlackBloom22.app on the development Mac. Pick Movement Test or Combat Test. Audio Settings is available from title and pause. The score and effects currently use temporary test cues. Relaunch for the revised PS4 finishing pulse.
+Launch **builds/BlackBloom22Refined.app** on the development Mac. Movement Test plays the 90-second forest arrangement. Combat Test plays the faster yard variation. The title plays a quieter theme. All three are original temporary compositions. Audio Settings on the title and pause menus offers independent Master, Music, SFX and Ambience levels. Existing settings carry forward.
 
-![Finisher](docs/bb-Finish22.png)
+Arulvendan's artwork is 18% larger with unchanged physics and weapon damage. Compare [before](docs/refinement/bb-ForestBefore.png) and [after](docs/refinement/bb-ForestAfter.png) at 1× zoom.
+
+![Finisher](docs/refinement/bb-FinishAfter.png)
 
 [Character](docs/character-design.md) · [Animation](docs/animation-system.md) · [Haptics](docs/controller-haptics.md) · [Audio](docs/audio-system.md) · [Tests](docs/testing-report.md)
 
-Use the verification loop below with feedback added to the list of suites. The current package script produces BlackBloom22.app. With templates installed use builds/BlackBloom22Release.app for the release path. Follow AGENTS.md in every future phase.
+Use the verification loop below and the packaged mix check in the testing report. The current package script produces BlackBloom22Refined.app. With templates installed use builds/BlackBloom22Release.app for the release path. Follow AGENTS.md in every future phase.
 
 ## Previous milestones
 
@@ -26,7 +28,7 @@ From the project root use Godot 4.8 stable with the Compatibility renderer.
 export GODOT="$HOME/Downloads/Godot.app/Contents/MacOS/Godot"
 "$GODOT" --headless --editor --quit
 for rate in 30 60 120; do
-  for suite in controller combat trail; do
+  for suite in controller combat trail feedback; do
     "$GODOT" --headless --fixed-fps "$rate" --script "tests/$suite.gd" || exit 1
   done
 done

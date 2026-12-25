@@ -1,18 +1,19 @@
 #!/bin/sh
 set -eu
 : "${GODOT:?Set GODOT to the Godot executable}"
-"$GODOT" --headless --log-file /tmp/blackbloom-pack.log --export-pack macOS builds/bloom22.pck
-app=builds/BlackBloom22.app/Contents
+mkdir -p builds
+"$GODOT" --headless --log-file /tmp/blackbloom-pack.log --export-pack macOS builds/bloom22refined.pck
+app=builds/BlackBloom22Refined.app/Contents
 mkdir -p "$app/MacOS" "$app/Resources"
 ditto "$(dirname "$GODOT")/../.." "$app/Resources/Godot.app"
-cp builds/bloom22.pck "$app/Resources/game.new"
+cp builds/bloom22refined.pck "$app/Resources/game.new"
 mv "$app/Resources/game.new" "$app/Resources/game.pck"
 cat > "$app/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>BlackBloom</string>
 <key>CFBundleName</key><string>Black Bloom</string>
-<key>CFBundleIdentifier</key><string>game.blackbloom.phase22</string>
+<key>CFBundleIdentifier</key><string>game.blackbloom.refined</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>0.2.2</string>
 <key>CFBundleVersion</key><string>1</string>

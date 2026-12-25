@@ -33,4 +33,4 @@ Use the D-pad or tilt vertically past 50% for menu choices. Hold for 400 ms to s
 
 ## Audio Settings • Phase 2.2
 
-Select Audio Settings on the title or pause screen. Move vertically using the D-pad, left stick or arrows. Adjust with D-pad left/right or arrows. Confirm or click to advance 5 percentage points and wrap after 100%. Zero mutes a bus. Adjust Master, Music, Sound effects, Vibration and Vibration intensity. The toggle is shared with Input Settings. Cancel returns to the prior panel.
+Select Audio Settings on the title or pause screen. Move vertically using the D-pad, left stick or arrows. Adjust with D-pad left/right or arrows. Confirm or click to advance 5 percentage points and wrap after 100%. Zero mutes a bus. Adjust Master, Music, Sound effects, Vibration, Vibration intensity and Ambience. The toggle is shared with Input Settings. Cancel returns to the prior panel.

@@ -41,9 +41,6 @@ func _draw() -> void:
 	draw_circle(center,13,Color("aa3033"))
 	draw_circle(center,7,straw)
 	draw_circle(center,3,wood)
-	draw_rect(Rect2(-55,-129,110,36),Color("091625"))
-	draw_rect(Rect2(-50,-101,100.0*receiver.health/receiver.max_health,4),Color("ff835e"))
-	draw_string(ThemeDB.fallback_font,Vector2(-55,-107),"%d HP" % receiver.health,HORIZONTAL_ALIGNMENT_CENTER,110,16)
 	if flash > 0:
 		var t := 1-flash/0.36
 		var tint := Color(1,0.87,0.43,1-t)

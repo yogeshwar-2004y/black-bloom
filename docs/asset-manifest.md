@@ -9,7 +9,7 @@ All character poses use scripts/player/figure.gd. Each clip interpolates two pha
 | JUMP | 2 | 90 × 96 | 0.38 s once at render rate | feet, 0/0 |
 | FALL | 2 | 90 × 96 | 0.6 s loop at render rate | feet, 0/0 |
 
-scripts/utilities/forest.gd draws the sky, temple, forest and motes. scripts/managers/terrain.gd draws grass, stone and the gate. scripts/ui/menu.gd uses system serif and engine fallback fonts. All graphics are prototype work. No audio or external art is included.
+scripts/utilities/forest.gd draws the sky, temple, forest and motes. scripts/managers/terrain.gd draws grass, stone and the gate. scripts/ui/menu.gd uses system serif and engine fallback fonts. All graphics are prototype work. This entry describes the original trail prototype.
 
 ## Controller-first visual prototype
 
@@ -32,16 +32,6 @@ Original generated artwork for this project. The following art is integrated for
 
 All sheets sample four equal normalized columns and rows, 313.5 × 313.5 source units per cell. Per-pose foot and hand positions are in scripts/player/frames.gd. Some cells are references only. Captures include Trail22.png and bb-Ready22, bb-Quick22, bb-Reverse22, bb-Finish22 and bb-Settings22 PNGs.
 
-### Audio replacement manifest
+### Phase 2.2 audio
 
-The filenames below are intended import paths relative to assets/audio. All production recordings are missing locally. Each current cue is a temporary original runtime test signal from scripts/audio/preview.gd. No external audio license is relied upon.
-
-| WAV filename | Category | Loop |
-|---|---|---|
-| title.wav, forest.wav, combat.wav | Music | Forward, full length |
-| grove.wav | Environmental bed | Forward, full length |
-| step.wav, jump.wav, land.wav | Movement | Once |
-| swing1.wav, swing2.wav, swing3.wav | Sword air | Once |
-| impact.wav, straw.wav, finish.wav | Contact and target | Once |
-| select.wav, confirm.wav, pause.wav, resume.wav | UI | Once |
-| leaves.wav | Random foliage detail | Once |
+See [the audio inventory](audio-system.md) for all 18 bundled OGG files, original temporary composition credits, loop points and rendering instructions. The runtime WAV previews have been removed.

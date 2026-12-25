@@ -24,7 +24,7 @@ func _physics_process(delta: float) -> void:
 	var target: float = axis * speed * (combat.move_scale if combat.stage else 1.0)
 	velocity.x = move_toward(velocity.x, target, delta * (braking if axis == 0 else acceleration))
 	if axis and not combat.stage:
-		$Figure.scale = Vector2(signf(axis),1)
+		$Figure.face(axis)
 	if not combat.stage and is_on_floor() and jump_requested:
 		velocity.y = jump_velocity
 		Soundscape.play("jump")

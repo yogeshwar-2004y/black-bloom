@@ -16,6 +16,8 @@ func _ready() -> void:
 		add_child(collider)
 
 func _draw() -> void:
+	for x in [-112,3584]:
+		draw_rect(Rect2(x,0,112,960),Color("07131c"))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 123
 	for span in RUNS:

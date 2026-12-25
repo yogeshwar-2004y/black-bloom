@@ -1,3 +1,20 @@
+# Phase 2.2 refinement • 26 December 2026
+
+Godot 4.8 stable on Apple M2, macOS. The trail, combat, controller and feedback suites each returned zero at fixed 30, 60 and 120 FPS with 60 Hz physics. All 12 runs passed. Headless runs still log the offline system certificate lookup warning. Earlier reports below describe older builds.
+
+- Synthetic keyboard and pad coverage includes analog and D-pad navigation, prompt switching, disconnect and reconnect, restart, jump, buffered attacks, held input, pause and resume, vibration events, volume persistence and crossfades. Dodge remains outside this phase.
+- At 60 FPS the four outward wall strikes left 116–118 world units from the foot origin to the screen edge. Both camera zooms, grounded strike transforms and body and attack dimensions passed. An initial test teleported into a raised platform. The corrected fixture drops onto each surface from above.
+- [Paired captures](character-design.md) from tests/gallery.gd show the same fixed pose at both scales for idle, running, jumping and all three hits. Reviewed ground contact, hand and blade placement, trail direction and HUD clearance. Run the gallery with a graphical display at fixed 60 FPS. It writes PNGs under /tmp.
+- Finder launched BlackBloom22Refined.app and displayed the title with PlayStation prompts. The desktop log detected PS4 Controller and reported rumble support. The user previously confirmed movement, menus, jump, combat and vibration while reporting similar-feeling hits. The current physical feel, disconnect cycle and other controllers remain unverified.
+- The packaged executable loaded all 18 imported OGG resources. The external test below used the bundle's game pack with the headless real-time mixer. Each theme played alone after its fade. Seeking 300 ms before each end showed playback crossing zero without a detected 5 ms silent gap. Forest pause and resume retained the playback instance. Ambience and independent Music and SFX muting passed.
+- In one default-level three-hit capture, target HP reached 66 and Master peaked at 0.603 linear (about −4.4 dBFS). SFX and Music captures before bus gain peaked at 0.743 and 0.376. These are sample measurements with randomized effects. Listening quality and hardware latency still need human review.
+
+Run from the project root without fixed FPS for the real-time check.
+
+```sh
+builds/BlackBloom22Refined.app/Contents/MacOS/BlackBloom --headless --verbose --script "$PWD/tests/mix_check.gd"
+```
+
 # Phase 1 verification
 
 Godot 4.8.stable.official.6b1d9928d on macOS. Headless editor import and scene loading succeeded. Replay tests/trail.gd with simulated keyboard events at 30, 60 and 120 fixed render FPS, physics at 60 Hz. All three runs returned zero. Measurements below come from the 60 FPS run.

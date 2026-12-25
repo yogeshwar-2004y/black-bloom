@@ -1,11 +1,18 @@
 extends Node
 
 signal cue_played(cue: String)
-const BUSES := ["Master","Music","SFX"]
+const BUSES := ["Master","Music","SFX","Ambience"]
 const THEMES := ["title","forest","combat"]
 const CUES := ["step","jump","land","swing1","swing2","swing3","impact","straw","finish","select","confirm","pause","resume","leaves"]
-const Preview = preload("res://scripts/audio/preview.gd")
-var volumes := [0.75,0.6,0.85]
+const FADE_SECONDS := 2.0
+const PATHS := {
+	"title":"music/main_menu_theme", "forest":"music/forest_exploration",
+	"combat":"music/combat_theme", "grove":"ambience/forest_ambience",
+	"step":"sfx/footsteps", "land":"sfx/landing", "impact":"sfx/sword_impact",
+	"swing1":"sfx/sword_swing_1", "swing2":"sfx/sword_swing_2", "swing3":"sfx/sword_swing_3",
+	"select":"sfx/menu_select", "confirm":"sfx/menu_confirm"
+}
+var volumes := [0.80,0.45,0.70,0.35]
 var tracks := {}
 var sounds := {}
 var voices: Array[AudioStreamPlayer] = []
@@ -14,7 +21,6 @@ var transition: Tween
 var ambient: AudioStreamPlayer
 var settings_path := "user://mix.cfg"
 var next_voice := 0
-var preview_names := []
 var leaf_delay := 5.0
 
 func _ready() -> void:
@@ -24,6 +30,7 @@ func _ready() -> void:
 		if AudioServer.get_bus_index(channel) < 0:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count-1,channel)
+	AudioServer.add_bus_effect(0,AudioEffectHardLimiter.new())
 	if OS.get_cmdline_args().has("--script"):
 		settings_path = "user://mix-test.cfg"
 	else:
@@ -34,28 +41,20 @@ func _ready() -> void:
 		player.stream = _asset(theme,true)
 		player.volume_linear = 0
 		tracks[theme] = player
-	ambient = _voice("SFX")
+	ambient = _voice("Ambience")
 	ambient.stream = _asset("grove",true)
 	ambient.volume_linear = 0
 	for cue in CUES:
 		sounds[cue] = _asset(cue,false)
 	for i in 8:
 		voices.append(_voice("SFX"))
-	if not preview_names.is_empty():
-		print("Temporary audio previews: ",preview_names)
 
-func _asset(key: String, repeat: bool) -> AudioStream:
-	var path := "res://assets/audio/"+key+".wav"
-	if ResourceLoader.exists(path):
-		var asset := load(path) as AudioStreamWAV
-		if asset:
-			asset.loop_mode = AudioStreamWAV.LOOP_FORWARD if repeat else AudioStreamWAV.LOOP_DISABLED
-			if repeat:
-				asset.loop_begin = 0
-				asset.loop_end = roundi(asset.get_length()*asset.mix_rate)
-			return asset
-	preview_names.append(key)
-	return Preview.make(key,repeat)
+func _asset(key: String, repeat: bool) -> AudioStreamOggVorbis:
+	var path := "res://assets/audio/%s.ogg" % PATHS.get(key,"sfx/"+key)
+	var asset := load(path) as AudioStreamOggVorbis
+	asset.loop = repeat
+	asset.loop_offset = 0
+	return asset
 
 func _voice(channel: String) -> AudioStreamPlayer:
 	var player := AudioStreamPlayer.new()
@@ -81,7 +80,6 @@ func apply_mix(save := false) -> void:
 		cfg.set_value("mix","strength",Haptics.intensity)
 		if cfg.save(settings_path)!=OK:
 			push_warning("Audio settings could not be saved")
-		Haptics.stop()
 
 func location(theme: String) -> void:
 	if theme==current:
@@ -94,10 +92,10 @@ func location(theme: String) -> void:
 		var p: AudioStreamPlayer = tracks[key]
 		if key == theme and not p.playing:
 			p.play()
-		transition.tween_property(p,"volume_linear",0.68 if key==theme else 0.0,1.1)
+		transition.tween_property(p,"volume_linear",1.0 if key==theme else 0.0,FADE_SECONDS)
 	if theme!="title" and not ambient.playing:
 		ambient.play()
-	transition.tween_property(ambient,"volume_linear",0.0 if theme=="title" else 0.35,1.1)
+	transition.tween_property(ambient,"volume_linear",0.0 if theme=="title" else 1.0,FADE_SECONDS)
 	transition.finished.connect(_settled)
 
 func _settled() -> void:

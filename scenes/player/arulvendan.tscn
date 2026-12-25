@@ -30,6 +30,7 @@ script = ExtResource("1")
 position = Vector2(0,-36)
 shape = SubResource("body")
 [node name="Figure" type="Node2D" parent="."]
+scale = Vector2(1.18, 1.18)
 script = ExtResource("2")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Figure"]
 [node name="CombatController" type="Node2D" parent="."]

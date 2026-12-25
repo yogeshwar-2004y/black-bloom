@@ -24,3 +24,9 @@ Added permanent project standards, configurable input presets, analog and D-pad 
 - Added capability-gated haptics, adjustable intensity and a two-part finishing pulse after PS4 feedback.
 - Added Music and SFX buses, menu and arena crossfades, eight effect voices, persistent mix settings and temporary cues pending production recordings.
 - Added feedback tests, visual capture replay and technical documentation.
+
+## 0.2.2 • Scale and soundtrack refinement
+
+- Enlarged Figure by 18% around its foot pivot, preserved facing scale and protected the outer swing margins. Moved dummy health clear of the sword and adjusted draw order.
+- Replaced runtime previews with three original temporary themes, a forest bed and 14 effects. Added independent ambience, two-second crossfades and a Master peak limiter.
+- Preserved physics, damage, bindings and haptic patterns. Added matched captures, edge checks and a real-time packaged mix test. Built BlackBloom22Refined.app for local Mac play.

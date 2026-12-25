@@ -1,19 +1,33 @@
-# Soundscape • temporary audio mode
+# Phase 2.2 • Original temporary audio
 
-The local build runs with **temporary mix-test sounds**. Three instrumental takes, a forest ambience and a one-shot reel were generated but could not be transferred to this Mac. No generated recording was auditioned, mastered or packaged. The steady pitch beds are for identifying bus transitions. They are not a finished score.
+All 18 stereo Vorbis files under assets/audio are original temporary project audio. The offline score and sound design use synthesized instruments and noise. No external recording, sample pack or third-party composition is used. No third-party music credit is required. These arrangements still need listening review and production orchestration.
 
-Soundscape creates Music and SFX buses routed to Master. Defaults are 75%, 60% and 85% for Master, Music and SFX. Zero mutes the relevant bus. Audio Settings writes user://mix.cfg and the shared vibration toggle uses user://controls.cfg. A sine tween crossfades between title, exploration and yard over 1.1 s. The yard represents an encounter for this phase. Repeated scene requests do not stack players. The forest bed runs in both levels. Eight round-robin voices limit simultaneous effects, with small pitch and gain changes. Landing gain follows speed. All current effects are local to the player or interface.
+| Scene | File relative to assets/audio | Duration | Arrangement |
+|---|---|---:|---|
+| Title | music/main_menu_theme.ogg | 64 s | 60 BPM, sparse plucked answers and breathy lead |
+| Movement Test | music/forest_exploration.ogg | 90 s | 64 BPM, layered bowed lines, drone, flute and light drum accents |
+| Combat Test | music/combat_theme.ogg | 68.571 s | 112 BPM, lower strings, driving plucks and hand drums |
+| Both levels | ambience/forest_ambience.ogg | 36 s | Wind, insects and bird calls |
 
-## Production handoff
+The score shares a returning D pedal and related flute phrases. Notes and reflections wrap across the render boundary. Godot loops the full tracks at offset zero. Fourteen one-shots in sfx/ cover footsteps, jump, landing, sword_swing_1 through sword_swing_3, sword_impact, straw, finish, menu_select, menu_confirm, pause, resume and leaves. Each uses the .ogg extension. See [the controls](controls.md).
 
-Use reviewed PCM WAVs under assets/audio with the exact names in asset-manifest.md. Godot imports these on the next editor scan. The loader prefers imported recordings and logs the keys using temporary previews. Check loop boundaries, mono compatibility, peak headroom, and masking of hit confirmation before approving. Cut the effects reel into individual files only after verifying each transient. Rebuild after import.
+## Runtime
 
-| Requested take | Brief |
-|---|---|
-| Title | 32 seconds at 60 BPM, intimate bamboo flute and plucked veena answer over bowed strings. Sustain the opening drone across the seam. |
-| Forest | 40 seconds at 72 BPM, wary strings and low drone with room for breath and environmental detail. |
-| Combat | 32 seconds at 120 BPM, short cellos, muted plucks and restrained hand percussion. Keep transients clear of sword hits. |
-| Grove | 22 seconds, soft wind, foliage, distant water, insects and occasional birds. |
-| Effects | 14 seconds, isolated sandal steps, movement, blade trajectories, straw and metal impacts, four UI cues and foliage. |
+Soundscape loads the imported streams once. Music has one reusable player per theme. A two-second sine crossfade starts at the current gains, cancels any prior transition and stops inactive players on completion. The yard represents the combat encounter in this build. Entering the same scene type keeps playback running. Pausing freezes gameplay while the score and ambient bed continue. Eight SFX voices handle transients. A Master limiter guards peaks. Haptic requests remain independent of audio gain and playback.
 
-Future Chera village brief: warm evening strings, plucked responses, unhurried breath and domestic space. Future cave brief: sparse bowed bass, stone reflections, long silences and occasional drops. Both are uncommissioned beyond these briefs.
+Fresh profiles use Master 80%, Music 45%, SFX 70% and Ambience 35%. Each bus mutes at zero. Audio Settings updates gains immediately and persists them with vibration strength in user://mix.cfg. Existing saved levels take precedence. The vibration toggle uses user://controls.cfg. [Settings capture](refinement/bb-Settings22.png)
+
+## Rebuilding the temporary material
+
+The app only needs the imported resources. For optional regeneration, set VORBIS_OGG, VORBIS_VORBIS and VORBIS_VORBISENC to the local shared libraries for libogg, libvorbis and libvorbisenc respectively. From the repository root on a 64-bit Mac run the following with a C++17 compiler and Python 3. Regeneration replaces the project OGGs. Keep the 32 kHz stereo PCM scratch output outside the project.
+
+```sh
+scratch=$(mktemp -d)
+mkdir -p "$scratch/music" "$scratch/ambience" "$scratch/sfx"
+clang++ -O3 -std=c++17 tools/score/render.cpp -o "$scratch/render"
+(cd "$scratch" && ./render)
+python3 tools/score/encode.py "$scratch"
+"$GODOT" --headless --editor --quit
+```
+
+For production replacements, retain the path and loop contract or update Soundscape and the duration checks together. Review full repeats on speakers and headphones, check mono balance and confirm the hit transients remain clear. Rebuild and rerun the packaged mix test.

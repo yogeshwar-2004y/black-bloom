@@ -24,6 +24,12 @@ var state_time := 0.0
 var previous := 0
 @onready var player: CharacterBody2D = get_parent()
 
+func face(direction: float) -> void:
+	# Mirror only the local horizontal basis around the authored foot pivot.
+	var basis := transform
+	basis.x.x = signf(direction)*absf(basis.x.x)
+	transform = basis
+
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	var library := AnimationLibrary.new()

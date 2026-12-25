@@ -41,7 +41,7 @@ func _ready() -> void:
 	mix_button = panel.get_child(-1)
 	_label(mix,"Audio Settings",40,gold)
 	_label(mix,"←   Adjust   →     •     Select to cycle",17,ivory)
-	for index in 5:
+	for index in 6:
 		_button(mix,"",_adjust.bind(index,1))
 		mix.get_child(-1).custom_minimum_size = Vector2(382,46)
 	_button(mix,"Back",_mix)
@@ -130,12 +130,14 @@ func _adjust(index: int, direction: int) -> void:
 	if index==3:
 		_rumble()
 		return
-	var level: float = Haptics.intensity if index==4 else Soundscape.volumes[index]
+	var channel := 3 if index==5 else index
+	var level: float = Haptics.intensity if index==4 else Soundscape.volumes[channel]
 	var percent := posmod(roundi(level*100)+5*direction,105)
 	if index==4:
+		Haptics.stop()
 		Haptics.intensity = percent/100.0
 	else:
-		Soundscape.volumes[index] = percent/100.0
+		Soundscape.volumes[channel] = percent/100.0
 	Soundscape.apply_mix(true)
 	_refresh()
 
@@ -151,9 +153,9 @@ func _controls() -> void:
 func _refresh() -> void:
 	if Controls.device >= 0:
 		disconnected = false
-	for i in 5:
-		var caption: String = ["Master","Music","Sound effects","Vibration","Vibration intensity"][i]
-		var amount: float = Soundscape.volumes[i] if i<3 else Haptics.intensity
+	for i in 6:
+		var caption: String = ["Master","Music","Sound effects","Vibration","Vibration intensity","Ambience"][i]
+		var amount: float = Haptics.intensity if i in [3,4] else Soundscape.volumes[3 if i==5 else i]
 		var detail := "%d%%" % roundi(amount*100)
 		if i==3:
 			detail = "On" if Controls.vibration else "Off"
@@ -236,7 +238,7 @@ func _input(event: InputEvent) -> void:
 	if mix.visible and (event.is_action("move_left") or event.is_action("move_right")):
 		get_viewport().set_input_as_handled()
 		var index := get_viewport().gui_get_focus_owner().get_index()-2
-		if index>=0 and index<5 and (event.is_action_pressed("move_left") or event.is_action_pressed("move_right")) and not event is InputEventJoypadMotion:
+		if index>=0 and index<6 and (event.is_action_pressed("move_left") or event.is_action_pressed("move_right")) and not event is InputEventJoypadMotion:
 			_adjust(index,1 if event.is_action_pressed("move_right") else -1)
 		return
 	if event.is_action("menu_down") or event.is_action("menu_up"):

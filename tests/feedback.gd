@@ -22,14 +22,18 @@ func run() -> void:
 	await press(JOY_BUTTON_A)
 	check("A02 mix",current_scene.mix.visible)
 	await press(JOY_BUTTON_DPAD_LEFT)
-	check("A03 master",is_equal_approx(audio.volumes[0],0.70))
+	check("A03 master",is_equal_approx(audio.volumes[0],0.75))
+	for row in 5:
+		await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_DPAD_LEFT)
+	check("A13 ambience",is_equal_approx(audio.volumes[3],0.30) and audio.ambient.bus=="Ambience")
 	audio.volumes[1]=0.0
 	audio.apply_mix(true)
 	check("A04 mute",AudioServer.is_bus_mute(AudioServer.get_bus_index("Music")) and not AudioServer.is_bus_mute(AudioServer.get_bus_index("SFX")))
 	audio.volumes[1]=1.0
 	audio.read_mix()
 	check("A05 persisted",audio.volumes[1]==0)
-	audio.volumes=[0.75,0.60,0.85]
+	audio.volumes=[0.80,0.45,0.70,0.35]
 	audio.apply_mix(true)
 	await press(JOY_BUTTON_B)
 	await press(JOY_BUTTON_DPAD_UP)
@@ -37,7 +41,7 @@ func run() -> void:
 	await press(JOY_BUTTON_A)
 	await ticks(22)
 	check("A06 crossfade",audio.tracks.title.volume_linear>0 and audio.tracks.combat.volume_linear>0)
-	await ticks(60)
+	await ticks(126)
 	check("A07 yard",audio.current=="combat" and audio.tracks.combat.playing and not audio.tracks.title.playing and audio.ambient.playing)
 	player = current_scene.get_node("Arulvendan")
 	var visual := player.get_node("Figure")
@@ -101,8 +105,33 @@ func run() -> void:
 	check("A10 UI",cues.has("pause") and cues.has("resume") and cues.has("confirm") and cues.has("select"))
 	change_scene_to_file("res://scenes/levels/phase_1_test_level.tscn")
 	await scene_changed
-	await ticks(90)
+	await ticks(145)
 	check("A11 forest",audio.current=="forest" and audio.tracks.forest.playing and not audio.tracks.combat.playing)
 	check("A12 bounded",audio.voices.size()==8 and audio.tracks.size()==3)
+	await edges(14,3570,1.0)
+	change_scene_to_file("res://scenes/levels/phase_2_combat_test.tscn")
+	await scene_changed
+	await edges(290,990,1.6)
 	print("Feedback failures ",failures)
 	await finish_suite()
+
+func edges(left: int, right: int, zoom: float) -> void:
+	player = current_scene.get_node("Arulvendan")
+	var visual := player.get_node("Figure")
+	var camera := root.get_camera_2d()
+	var body := player.get_node("CollisionShape2D")
+	var blade := player.get_node("CombatController/AttackHitbox/Shape")
+	check("V08b geometry",body.shape.size==Vector2(28,72) and blade.shape.size==Vector2(52,30) and player.scale==Vector2.ONE)
+	for side in [-1,1]:
+		player.position.x = left if side<0 else right
+		player.position.y = 360 # Drop from above both terrain heights.
+		player.velocity = Vector2.ZERO
+		stick(JOY_AXIS_LEFT_X,side)
+		await ticks(55)
+		await press(JOY_BUTTON_X)
+		await ticks(5)
+		var margin: float = 640.0/zoom-absf(camera.get_screen_center_position().x-player.position.x)
+		check("V09 clearance",margin>104 and camera.zoom.is_equal_approx(Vector2.ONE*zoom),margin)
+		check("V10 grounded strike",visual.attack==1 and visual.global_position==player.global_position and player.is_on_floor() and visual.transform.x.is_equal_approx(Vector2(1.18*side,0)) and visual.transform.y.is_equal_approx(Vector2(0,1.18)))
+		stick(JOY_AXIS_LEFT_X,0)
+		await ticks(30)
