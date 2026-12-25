@@ -11,3 +11,7 @@ Open BlackBloomCombat.app and select Combat Test. This local development bundle 
 ## Current • 0.2.1
 
 Open BlackBloomInput.app for controller support and illustrated environments. input.pck is the matching exported game pack. GrovePreview.app was a temporary inspection copy. Older builds preserve earlier phases.
+
+## Phase 2.2
+
+Open BlackBloom22.app for the illustrated protagonist and updated feedback. The standalone development runtime contains a copy of bloom22.pck. Relaunch after updating. ArtCheck.app is a temporary QA launcher, not the game.

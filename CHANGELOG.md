@@ -17,3 +17,10 @@
 # 0.2.1 • Controller-first foundation
 
 Added permanent project standards, configurable input presets, analog and D-pad navigation, contextual prompts, disconnect pause, optional vibration, painted grove and terrain, atmospheric effects, contact shadows and controller regression coverage. Existing gameplay and prior test history remain available.
+
+# 0.2.2 • Arulvendan, haptics and mix controls
+
+- Replaced the procedural protagonist with three illustrated sheets and a separate sword. Preserved the movement and combat contracts.
+- Added capability-gated haptics, adjustable intensity and a two-part finishing pulse after PS4 feedback.
+- Added Music and SFX buses, menu and arena crossfades, eight effect voices, persistent mix settings and temporary cues pending production recordings.
+- Added feedback tests, visual capture replay and technical documentation.

@@ -141,4 +141,4 @@ func run() -> void:
 	inputs.swapped = false
 	inputs.save()
 	print("Controller failures ",failures)
-	quit(failures)
+	await finish_suite()

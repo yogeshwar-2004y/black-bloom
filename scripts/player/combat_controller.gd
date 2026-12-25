@@ -18,7 +18,13 @@ var pressed := false
 var buffered_until := -1.0
 
 func _ready() -> void:
-	$AttackHitbox.hit_connected.connect(func(_target): Controls.buzz(stage == 3))
+	$AttackHitbox.hit_connected.connect(_connect_hit)
+	attack_started.connect(func(index): Soundscape.play("swing%d" % index))
+
+func _connect_hit(_target: Area2D) -> void:
+	Haptics.pulse(["light","reverse","finish"][stage-1])
+	Soundscape.play("finish" if stage==3 else "impact")
+	Soundscape.play("straw",0.43)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("attack") and player.is_on_floor():

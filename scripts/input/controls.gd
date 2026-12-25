@@ -120,7 +120,3 @@ func label(action: String) -> String:
 		return start+" → Restart" if action=="restart" else start
 	var names := {"Xbox":["A","B","X","Y"],"PlayStation":["Cross","Circle","Square","Triangle"],"Gamepad":["South","East","West","North"]}
 	return names[family][layout[action]]
-
-func buzz(strong: bool) -> void:
-	if vibration and device in Input.get_connected_joypads():
-		Input.start_joy_vibration(device,0.28,0.54 if strong else 0.16,0.10 if strong else 0.055)

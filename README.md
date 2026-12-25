@@ -1,5 +1,17 @@
 # Black Bloom • The Last Bloom
 
+## Phase 2.2 • 0.2.2
+
+Launch builds/BlackBloom22.app on the development Mac. Pick Movement Test or Combat Test. Audio Settings is available from title and pause. The score and effects currently use temporary test cues. Relaunch for the revised PS4 finishing pulse.
+
+![Finisher](docs/bb-Finish22.png)
+
+[Character](docs/character-design.md) · [Animation](docs/animation-system.md) · [Haptics](docs/controller-haptics.md) · [Audio](docs/audio-system.md) · [Tests](docs/testing-report.md)
+
+Use the verification loop below with feedback added to the list of suites. The current package script produces BlackBloom22.app. With templates installed use builds/BlackBloom22Release.app for the release path. Follow AGENTS.md in every future phase.
+
+## Previous milestones
+
 ## Controller-first build • 0.2.1
 
 Launch builds/BlackBloomInput.app. Choose Movement Test, Combat Test or Input Settings. Pause also offers Input Settings. See [controls](docs/controls.md) for the layout. Earlier releases below are historical.

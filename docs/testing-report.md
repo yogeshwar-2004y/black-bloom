@@ -73,3 +73,20 @@ All nine final Godot 4.8 headless runs returned zero at fixed 30, 60 and 120 FPS
 Hardware reconnect, physical rumble, Xbox and generic hardware remain unverified. Dodge awaits implementation. Retest actual controller families where available, including hot-plug during a swing, reconnect while paused, reset, drift and vibration. Simulated input cannot establish motor response, latency or physical comfort. The final pack was refreshed after correcting the initial footer. The keyboard-only headless runs cannot detect a real controller.
 
 Fixed an unused Button allocation reported as a leak, duplicate Restart wording and the initial back label. The new input branch retains the existing movement and combat tests. No distribution release was built.
+
+## Phase 2.2 • macOS Apple M2, Godot 4.8 stable
+
+Ran tests/trail.gd, tests/combat.gd, tests/controller.gd and tests/feedback.gd with --headless --fixed-fps 30, 60 and 120 at 60 Hz physics. All 12 final runs returned zero and reached their last assertion. The headless CA lookup diagnostic persisted. No script failures. Scene tests use temporary mix cues.
+
+| Scope | Evidence | Result |
+|---|---|---|
+| Movement and combat | Trail T01–T19 and combat C01–C26 including airtime, walls, complete 34 HP combo, direction and reset | Pass |
+| Controller | P01–P31 including analog, D-pad, hold suppression, navigation, switching and disconnect callbacks | Pass with synthetic events |
+| Character | V01–V08 verified idle, three attack stages, walk, run, rise, fall and both reaction hooks | Pass |
+| Haptics | H01–H08 verified no miss pulse, light/reverse/finish order, strong channel 0.08/0.40/0.72 at default intensity, no connected test device, disable, landing and cancellation on pause or disconnect | Pass for software behavior |
+| Audio | A01–A12 verified title playback, settings, master adjustment, independent mute and persistence, overlapping transition, settled yard and forest loops, movement, impact, UI and bounded voices | Pass for routing and temporary cues only |
+| Visual review | Desktop trail and packaged gallery captures show illustrated hero, independent sword, 92/82/66 HP and Audio Settings | Pass for prototype |
+| Physical PS4 Controller | Runtime detected PS4 Controller and reported vibration supported. User felt vibration but reported similar strikes. Changed pulse lengths and added finishing aftershock | Initial feedback confirmed, revised feel pending |
+| Music, effects and other hardware | Generated recordings could not be saved locally. No Xbox or generic hardware tested | Pending |
+
+The first finishing strike capture showed the sword overhead after damage. Moved the raised pose into startup, recaptured the active lunge and verified the displayed 66 HP. Redirected the ascent blade away from the face and enabled mipmaps. Fast forced --quit-after exits showed WAV playback references during shutdown. Added a mixer drain on normal close and in test teardown. The title Exit check and all final suites closed cleanly. The local desktop app was opened and the final pack compared byte for byte. The final shutdown change was tested headlessly.

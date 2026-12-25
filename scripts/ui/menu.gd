@@ -3,6 +3,8 @@ extends CanvasLayer
 @export var in_game := false
 var panel := VBoxContainer.new()
 var controls := VBoxContainer.new()
+var mix := VBoxContainer.new()
+var mix_button: Button
 var footer := Label.new()
 var bindings := Label.new()
 var settings: Button
@@ -17,7 +19,7 @@ func _ready() -> void:
 	shade.size = Vector2(1280,720)
 	shade.color = Color("071322aa" if in_game else "07132255")
 	add_child(shade)
-	for box in [panel,controls]:
+	for box in [panel,controls,mix]:
 		add_child(box)
 		box.position = Vector2(360 if in_game else 66,60)
 		box.custom_minimum_size = Vector2(560,574)
@@ -35,8 +37,21 @@ func _ready() -> void:
 		_button(panel,"Combat Test",_combat)
 	_button(panel,"Input Settings",_controls)
 	settings = panel.get_child(-1)
+	_button(panel,"Audio Settings",_mix)
+	mix_button = panel.get_child(-1)
+	_label(mix,"Audio Settings",40,gold)
+	_label(mix,"←   Adjust   →     •     Select to cycle",17,ivory)
+	for index in 5:
+		_button(mix,"",_adjust.bind(index,1))
+		mix.get_child(-1).custom_minimum_size = Vector2(382,46)
+	_button(mix,"Back",_mix)
+	mix.hide()
 	if not in_game:
-		_button(panel,"Exit",get_tree().quit)
+		Soundscape.location("title")
+	else:
+		Soundscape.location("combat" if get_parent().name=="SwordYard" else "forest")
+	if not in_game:
+		_button(panel,"Exit",Soundscape.close_game)
 	_label(controls,"Input Settings",40,gold)
 	bindings.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	bindings.add_theme_font_size_override("font_size",19)
@@ -97,8 +112,32 @@ func _button(box: VBoxContainer, caption: String, callback: Callable) -> void:
 	b.mouse_entered.connect(func():
 		if Controls.device < 0:
 			b.grab_focus())
+	b.focus_entered.connect(func(): Soundscape.play("select",0.26))
+	b.pressed.connect(func(): Soundscape.play("confirm",0.35))
 	b.pressed.connect(callback)
 	box.add_child(b)
+
+func _mix() -> void:
+	mix.visible = not mix.visible
+	panel.visible = not mix.visible
+	if mix.visible:
+		mix.get_child(2).grab_focus()
+	else:
+		mix_button.grab_focus()
+	_refresh()
+
+func _adjust(index: int, direction: int) -> void:
+	if index==3:
+		_rumble()
+		return
+	var level: float = Haptics.intensity if index==4 else Soundscape.volumes[index]
+	var percent := posmod(roundi(level*100)+5*direction,105)
+	if index==4:
+		Haptics.intensity = percent/100.0
+	else:
+		Soundscape.volumes[index] = percent/100.0
+	Soundscape.apply_mix(true)
+	_refresh()
 
 func _controls() -> void:
 	controls.visible = not controls.visible
@@ -112,7 +151,14 @@ func _controls() -> void:
 func _refresh() -> void:
 	if Controls.device >= 0:
 		disconnected = false
-	var back := "Back" if controls.visible else ("Resume" if in_game else "Focus Exit")
+	for i in 5:
+		var caption: String = ["Master","Music","Sound effects","Vibration","Vibration intensity"][i]
+		var amount: float = Soundscape.volumes[i] if i<3 else Haptics.intensity
+		var detail := "%d%%" % roundi(amount*100)
+		if i==3:
+			detail = "On" if Controls.vibration else "Off"
+		mix.get_child(i+2).text = caption+"    ·    "+detail
+	var back := "Back" if controls.visible or mix.visible else ("Resume" if in_game else "Focus Exit")
 	footer.text = "%s     •     %s   Navigate       %s   Select       %s   %s" % [
 		"Controller disconnected" if disconnected else Controls.family,Controls.label("navigate"),Controls.label("confirm"),Controls.label("cancel"),back]
 	bindings.text = "%s   Move     •     %s   Jump     •     %s   Attack\n%s   Pause     •     %s\n%s   Dodge and %s   Interact (reserved)" % [
@@ -139,7 +185,6 @@ func _zone() -> void:
 func _rumble() -> void:
 	Controls.vibration = not Controls.vibration
 	Controls.save()
-	Controls.buzz(false)
 
 func _defaults() -> void:
 	Controls.zone = 2
@@ -156,8 +201,8 @@ func _lost() -> void:
 	_refresh()
 
 func _step(direction: int) -> void:
-	var box := controls if controls.visible else panel
-	var first := 2 if controls.visible else 3
+	var box := mix if mix.visible else (controls if controls.visible else panel)
+	var first := 2 if controls.visible or mix.visible else 3
 	var focus := get_viewport().gui_get_focus_owner()
 	var index := focus.get_index() if focus and focus.get_parent()==box else first
 	box.get_child(first+posmod(index-first+direction,box.get_child_count()-first)).grab_focus()
@@ -174,7 +219,9 @@ func _input(event: InputEvent) -> void:
 	Controls.observe(event)
 	if event.is_action_pressed("pause") or (visible and event.is_action_pressed("cancel")):
 		get_viewport().set_input_as_handled()
-		if controls.visible:
+		if mix.visible:
+			_mix()
+		elif controls.visible:
 			_controls()
 		elif in_game:
 			_toggle()
@@ -185,6 +232,12 @@ func _input(event: InputEvent) -> void:
 		_restart()
 		return
 	if not visible:
+		return
+	if mix.visible and (event.is_action("move_left") or event.is_action("move_right")):
+		get_viewport().set_input_as_handled()
+		var index := get_viewport().gui_get_focus_owner().get_index()-2
+		if index>=0 and index<5 and (event.is_action_pressed("move_left") or event.is_action_pressed("move_right")) and not event is InputEventJoypadMotion:
+			_adjust(index,1 if event.is_action_pressed("move_right") else -1)
 		return
 	if event.is_action("menu_down") or event.is_action("menu_up"):
 		get_viewport().set_input_as_handled()
@@ -208,6 +261,8 @@ func _toggle() -> void:
 	held = 0
 	visible = not visible
 	get_tree().paused = visible
+	Haptics.stop()
+	Soundscape.play("pause" if visible else "resume")
 	if visible:
 		panel.get_child(3).grab_focus()
 

@@ -127,4 +127,12 @@ func run() -> void:
 	await tap(KEY_ENTER)
 	await ticks(5)
 	check("T19",not paused and current_scene.name=="Title")
+	await finish_suite()
+
+func finish_suite() -> void:
+	# Give the audio driver time to retire voices before closing fast simulations.
+	root.get_node("Soundscape").silence()
+	for i in 10:
+		OS.delay_msec(12)
+		await process_frame
 	quit(failures)

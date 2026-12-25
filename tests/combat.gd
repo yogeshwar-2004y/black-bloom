@@ -144,4 +144,4 @@ func run() -> void:
 	check("C22",started and not player.is_on_floor() and combat.stage==0 and player.get_node("Figure").attack==0)
 	key(KEY_D,false)
 	print("Completed combat suite, failures = ",failures)
-	quit(failures)
+	await finish_suite()

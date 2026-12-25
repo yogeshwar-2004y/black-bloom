@@ -30,3 +30,7 @@ Choose Combat Test. Tap J or left click once for each swing while grounded. Aim 
 Input Settings is available on title and pause screens. Select a row and confirm to cycle. Swap jump and strike while keeping menu buttons fixed, select W/K instead of Space/J, choose 15–40% movement dead zone in 5% increments or toggle impact rumble. Defaults are 25%, standard layout and vibration enabled. Settings persist in user://controls.cfg. Back returns focus to settings. Cancel on the title focuses Exit for a separate confirmation.
 
 Use the D-pad or tilt vertically past 50% for menu choices. Hold for 400 ms to start repeating every 140 ms. The active pad disconnecting pauses play. Reconnect and confirm Resume, or continue with the keyboard. Generic mapped gamepads use directional face labels. Button names follow the model exposed by Godot.
+
+## Audio Settings • Phase 2.2
+
+Select Audio Settings on the title or pause screen. Move vertically using the D-pad, left stick or arrows. Adjust with D-pad left/right or arrows. Confirm or click to advance 5 percentage points and wrap after 100%. Zero mutes a bus. Adjust Master, Music, Sound effects, Vibration and Vibration intensity. The toggle is shared with Input Settings. Cancel returns to the prior panel.
