@@ -11,7 +11,7 @@ const GOALS := [
 	"West • Draw water from the raised garden cistern",
 	"East • Take the sealed cup to the Queen",
 	"East • Open the lotus gate beneath the roots",
-	"The hidden way is open   ·   Chapter complete"]
+	"Follow the Queen onto the royal road"]
 const TRUST := ["Unknown","Suspicious","Curious","Trusting","Ally"]
 var stage := 0
 var trust := 0

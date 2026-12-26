@@ -163,6 +163,13 @@ func _draw() -> void:
 	var pivot := Vector2(mark.x,mark.y)
 	var bounds := Rect2(Vector2(frame%4,floori(frame/4.0))*150,Vector2(150,150))
 	var size := Vector2(0.56,0.56)
+	# Keep the foot pivot and hand mark on the same eased transform.
+	if landing>0 and not attack:
+		size.y -= 0.022*sin(PI*landing/0.095)
+	if pose=="windup":
+		size.y -= 0.012*absf(sin(angle))
+	if pose=="slash" and active_progress>=0:
+		size.x += 0.012*sin(PI*active_progress)
 	if pose in ["breathe","idle"]:
 		size.y += sin(phase*TAU)*0.009
 	var src := Rect2(bounds.position*sheet.get_size()/600,bounds.size*sheet.get_size()/600)

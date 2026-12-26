@@ -55,16 +55,17 @@ func _ready() -> void:
 		if get_tree().has_meta("recover_gate"):
 			_living.call_deferred()
 	else:
-		if get_parent().name!="Chola":
+		if get_parent().name not in ["Chola","Expedition"]:
 			Soundscape.location({"SwordYard":"combat","Sanctum":"guardian"}.get(get_parent().name,"forest"))
 	if not in_game:
 		_button(panel,"Encounter Test",_forest)
 		_button(panel,"Living Forest",_living)
 		_button(panel,"Chola Kingdom",_chola)
-		panel.add_theme_constant_override("separation",5)
+		_button(panel,"The Queen’s Journey",_expedition)
+		panel.add_theme_constant_override("separation",4)
 		for child in panel.get_children():
 			if child is Button:
-				child.custom_minimum_size.y = 47
+				child.custom_minimum_size.y = 42
 		_button(panel,"Exit",Soundscape.close_game)
 	_label(controls,"Input Settings",40,gold)
 	bindings.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -246,17 +247,17 @@ func _process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	Controls.observe(event)
-	if in_game and not visible and get_parent().name=="Chola" and not get_parent().talk.pages.is_empty():
+	if in_game and not visible and get_parent().name in ["Chola","Expedition"] and not get_parent().talk.pages.is_empty():
 		get_viewport().set_input_as_handled()
-		if event.is_action_pressed("pause") and not event.is_action_pressed("cancel"):
+		if event.is_action_pressed("ui_pause") and not event.is_action_pressed("ui_cancel"):
 			_toggle()
 		else:
 			get_parent().talk.input(event)
 		return
-	if ended and (event.is_action_pressed("pause") or event.is_action_pressed("cancel")):
+	if ended and (event.is_action_pressed("ui_pause") or event.is_action_pressed("ui_cancel")):
 		_title()
 		return
-	if event.is_action_pressed("pause") or (visible and event.is_action_pressed("cancel")):
+	if event.is_action_pressed("ui_pause") or (visible and event.is_action_pressed("ui_cancel")):
 		get_viewport().set_input_as_handled()
 		if mix.visible:
 			_mix()
@@ -289,17 +290,17 @@ func _input(event: InputEvent) -> void:
 			repeat_after = 0.40
 			if held:
 				_step(held)
-	elif event.is_action("confirm"):
+	elif event.is_action("ui_accept"):
 		get_viewport().set_input_as_handled()
 		var button := get_viewport().gui_get_focus_owner() as Button
-		if button and event.is_action_pressed("confirm"):
+		if button and event.is_action_pressed("ui_accept"):
 			held = 0
 			button.pressed.emit()
 
 func _toggle() -> void:
 	held = 0
 	visible = not visible
-	get_tree().paused = visible or (in_game and get_parent().name=="Chola" and not get_parent().talk.pages.is_empty())
+	get_tree().paused = visible or (in_game and get_parent().name in ["Chola","Expedition"] and not get_parent().talk.pages.is_empty())
 	Haptics.stop()
 	Soundscape.play("pause" if visible else "resume")
 	if visible:
@@ -328,6 +329,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		await RenderingServer.frame_post_draw
 		var path := "user://%s.png" % get_tree().current_scene.name
 		get_viewport().get_texture().get_image().save_png(path)
+
+func _expedition() -> void:
+	get_tree().change_scene_to_file("res://scenes/levels/expedition.tscn")
 
 func _chola() -> void:
 	get_tree().paused = false

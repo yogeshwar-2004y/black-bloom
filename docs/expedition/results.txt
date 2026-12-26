@@ -1,0 +1,268 @@
+app51-accept
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+C07 PASS
+C09 PS4 Controller PASS
+C01 PASS
+Previous PASS
+C03 PASS
+C05 PASS
+C08 PASS
+C09 Xbox Wireless Controller PASS
+C02 PASS
+Previous PASS
+C03 PASS
+C05 PASS
+C08 PASS
+C06 PASS
+C04 PASS
+West remains attack PASS
+app51-chola
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Q01 W02 PASS
+Walk 760 PASS (757.8338, 550.0)
+Q02 PASS
+Mission 2 PASS 2
+Walk 1630 PASS (1626.996, 550.0)
+Mission 3 PASS 3
+Walk 2210 PASS (2211.496, 550.0)
+Walk 3210 PASS (3211.346, 549.9252)
+Walk 4980 PASS (4981.164, 549.9252)
+Walk 6120 PASS (6120.959, 549.9252)
+Q03 Q04 PASS
+Mission 5 PASS 5
+Walk 7190 PASS (7190.756, 549.9252)
+Q05 W03 W06 W07 PASS
+Q06 PASS
+Dialogue pause PASS
+Dialogue resume PASS
+Mission 6 PASS 6
+Walk 5240 PASS (5238.99, 549.9252)
+Walk 4465 PASS (4467.849, 549.9252)
+Mission 7 PASS 7
+Q08 PASS
+Walk 4980 PASS (4977.666, 549.9252)
+Walk 7190 PASS (7190.756, 549.9252)
+Mission 8 PASS 8
+Q09 PASS
+Walk 8380 PASS (8377.233, 549.9252)
+Mission 9 PASS 9
+Q10 W08 W09 PASS
+Passage connects to departure PASS
+Q01 W02 PASS
+Walk 760 PASS (757.8338, 550.0)
+Q02 PASS
+Mission 2 PASS 2
+Walk 1630 PASS (1626.996, 550.0)
+Mission 3 PASS 3
+Walk 2210 PASS (2211.496, 550.0)
+Walk 3210 PASS (3211.346, 549.9252)
+Walk 4980 PASS (4981.164, 549.9252)
+Walk 6120 PASS (6120.959, 549.9252)
+Q03 Q04 PASS
+Mission 5 PASS 5
+Walk 7190 PASS (7190.756, 549.9252)
+Q05 W03 W06 W07 PASS
+Q07 PASS
+Mission 6 PASS 6
+Walk 5240 PASS (5238.99, 549.9252)
+Walk 4465 PASS (4467.849, 549.9252)
+Mission 7 PASS 7
+Q08 PASS
+Walk 4980 PASS (4977.666, 549.9252)
+Walk 7190 PASS (7190.756, 549.9252)
+Mission 8 PASS 8
+Q09 PASS
+Walk 8380 PASS (8377.233, 549.9252)
+Mission 9 PASS 9
+Q10 W08 W10 PASS
+Passage connects to departure PASS
+app51-expedition
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CP01 R01 PASS
+departure PASS Follow the eastern road
+Walk 1420 PASS (1420.499, 550.0)
+T01 CP02 CP03 PASS
+road PASS Follow the eastern road
+Walk 2680 PASS (2677.004, 550.0)
+Walk 2970 PASS (2967.508, 481.9252)
+Walk 3450 PASS (3449.349, 549.9252)
+CP04 T02 PASS (3341.513, 549.9252)
+wood PASS Follow the eastern road
+Walk 4710 PASS (4710.506, 549.9252)
+CP06 T04 PASS (4580.751, 549.9252)
+T03 CP05 CP07 PASS
+river PASS Hold steady   ·   Watch the horizon
+Walk 6750 PASS (6747.65, 549.9252)
+CP08 T05 T06 PASS (6638.973, 549.9252)
+coast PASS Walk aboard the fishing boat
+Walk 7810 PASS (7808.114, 549.9252)
+S01 T07 T08 PASS 0.36041666666667
+T09 S04 S05 S06 PASS [4, 1.0]
+Walk 11100 PASS (11097.32, 549.9603)
+shore PASS Follow the eastern road
+Walk 11460 PASS (11457.84, 549.9603)
+Walk 11650 PASS (11650.35, 476.9253)
+Walk 11940 PASS (11926.87, 549.9252)
+Walk 12315 PASS (12312.31, 549.9252)
+Walk 12650 PASS (12649.5, 481.9252)
+Walk 12800 PASS (12800.01, 481.9252)
+Walk 13120 PASS (13118.53, 412.9251)
+ridge PASS Follow the eastern road
+Walk 13310 PASS (13311.04, 412.9251)
+Walk 13600 PASS (13596.89, 343.9251)
+Walk 14720 PASS (14718.13, 343.9251)
+T11 T12 R06 PASS (14610.3, 343.9253)
+gate PASS Together at dawn    ·    The Queen’s Journey complete
+R07 CP10 PASS { "departure": true, "road": true, "wood": true, "river": true, "coast": true, "shore": true, "ridge": true, "gate": true }
+CP01 R01 PASS
+departure PASS Follow the eastern road
+Walk 1420 PASS (1420.499, 550.0)
+T01 CP02 CP03 PASS
+road PASS Follow the eastern road
+Walk 2680 PASS (2677.004, 550.0)
+Walk 2970 PASS (2967.508, 481.9252)
+Walk 3450 PASS (3449.349, 549.9252)
+CP04 T02 PASS (3341.513, 549.9252)
+wood PASS Follow the eastern road
+Walk 4710 PASS (4710.506, 549.9252)
+CP06 T04 PASS (4580.751, 549.9252)
+T03 CP05 CP07 PASS
+river PASS Hold steady   ·   Watch the horizon
+Walk 6750 PASS (6747.65, 549.9252)
+CP08 T05 T06 PASS (6638.973, 549.9252)
+coast PASS Walk aboard the fishing boat
+Walk 7810 PASS (7808.114, 549.9252)
+S01 T07 T08 PASS 0.36041666666667
+T09 S04 S05 S06 PASS [4, 1.0]
+Walk 11100 PASS (11097.32, 549.959)
+shore PASS Follow the eastern road
+Walk 11460 PASS (11457.84, 549.959)
+Walk 11650 PASS (11650.35, 476.9253)
+Walk 11940 PASS (11919.87, 549.9252)
+Walk 12315 PASS (12312.31, 549.9252)
+Walk 12650 PASS (12649.5, 481.9252)
+Walk 12800 PASS (12800.01, 481.9252)
+Walk 13120 PASS (13118.53, 412.9251)
+ridge PASS Follow the eastern road
+Walk 13310 PASS (13311.04, 412.9251)
+Walk 13600 PASS (13596.89, 343.9251)
+Walk 14720 PASS (14718.13, 343.9251)
+T11 T12 R06 PASS (14610.3, 343.9253)
+gate PASS Together at dawn    ·    The Queen’s Journey complete
+R07 CP10 PASS { "departure": true, "road": true, "wood": true, "river": true, "coast": true, "shore": true, "ridge": true, "gate": true }
+app51-shipwreck
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+S02 S03 PASS 4.63333333333332
+S07 PASS
+S08 PASS
+R05 PASS
+app51-mix
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+departure PASS 29.0 peak 0.01191871240735
+highway PASS 29.0 peak 0.00217049964704
+wild PASS 29.0 peak 0.13079030811787
+crossing PASS 29.0 peak 0.10154751688242
+strand PASS 29.0 peak 0.13261573016644
+sail PASS 29.0 peak 0.09388563036919
+maw PASS 29.0 peak 0.14696688950062
+refuge PASS 29.0 peak 0.3594408929348
+ascent PASS 29.0 peak 0.46819657087326
+summit PASS 29.0 peak 0.14270204305649
+mix51o
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+title PASS [64.0, 0.04521557688713]
+solo title PASS
+solo forest PASS
+solo combat PASS
+solo guardian PASS
+solo corruption PASS
+wrap title PASS [0.16799999773502, 1]
+forest PASS [90.0, 0.09162946045399]
+solo title PASS
+solo forest PASS
+solo combat PASS
+solo guardian PASS
+solo corruption PASS
+wrap forest PASS [0.16796875, 1]
+ambience PASS
+resume PASS
+guardian PASS [80.0, 0.25890621542931]
+solo title PASS
+solo forest PASS
+solo combat PASS
+solo guardian PASS
+solo corruption PASS
+wrap guardian PASS [0.16796875, 1]
+corruption PASS [63.5294075012207, 0.27562716603279]
+solo title PASS
+solo forest PASS
+solo combat PASS
+solo guardian PASS
+solo corruption PASS
+wrap corruption PASS [0.16799999773502, 1]
+combat PASS [68.5714340209961, 0.06289192289114]
+solo title PASS
+solo forest PASS
+solo combat PASS
+solo guardian PASS
+solo corruption PASS
+wrap combat PASS [0.16796875, 0]
+combo mix PASS [66, 0.66619008779526, 0.90930819511414, 0.10317802429199]
+muted music with effects PASS
+muted effects with music PASS
+river mix PASS [0.27900865674019, 0.10058879107237]
+recover51o
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Gate prompt Y at (10300.0, -555.0044)
+Y opened Sanctum HP 120
+present51.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M2
+
+Detected gamepad PS4 Controller
+Haptics PS4 Controller supported true
+Haptics PS4 Controller supported true
+CP01 R01 PASS
+departure PASS Follow the eastern road
+Walk 1420 PASS (1420.499, 550.0)
+T01 CP02 CP03 PASS
+road PASS Follow the eastern road
+Walk 2680 PASS (2677.004, 550.0)
+Walk 2970 PASS (2967.508, 481.9252)
+Walk 3450 PASS (3449.349, 549.9252)
+CP04 T02 PASS (3341.513, 549.9252)
+wood PASS Follow the eastern road
+Walk 4710 PASS (4710.506, 549.9252)
+CP06 T04 PASS (4580.751, 549.9252)
+T03 CP05 CP07 PASS
+river PASS Hold steady   ·   Watch the horizon
+Walk 6750 PASS (6747.65, 549.9252)
+CP08 T05 T06 PASS (6638.973, 549.9252)
+coast PASS Walk aboard the fishing boat
+Walk 7810 PASS (7808.114, 549.9252)
+S01 T07 T08 PASS 0.36041666666667
+T09 S04 S05 S06 PASS [4, 1.0]
+Walk 11100 PASS (11097.32, 549.968)
+shore PASS Follow the eastern road
+Walk 11460 PASS (11457.84, 549.968)
+Walk 11650 PASS (11650.35, 476.9253)
+Walk 11940 PASS (11933.2, 549.9252)
+Walk 12315 PASS (12312.31, 549.9252)
+Walk 12650 PASS (12649.5, 481.9252)
+Walk 12800 PASS (12800.01, 481.9252)
+Walk 13120 PASS (13118.53, 412.9251)
+ridge PASS Follow the eastern road
+Walk 13310 PASS (13311.04, 412.9251)
+Walk 13600 PASS (13596.89, 343.9251)
+Walk 14720 PASS (14718.13, 343.9251)
+T11 T12 R06 PASS (14610.3, 343.9253)
+gate PASS Together at dawn    ·    The Queen’s Journey complete
+R07 CP10 PASS { "departure": true, "road": true, "wood": true, "river": true, "coast": true, "shore": true, "ridge": true, "gate": true }
+Frames 1404

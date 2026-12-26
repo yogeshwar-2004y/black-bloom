@@ -1,3 +1,7 @@
+# 0.5.1
+
+Set GODOT to the Godot 4.8 executable and run sh tests/package_journey.sh after import with this version closed. BlackBloom51.app embeds its engine and game pack. The local gameplay recording is QueensJourney51.mp4. The app and recording stay outside version control.
+
 # 0.5.0 local build
 
 Set GODOT to the 4.8 Mac executable and run sh tests/package_chola.sh from the project root after import. Open BlackBloom50.app. It embeds the local engine and game.pck. This unsigned development wrapper is for local review. Quit the same build before replacing it. The 0.4.2 app remains separate.

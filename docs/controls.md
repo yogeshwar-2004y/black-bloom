@@ -1,3 +1,7 @@
+# Phase 5.1 dialogue
+
+Interact with Y / Triangle / E. Confirm menus with A / Cross / Enter. While dialogue owns input, Xbox X and PlayStation Square also advance the page. D-pad left or keyboard left returns to the previous page. Up/down changes a response. B / Circle / Escape cancels. Start / Options pauses. The input layer rebuilds ui_accept, ui_cancel, ui_pause, ui_previous_dialogue and ui_next_dialogue. The previous handler consumed west-face input without advancing. West remains a gameplay attack on the standard layout. Use Input Settings to override mismatched controller labels.
+
 # Chola controls
 
 Hold LT / L2 / Ctrl to sneak. Input Settings can move stealth to RT / R2. Y / Triangle / E interacts. Up or down changes a response. A / Cross / Enter advances, B / Circle / Escape leaves. Menu / Options opens pause during a conversation. Escape during a conversation cancels it. All earlier movement, attack, dodge, pause and rumble settings remain. If the system supplies the wrong model select Button labels in Input Settings.

@@ -1,3 +1,11 @@
+# Black Bloom • The Queen’s Journey • 0.5.1
+
+Open builds/BlackBloom51.app and choose **The Queen’s Journey**. Use Y / Triangle / E to begin. Advance with A or X, Cross or Square, or Enter. Reach the mountain gate together. The previous chapters remain in the menu.
+
+[Route and screenshots](docs/queens-journey.md) · [Testing](docs/testing-report.md) · [Limitations](docs/known-issues.md)
+
+## Previous versions
+
 # Black Bloom • A Kingdom of Secrets • 0.5.0
 
 Launch builds/BlackBloom50.app. Choose **Chola Kingdom** for a fresh run or **Take the Chola road** after Guardian victory. Walk east to the first sentry. Use Y / Triangle / E to talk and LT / L2 / Ctrl to sneak. Select Xbox labels in Input Settings if macOS identifies the controller as PlayStation.

@@ -1,3 +1,7 @@
+## 0.5.1 • The Queen’s Journey • 26 December 2026
+
+Separated dialogue and menu inputs from sword combat. Extended Chola through a companion expedition with shared raft and boat travel, a five-wave survival encounter, shore recovery and a mountain gate finale. Added a Queen atlas, environment art, ten music loops, four audio effects and ambience assets. Adjusted terrain alignment, camera framing and hero pose transitions.
+
 ## 0.5.0 • Phase 5 • 26 December 2026
 
 Connected Guardian victory to nine Chola sections. Added optional rooftop paths, stealth and sight checks, three guard roles, the Queen’s audience, water investigation, hidden gate and regional audio. Fixed a stair collision at a patrol endpoint, a light sprite matte and overlapping dialogue staging. Added configurable trigger side and pause during controller dialogue. Earlier builds remain available.

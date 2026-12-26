@@ -1,3 +1,7 @@
+# Phase 5.1
+
+The Chola door and title shortcut load scenes/levels/expedition.tscn. In scripts/journey, expedition coordinates camera, terrain, checkpoints and audio. Queen uses a separate CharacterBody2D. Vessel provides two authored AnimatableBody2D routes. Beast drives attack timing and survival. Story records completed conversations and uses the existing dialogue signal. Horizon blends plates and Overlay reuses Chola dialogue drawing. The pause layer owns dialogue input. Pause changes are deferred. A self-list diagnostic recurred in the standalone session. See [chapter guide](queens-journey.md).
+
 # Phase 5 additions
 
 The menu routes the forest victory or direct chapter selection to scenes/levels/chola.tscn. scripts/chola/kingdom.gd builds the level, registers zone audio, attaches traversal and stealth, and coordinates Quest and Dialogue signals. Sky and HUD are CanvasLayers. Actor draws the NPCs and guard presentation. Guard inherits Creature and queries Perception. The pause layer consumes conversation input while the tree is paused. Soundscape lazily adds six reusable music players. The audio and control settings continue to use the existing persistence paths.

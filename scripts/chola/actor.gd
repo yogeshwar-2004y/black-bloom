@@ -59,4 +59,10 @@ func _draw() -> void:
 	draw_circle(Vector2.ZERO,42,Color(0.04,0.02,0.07,0.48*tint.a))
 	draw_set_transform(Vector2(0,lift),tilt*facing,Vector2(facing,1))
 	height += sin(time*2.5)*1.2
+	if kind==3:
+		var q = preload("res://scripts/journey/queen.gd")
+		var src: Rect2 = q.cell(5 if frame==3 else 4)
+		var width := height*src.size.aspect()
+		draw_texture_rect_region(q.SHEET,Rect2(-width/2,-height,width,height),src)
+		return
 	draw_texture_rect_region(SHEETS[frame],Rect2(-height/2,-height,height,height),cell(frame,kind),tint)

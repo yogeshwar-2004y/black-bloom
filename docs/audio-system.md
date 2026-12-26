@@ -1,3 +1,7 @@
+# Phase 5.1 expedition
+
+Original temporary instrumental music and effects generated for Black Bloom with Sound. Two 150-second suites supply ten 29-second Vorbis loops after one-second seam blends. In travel order they are departure, highway, wild, crossing, strand, sail, maw, refuge, ascent and summit under assets/audio/journey. Surf and squall blend with earlier canopy, grove and waterfall beds. Roar and crack are one-shots. Music changes over 3.2 seconds and beds over 2.4 seconds, with a brief hush before the creature surfaces. Independent buses and haptics remain intact. Longer arrangements, dedicated clothing and character reaction sounds, and a listening review remain open.
+
 # Phase 4 zone transitions • 0.4.2
 
 Ten profiles now blend background, light, mist, music gain and camera reveal settings. Two ambience players crossfade in three seconds. The shared exploration score continues at its existing playback position across zones. The original five music players remain bounded. Returning from combat fades over four seconds. The main-menu and encounter crossfades retain their earlier timings.

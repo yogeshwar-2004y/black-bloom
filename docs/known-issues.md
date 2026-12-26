@@ -1,3 +1,7 @@
+# 0.5.1 review
+
+The app is an unsigned local debug wrapper. Export reported editor cache and image-preview diagnostics. The packaged route and audio checks passed. The normal standalone log later recorded a Godot self_list.h:56 condition (p_elem->_root). The final automated graphical route did not reproduce it. Its trigger and gameplay impact remain unconfirmed. The Mac can report an Xbox setup as PlayStation. Manual pad confirmation and a full physical playthrough remain open. The companion can briefly overlap during direction changes or deck repositioning. Staging, clothing motion, reaction poses, the illustrated creature, audio and scenery remain temporary. Travel is one-way and checkpoints are in memory. No region beyond the gate is included.
+
 # Phase 5 review
 
 - Temporary generated illustrations, limited animation frames, repeated platform art and short original music loops need production review. NPC dialogue uses text. Patrols stay on their floor. Players can outrun some guards. No full cave level.

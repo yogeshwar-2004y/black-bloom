@@ -99,7 +99,28 @@ func apply() -> void:
 		var key := InputEventKey.new()
 		key.keycode = (KEY_K if alternate_keys else KEY_J) if action=="attack" else (KEY_W if alternate_keys else KEY_SPACE)
 		InputMap.action_add_event(action,key)
+	# Rebuild UI actions independently of gameplay swaps and engine defaults.
+	for pair in [["ui_accept","confirm"],["ui_cancel","cancel"],["ui_pause","pause"],["ui_next_dialogue","confirm"],["ui_previous_dialogue","move_left"]]:
+		var action: String = pair[0]
+		if InputMap.has_action(action):
+			InputMap.action_erase_events(action)
+		else:
+			InputMap.add_action(action)
+		for e in InputMap.action_get_events(pair[1]):
+			if not e is InputEventJoypadMotion:
+				InputMap.action_add_event(action,e)
+	var west := InputEventJoypadButton.new()
+	west.device = -1
+	west.button_index = JOY_BUTTON_X
+	InputMap.action_add_event("ui_next_dialogue",west)
 	changed.emit()
+
+func dialogue_prompt() -> String:
+	match prompt_family():
+		"Xbox": return "A / X"
+		"PlayStation": return "Cross / Square"
+		"Gamepad": return "South / West"
+	return "Enter"
 
 func connection(id: int, connected: bool) -> void:
 	if connected:

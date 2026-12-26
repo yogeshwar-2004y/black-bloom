@@ -99,6 +99,17 @@ func prepare_kingdom() -> void:
 		tracks[key] = p
 	sounds.horn = load("res://assets/audio/chola/horn.ogg")
 
+func prepare_journey() -> void:
+	if tracks.has("departure"): return
+	for key in ["departure","highway","wild","crossing","strand","sail","maw","refuge","ascent","summit"]:
+		var p := _voice("Music")
+		p.stream = load("res://assets/audio/journey/"+key+".ogg")
+		p.stream.loop = true
+		p.volume_linear = 0
+		tracks[key] = p
+	for cue in ["roar","crack"]:
+		sounds[cue] = load("res://assets/audio/journey/"+cue+".ogg")
+
 func location(theme: String, seconds := FADE_SECONDS) -> void:
 	if theme==current:
 		return

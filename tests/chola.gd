@@ -93,4 +93,7 @@ func run() -> void:
 		await ticks(220)
 		if pad: await photo("Passage50")
 		check("Q10 W08 "+("W09" if pad else "W10"),w.quest.stage==9 and w.door.position.y>700)
+		await action(JOY_BUTTON_Y,KEY_E)
+		await ticks(10)
+		check("Passage connects to departure",current_scene.name=="Expedition")
 	await finish_suite()

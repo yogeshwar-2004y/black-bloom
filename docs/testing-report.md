@@ -1,3 +1,13 @@
+# Phase 5.1 • Godot 4.8 stable • Mac M2
+
+Before modification all 36 baseline runs passed. Final matrix passed 45 runs and 1,527 logged assertions. Columns are suite, simulated FPS, exit code, PASS count and failure count. Fixed 60 Hz physics. Functional results do not measure rendering performance.
+
+- [Baseline](expedition/baseline.txt) and [final matrix](expedition/regression.txt) cover previous movement, combat, controller, feedback, Guardian, forest routes, travel, stealth and Chola tests plus accept, expedition and shipwreck at 30, 60 and 120 FPS.
+- [Detailed logs](expedition/results.txt) include 160 standalone checks from outside the project using external test drivers, earlier audio mix and Sanctum recovery checks, and the 36-check graphical route. All ten new tracks produced signal and wrapped with one music player remaining. The pack contained four new image imports and fourteen audio imports.
+- C01–09 exercise simulated device labels, menu navigation, west-face isolation, confirm, cancel and responses. CP01–10 and T01–12 are covered by movement, ascent, boarding, midstream and landing observations on both scripted routes. The follow checks sample spacing and obstacle recovery at specific waypoints. They cannot establish collision-free movement in every situation.
+- R01–07 use the eight exchanges and checkpoint restoration. S01–08 cover reveal, warning, hull damage, jump avoidance, shielding, escape, camera/music and a deliberate wreck. The physical controller was reported as PS4 with vibration support. Manual hardware completion and haptic feel remain unverified.
+- The Mac application opened normally through the title to the royal departure and road. The separate graphical QA export supplied [screenshots](queens-journey.md) and the gameplay recording.
+
 # Phase 5 • 0.5.0 • 26 December 2026
 
 Godot 4.8 stable 6b1d9928d on Apple M2. The baseline Phase 4 river route passed before changes. Final headless runs at simulated 30, 60 and 120 FPS with 60 Hz physics passed 36 of 36 runs, 1,245 logged checks including repeated assertions. This is functional testing, not a performance measurement.
