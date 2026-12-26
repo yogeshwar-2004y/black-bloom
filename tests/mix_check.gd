@@ -114,7 +114,8 @@ func run() -> void:
 	var river := peak("Ambience")
 	var total := peak("Master")
 	verify("river mix",river>0.001 and total<1 and audio.tracks.forest.playing,[river,total])
-	for source in current_scene.beds+current_scene.voices:
+	current_scene.process_mode = Node.PROCESS_MODE_DISABLED
+	for source in current_scene.beds+current_scene.voices+current_scene.zones.players:
 		source.stop()
 	audio.silence()
 	await wait(0.2)

@@ -41,7 +41,7 @@ func run() -> void:
 	await photo("River40")
 	await place(1800,305)
 	check("Upper route seed",wood.reward==1 and player.health.max_health==105)
-	await place(2000,660,12)
+	await place(2000,750,12)
 	check("River reset",wood.hero.position.x==1150,wood.hero.position)
 	await place(3020,515,42)
 	check("F08 A01 A02 A03",wood.area==2 and wood.skills.wind==1,wood.skills.wind)

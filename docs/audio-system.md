@@ -1,3 +1,9 @@
+# Phase 4 zone transitions • 0.4.2
+
+Ten profiles now blend background, light, mist, music gain and camera reveal settings. Two ambience players crossfade in three seconds. The shared exploration score continues at its existing playback position across zones. The original five music players remain bounded. Returning from combat fades over four seconds. The main-menu and encounter crossfades retain their earlier timings.
+
+Raft creaks, surface-dependent timber steps and spatial water are integrated with the existing temporary audio. No new music recording was added. User buses, mute settings and event-driven vibration remain independent. The previous bass reduction and 88 Hz filter remain active.
+
 # Phase 4 forest mix
 
 Original temporary project audio. The existing 90-second forest_exploration.ogg was rendered again with tools/score/render.cpp after reducing sustained bass and low string gain. An 88 Hz, 12 dB/octave high-pass filter on Music also affects the other themes. Five reusable players use two-second crossfades. Stalker proximity switches to combat inside 400 units and releases beyond 600 or on defeat. Area gain changes smoothly against the forest bed.

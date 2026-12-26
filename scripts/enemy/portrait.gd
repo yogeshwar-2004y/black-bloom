@@ -59,7 +59,7 @@ func _draw() -> void:
 	var image: Texture2D = GUARD if big else CAT
 	var cell := image.get_size()/3
 	var src := Rect2(Vector2(index%3,index/3)*cell,cell)
-	var w := 285.0 if big else 115.0
+	var w := 325.0 if big else 140.0
 	var feet: float = ([125,125,126,121,118,114,126,126,125] if big else [131,131,131,127,127,127,130,130,129])[index]
 	draw_set_transform(Vector2.ZERO,0,Vector2(-a.face,1))
 	var light := Color(1.46,0.66,0.81) if a.phase==2 else Color.WHITE

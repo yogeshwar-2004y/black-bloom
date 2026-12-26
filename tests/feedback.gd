@@ -132,6 +132,6 @@ func edges(left: int, right: int, zoom: float) -> void:
 		await ticks(5)
 		var margin: float = 640.0/zoom-absf(camera.get_screen_center_position().x-player.position.x)
 		check("V09 clearance",margin>104 and camera.zoom.is_equal_approx(Vector2.ONE*zoom),margin)
-		check("V10 grounded strike",visual.attack==1 and visual.global_position==player.global_position and player.is_on_floor() and visual.transform.x.is_equal_approx(Vector2(1.18*side,0)) and visual.transform.y.is_equal_approx(Vector2(0,1.18)))
+		check("V10 grounded strike",visual.attack==1 and visual.global_position==player.global_position and player.is_on_floor() and visual.transform.x.is_equal_approx(Vector2(1.7*side,0)) and visual.transform.y.is_equal_approx(Vector2(0,1.7)))
 		stick(JOY_AXIS_LEFT_X,0)
 		await ticks(30)

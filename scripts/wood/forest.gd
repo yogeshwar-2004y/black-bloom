@@ -1,6 +1,9 @@
 extends Node2D
 const PathData = preload("res://scripts/wood/path.gd")
 const Ledge = preload("res://scripts/wood/ledge.gd")
+const Bridge = preload("res://scripts/wood/bridge.gd")
+const Raft = preload("res://scripts/wood/raft.gd")
+const Zones = preload("res://scripts/wood/zones.gd")
 const Skills = preload("res://scripts/wood/traversal.gd")
 const Wildlife = preload("res://scripts/wood/wildlife.gd")
 const Garden = preload("res://scripts/wood/garden.gd")
@@ -30,6 +33,8 @@ var reward := 0
 var unlocked := -1.0
 var glow := Color.WHITE
 var gain := 0.8
+var raft: AnimatableBody2D
+var zones: Node
 var gate: AnimatableBody2D
 
 func _ready() -> void:
@@ -37,10 +42,14 @@ func _ready() -> void:
 	hero.traversal = skills
 	hero.add_child(skills)
 	for row in PathData.RUNS:
-		var piece := Ledge.new()
+		var piece: AnimatableBody2D = Bridge.new() if row[3].ends_with("bridge") or row[3]=="dock" else Ledge.new()
 		piece.setup(row[0],row[1],row[2],row[3])
 		add_child(piece)
 		ledges.append(piece)
+	raft = Raft.new()
+	add_child(raft)
+	zones = Zones.new()
+	add_child(zones)
 	gate = Ledge.new()
 	gate.setup(5420,-600,30,"limit")
 	add_child(gate)
@@ -170,8 +179,9 @@ func respawn() -> void:
 	var listener := AudioListener2D.new()
 	hero.add_child(listener)
 	listener.make_current()
+	raft.reset()
 	for block in ledges:
-		if block.is_physics_processing():
+		if block.has_method("reset"):
 			block.reset()
 	_spawn()
 	died = 0
@@ -181,6 +191,8 @@ func respawn() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("interact") or hero.health.dead:
+		return
+	if raft.activate():
 		return
 	if hero.position.distance_to(PathData.EXIT)<130 and not departing:
 		departing = true
@@ -204,8 +216,8 @@ func _physics_process(delta: float) -> void:
 	elapsed += delta
 	duration -= delta
 	var p: Vector2 = hero.position
-	camera.position = Vector2(p.x+86,p.y-140)
-	var floor_limit := 642 if p.x<7460 else (325 if p.x<7960 else (-32 if p.x<8500 else -246))
+	camera.position = Vector2(p.x+zones.reveal.x,p.y-140+zones.reveal.y)
+	var floor_limit := (730 if p.x>1220 and p.x<2810 else 642) if p.x<7460 else (325 if p.x<7960 else (-32 if p.x<8500 else -246))
 	if hero.health.dead:
 		died += delta
 		if died>0.9:
@@ -218,9 +230,9 @@ func _physics_process(delta: float) -> void:
 		for i in hero.get_slide_collision_count():
 			var contact: KinematicCollision2D = hero.get_slide_collision(i)
 			var block = contact.get_collider()
-			if block is Ledge and contact.get_normal().y< -0.8:
+			if (block is Ledge or block is Bridge) and contact.get_normal().y< -0.8:
 				block.step_on()
-				if block.kind=="cap":
+				if block is Ledge and block.kind=="cap":
 					hero.velocity.y = -920
 					hero.position.y -= 3
 					skills.animate("spring",0.32)
@@ -228,16 +240,17 @@ func _physics_process(delta: float) -> void:
 	var region := PathData.STARTS.bsearch(int(p.x),false)-1
 	if region!=area:
 		area = region
-		gain = [0.84,0.55,0.78,0.72,0.63,0.82,0.67,0.57,0.73,0.47][area]
+		gain = Zones.PROFILES[area].gain
+		zones.enter(area)
 	var music: AudioStreamPlayer = Soundscape.tracks.forest
 	if Soundscape.current=="forest" and not Soundscape.transition.is_running():
-		music.volume_linear = move_toward(music.volume_linear,gain,delta*0.18)
+		music.volume_linear = move_toward(music.volume_linear,zones.gain,delta*0.18)
 		Soundscape.ambient.volume_linear = move_toward(Soundscape.ambient.volume_linear,1.38-gain,delta*0.18)
 	var separation := absf(p.x-foe.position.x)
 	if foe.hp.health>0 and separation<400 and Soundscape.current=="forest":
 		Soundscape.location("combat")
 	elif (foe.hp.health<=0 or separation>600) and Soundscape.current=="combat":
-		Soundscape.location("forest")
+		Soundscape.location("forest",4.0)
 	foe.set_physics_process(absf(p.x-foe.position.x)<940)
 	gate.shape.disabled = foe.hp.health<=0
 	var all := PathData.FRUITS+PathData.SEEDS
@@ -257,6 +270,9 @@ func _physics_process(delta: float) -> void:
 
 func guide(p: Vector2) -> void:
 	var jump := Controls.label("jump")
+	if raft.boarded():
+		hint = "The river carries you" if raft.moving else Controls.label("interact")+"    Ride the raft across the river"
+		return
 	var use := Controls.label("interact")
 	hint = ""
 	if p.x<710:

@@ -27,7 +27,7 @@ var settings_path := FILE
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if OS.has_feature("editor") and OS.get_cmdline_args().has("--script"):
-		settings_path = "user://test-input.cfg"
+		settings_path = "/tmp/blackbloom-test-controls.cfg"
 	else:
 		read_settings()
 	if OS.get_cmdline_user_args().has("--recover-sanctum"):

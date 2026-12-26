@@ -24,13 +24,13 @@ func light(p: Vector2, radius: float, tint: Color) -> void:
 
 func _draw() -> void:
 	if center.x>570 and center.x<3400:
-		draw_rect(Rect2(1250,582,1420,258),Color("08535ec4"))
+		draw_rect(Rect2(1240,644,1530,258),Color("08535ec4"))
 		for i in 150:
-			var p := Vector2(1250+fposmod(i*119+time*(51+i%10*8),1390),585+i%85+3*sin(time*2+i))
+			var p := Vector2(1250+fposmod(i*119+time*(51+i%10*8),1390),647+i%85+3*sin(time*2+i))
 			draw_line(p,p+Vector2(22+i%39,1),Color(0.63,0.98,1,0.32 if i%85<7 else 0.14),1.6,true)
 		for i in 45:
 			var t := fposmod(time*1.4+i*0.27,1)
-			draw_circle(Vector2(1520+sin(i)*55+t*21,582-56*t*(1-t)),2,Color(0.87,1,1,1-t))
+			draw_circle(Vector2(1520+sin(i)*55+t*21,644-56*t*(1-t)),2,Color(0.87,1,1,1-t))
 	for i in Route.LAMPS.size():
 		var p: Vector2 = Route.LAMPS[i]
 		if absf(p.x-center.x)>770:

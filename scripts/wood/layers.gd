@@ -34,14 +34,11 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	var x := drift.x+640
 	for i in PLATES.size():
-		var start: int = SWITCH[i-1] if i else 0
-		if i<SWITCH.size() and x>SWITCH[i]+365:
-			continue
-		var opacity := smoothstep(start-360,start+360,x) if i else 1.0
-		if opacity>0:
-			var offset := clampf((x-start)*0.09+40,0,290)
-			draw_texture_rect(PLATES[i],Rect2(-offset,-92-drift.y*0.068,1580,889),false,Color(1,1,1,opacity))
-	draw_rect(Rect2(0,0,1280,720),Color(0.01,0.05,0.10,0.13+0.19*smoothstep(840,4950,x)))
+		var opacity: float = world.zones.weight[i] if world.zones else (1.0 if i==0 else 0.0)
+		if opacity>0.001:
+			var offset := clampf((x-(SWITCH[maxi(0,i-1)] if i else 0))*0.09+40,0,290)
+			draw_texture_rect(PLATES[i],Rect2(-offset,-92-drift.y*0.068,1580,889),false,Color(world.zones.light,opacity))
+	draw_rect(Rect2(0,0,1280,720),Color(0.01,0.05,0.10,world.zones.mist if world.zones else 0.1))
 	var sz := TREES.get_size()
 	for i in 12:
 		var px := 1050+i*540-drift.x*0.56

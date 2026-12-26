@@ -1,3 +1,11 @@
+# 0.4.2 • Phase 4 travel expansion
+
+- Added rope, suspension, stone, broken and living-root bridges with matching collision surfaces.
+- Added a reusable interactive raft, lower river landings, rider transport, wake, ripples and restart recovery.
+- Added ten environment profiles with gradual background, lighting, ambience and camera transitions.
+- Reviewed visual scale across hero, Stalker, wildlife and Guardian. Enlarged Figure without scaling physics or attack damage.
+- Added crossing, raft, transition and scale evidence. Preserved the existing controller layout and encounter tests.
+
 # 0.4.1 • Living Forest • 26 December 2026
 
 - Connected Chera, the river, shrine, Stalker clearing, vertical forest and existing Guardian arena.

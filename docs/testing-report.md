@@ -1,3 +1,46 @@
+# Phase 4 expansion • 0.4.2 • 26 December 2026
+
+Thirty final source-suite runs passed on the development Mac using Godot 4.8 stable, 60 Hz physics and simulated rendering rates. The same current actor scenes and combat controllers remain in use.
+
+| Suite | 30 FPS | 60 FPS | 120 FPS |
+|---|---|---|---|
+| trail | Pass | Pass | Pass |
+| combat | Pass | Pass | Pass |
+| controller | Pass | Pass | Pass |
+| feedback | Pass | Pass | Pass |
+| guardian | Pass | Pass | Pass |
+| journey | Pass | Pass | Pass |
+| wood | Pass | Pass | Pass |
+| crossing | Pass | Pass | Pass |
+| travel | Pass | Pass | Pass |
+| river_journey | Pass | Pass | Pass |
+
+## Expansion evidence
+
+BR01–06 exercise ordinary walking onto the rope deck, two seconds standing on it, jumping over the 52-unit broken opening and landing on roots. Suspension and stone decks are also checked. The visible ropes sway while the collider stays stable.
+
+RA01–08 exercise boarding from the lower landing, Y activation, more than twelve seconds of hands-free travel, following the platform, dismount and restart. Keyboard E also activates the raft. river_journey adds a complete route from title and village across the raft, all six fruits, the Stalker, vine, golden roots and two-phase Guardian. It uses simulated controller buttons and sticks without teleporting the player or injecting damage. crossing completes the upper bridge route instead. Both routes ended with a living hero and Guardian victory at all three simulated rates.
+
+TR01–05 exercise the ten-region profile system at representative boundaries and the existing Sanctum transition. TR06–09 inspect both active ambience gains during a fade, pause and resume, preservation of the forest playback object, interrupted-fade completion and bounded player counts. The sample gains during a transition were 0.228 and 0.181. TR10 advances the camera target and measures a maximum two-unit step after initialization. These state checks support continuity. They do not establish a subjective listening or comfort sign-off.
+
+CS01, CS05 and CS06 check Figure scale, the foot origin, unchanged body and attack-query dimensions. CS02–04 and CS07 have rendered reference views of the actual hero, Stalker, deer, bird and Guardian at camera zoom 1. The before and after captures change only the hero multiplier. The original animation and combat suites still pass. Camera clearance in the movement and combat fixtures is now approximately 164–166 world units at the tested edges.
+
+## Packaged application
+
+BlackBloom42.app was exported and opened graphically on the Apple M2 Mac. Its title menu and Chera Outskirts were inspected. A standalone copy of the river_journey test passed against the shipped game.pck at simulated 60 FPS through Guardian victory. The exported travel suite passed raft and transition checks. Tests are excluded from the pack and were supplied by absolute path for those checks.
+
+The real-time packaged mixer test passed all five score loop wraps, independent Music and SFX mute tests, pause/resume and the river mix. Its final master combo peak was 0.577 and river peak was 0.103. The export lists 46 Vorbis resources and both new traversal textures. Temporary illustrations and all audio are inside the project and pack.
+
+## Limits and reproduction
+
+Physical Xbox testing of this expansion is pending. Earlier reports of Xbox Y and audio quality refer to 0.4.0. The final app was left at Chera Outskirts for the player. Rumble support reported by Godot does not verify its physical feel. No new performance target, distribution-signing result or production-art approval is claimed.
+
+The initial baseline had six settings persistence failures because the sandbox could not write the normal user settings directory. Scripted tests now use separate writable files under /tmp. Ordinary game sessions continue using their existing persistent settings. Run suites sequentially because their test settings paths are shared.
+
+Use Godot --headless --fixed-fps 60 --script tests/travel.gd --quit-after 11000, substituting each suite and rate. Use tests/presentation.gd graphically for the reference views. Run tests/mix_check.gd without fixed-fps for real-time mixer sampling. The retained [test output](travel/test-results.txt) records the source results and packaged checks. Headless Godot can log its existing macOS system-certificate lookup warning.
+
+Earlier reports follow.
+
 # Phase 4 • 26 December 2026 • 0.4.1
 
 Godot 4.8 stable on Apple M2. The Phase 3 baseline passed 18 runs. Final tests passed 24 of 24 runs with 60 Hz physics and simulated 30, 60 and 120 FPS. These rates are test inputs, not measured rendering performance.

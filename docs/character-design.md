@@ -1,3 +1,16 @@
+# Phase 4 scale review • 0.4.2
+
+The approved character textures, proportions, foot pivots and hand coordinates are preserved. Figure's uniform visual scale changes from 1.18 to 1.70. The 150-unit source cell rendered at 0.56 gives a roughly 143-pixel canvas at the new scale, or 19.8% of the 720-pixel viewport. The visible silhouette occupies less than the canvas and varies with pose. Normal-zoom captures show the hero beside the Stalker, deer, bird and Guardian. The Stalker sprite canvas changes from 115 to 140 pixels and the Guardian from 285 to 325 pixels. Wildlife dimensions are unchanged.
+
+The player body remains 28 × 72 and the attack query remains 52 × 30. Movement, damage, health, combo timing and haptic profiles remain shared. The sword and trail are drawn inside Figure around the existing hand coordinates, so they enlarge with the artwork. Dedicated production attack poses remain an animation review item.
+
+Movement-course and combat-yard camera edge offsets increase to leave room for the larger outward swings. The camera zoom stays unchanged. The comparison below holds position, camera and the other entities fixed while changing only the hero's visual scale.
+
+![Before](travel/bb-ScaleBefore42.png)
+![After](travel/bb-ScaleAfter42.png)
+
+Reproduce this view with tests/presentation.gd using the graphical Godot runtime. This is a temporary inspection setup using the actual actor scenes.
+
 # Arulvendan • Phase 2.2
 
 ![Front, profile, back and blade](Arulvendan.png)

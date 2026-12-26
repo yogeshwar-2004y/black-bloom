@@ -39,7 +39,7 @@ func _ready() -> void:
 	AudioServer.add_bus_effect(AudioServer.get_bus_index("Music"),cut)
 	AudioServer.add_bus_effect(0,AudioEffectHardLimiter.new())
 	if OS.get_cmdline_args().has("--script"):
-		settings_path = "user://mix-test.cfg"
+		settings_path = "/tmp/blackbloom-test-mix.cfg"
 	else:
 		read_mix()
 	apply_mix()
@@ -88,7 +88,7 @@ func apply_mix(save := false) -> void:
 		if cfg.save(settings_path)!=OK:
 			push_warning("Audio settings could not be saved")
 
-func location(theme: String) -> void:
+func location(theme: String, seconds := FADE_SECONDS) -> void:
 	if theme==current:
 		return
 	current = theme
@@ -99,10 +99,10 @@ func location(theme: String) -> void:
 		var p: AudioStreamPlayer = tracks[key]
 		if key == theme and not p.playing:
 			p.play()
-		transition.tween_property(p,"volume_linear",1.0 if key==theme else 0.0,FADE_SECONDS)
+		transition.tween_property(p,"volume_linear",1.0 if key==theme else 0.0,seconds)
 	if theme!="title" and not ambient.playing:
 		ambient.play()
-	transition.tween_property(ambient,"volume_linear",0.0 if theme=="title" else 1.0,FADE_SECONDS)
+	transition.tween_property(ambient,"volume_linear",0.0 if theme=="title" else 1.0,seconds)
 	transition.finished.connect(_settled)
 
 func _settled() -> void:

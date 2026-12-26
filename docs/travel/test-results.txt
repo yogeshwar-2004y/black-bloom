@@ -1,0 +1,153 @@
+Black Bloom 0.4.2 final verification
+
+Source suites
+trail 30 0
+trail 60 0
+trail 120 0
+combat 30 0
+combat 60 0
+combat 120 0
+controller 30 0
+controller 60 0
+controller 120 0
+feedback 30 0
+feedback 60 0
+feedback 120 0
+guardian 30 0
+guardian 60 0
+guardian 120 0
+journey 30 0
+journey 60 0
+journey 120 0
+wood 30 0
+wood 60 0
+wood 120 0
+crossing 30 0
+crossing 60 0
+crossing 120 0
+travel 30 0
+travel 60 0
+travel 120 0
+river_journey 30 0
+river_journey 60 0
+river_journey 120 0
+
+Exported raft route
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Route 715 PASS (698.3336, 540.0)
+Route 865 PASS (865.1981, 509.9697)
+Route 1510 PASS (1492.861, 509.9697)
+Route 1550 PASS (1534.861, 509.9697)
+River journey boards from village PASS (1547.694, 620.5583)
+River journey arrives PASS (2607.693, 621.3784)
+Route 2710 PASS (2702.759, 525.9252)
+Route 3305 PASS (3289.63, 525.9252)
+Route 3500 PASS (3485.634, 493.9252)
+Route 3900 PASS (3882.308, 525.9252)
+Route 3900 PASS (3899.808, 442.9991)
+Route 4050 PASS (4047.148, 368.9252)
+Route 4460 PASS (4445.47, 525.9252)
+Wind PASS
+Controller victory Living PASS [0, 100]
+Route 5480 PASS (5464.758, 525.9252)
+Route 5690 PASS (5675.586, 365.9252)
+Route 5960 PASS (5946.244, 365.9252)
+Route 6156 PASS (6155.071, 269.6219)
+Route 6430 PASS (6431.459, 229.9833)
+Route 6666 PASS (6665.645, 281.9935)
+Route 6890 PASS (6890.81, 349.989)
+Route 7290 PASS (7275.797, 349.989)
+Route 7373 PASS (7372.654, 346.9977)
+Route 7610 PASS (7607.147, 117.9758)
+Route 7770 PASS (7754.143, 117.9758)
+Root PASS
+Route 8460 PASS (8444.867, -180.0748)
+Route 8320 PASS (8318.756, -415.0243)
+Route 8590 PASS (8590.609, -452.0299)
+Route 8960 PASS (8942.966, -452.0299)
+Route 9200 PASS (9198.501, -513.0115)
+Route 9490 PASS (9488.691, -580.0748)
+Route 9755 PASS (9753.458, -555.0403)
+Route 10360 PASS (10343.83, -555.0403)
+River journey Sanctum PASS
+Controller victory Sanctum PASS [0, 14]
+River journey victory PASS
+
+Exported crossing and transition checks
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CS01 CS05 PASS
+CS06 PASS
+Route 1365 PASS (1349.999, 509.9892)
+BR01 BR02 PASS (1349.999, 509.9892)
+BR03 PASS
+Route 2530 PASS (2530.506, 489.9844)
+BR04 BR05 PASS (2530.506, 489.9844)
+BR06 PASS
+Suspension deck PASS (1780.0, 321.9955)
+Stone deck PASS (3690.0, 442.9973)
+Route 1495 PASS (1480.332, 621.315)
+RA01 RA02 PASS (1480.332, 621.315)
+RA04 PASS
+RA03 RA05 PASS [(1663.787, 618.6115), 0.25555555555555]
+RA06 PASS [1.0, (2553.165, 619.683)]
+Route 2720 PASS (2704.834, 525.9252)
+RA07 PASS (2704.834, 525.9252)
+RA08 PASS
+Keyboard raft PASS
+TR profile 0 PASS
+TR profile 1 PASS
+TR profile 2 PASS
+TR profile 3 PASS
+TR profile 6 PASS
+TR profile 8 PASS
+TR profile 9 PASS
+TR06 TR07 TR09 PASS [0.22814349830151, 0.18094447255135]
+Pause zone fade PASS
+Interrupted fade settles PASS
+TR10 PASS 2.0
+TR08 PASS
+
+Real-time packaged mixer
+title PASS [64.0, 0.04539367929101]
+solo title PASS
+solo forest PASS
+solo combat PASS
+solo guardian PASS
+solo corruption PASS
+wrap title PASS [0.16799999773502, 1]
+forest PASS [90.0, 0.09183219075203]
+solo title PASS
+solo forest PASS
+solo combat PASS
+solo guardian PASS
+solo corruption PASS
+wrap forest PASS [0.16796875, 1]
+ambience PASS
+resume PASS
+guardian PASS [80.0, 0.24754391610622]
+solo title PASS
+solo forest PASS
+solo combat PASS
+solo guardian PASS
+solo corruption PASS
+wrap guardian PASS [0.16796875, 1]
+corruption PASS [63.5294075012207, 0.33433309197426]
+solo title PASS
+solo forest PASS
+solo combat PASS
+solo guardian PASS
+solo corruption PASS
+wrap corruption PASS [0.16799999773502, 1]
+combat PASS [68.5714340209961, 0.05001870542765]
+solo title PASS
+solo forest PASS
+solo combat PASS
+solo guardian PASS
+solo corruption PASS
+wrap combat PASS [0.16796875, 0]
+combo mix PASS [66, 0.57723677158356, 0.83102202415466, 0.10317802429199]
+muted music with effects PASS
+muted effects with music PASS
+river mix PASS [0.28981322050095, 0.10254995524883]

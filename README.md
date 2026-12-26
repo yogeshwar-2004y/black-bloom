@@ -1,3 +1,13 @@
+# Black Bloom • Phase 4 expansion • 0.4.2
+
+Open builds/BlackBloom42.app and choose **Living Forest**. Below the first rope bridge, board the raft and press Y / Triangle / E. The original upper river crossing remains playable. The hero uses a larger visual scale across every scene.
+
+[Travel guide](docs/travel-system.md) · [Scale comparison](docs/character-design.md) · [Test evidence](docs/testing-report.md)
+
+![Raft journey](docs/travel/bb-Raft42.png)
+
+The following notes describe earlier builds.
+
 # Black Bloom • Phase 4 • 0.4.1
 
 **Interrupted 0.4.0 run** — Open ResumeSanctum.app beside BlackBloom41.app to reconstruct both abilities and four seeds at the final lamp. Press Y to enter. Keep the two apps together. The shortcut always recreates this fixed checkpoint.

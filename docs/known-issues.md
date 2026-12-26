@@ -1,3 +1,9 @@
+# Phase 4 expansion review • 0.4.2
+
+Physical Xbox verification of the raft, new transitions and enlarged character remains pending. The previous user report confirmed the audio was OK and identified the pad as Xbox despite the OS reporting PS4 Controller. Auto detection may therefore need the saved Xbox label override.
+
+The raft and bridge art are original temporary illustrations. Terrain supports, contact shadows, reflections and dedicated animation frames need production polish. The raft follows an authored path and can return along it. Progress remains session-only. The expansion uses the same exploration composition with changing layers and gain. It does not add a separate score for every region. Distribution signing and a sustained performance benchmark remain open.
+
 # Phase 4 review
 
 Use BlackBloom41.app. An earlier 0.4.0 session reported a missing Sanctum after its pack was replaced while running. The new app preloads the arena and supports a retry on transition failure. Never rebuild over an active game. A running older session cannot transfer its pickups to the new app.

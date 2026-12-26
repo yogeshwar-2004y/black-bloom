@@ -3,4 +3,5 @@
 builds/*
 !builds/README.md
 export_credentials.cfg
+.test-user/
 !builds/.gdignore

@@ -131,6 +131,12 @@ func run() -> void:
 
 func finish_suite() -> void:
 	# Give the audio driver time to retire voices before closing fast simulations.
+	if current_scene:
+		current_scene.process_mode = Node.PROCESS_MODE_DISABLED
+		for source in current_scene.find_children("*","AudioStreamPlayer2D",true,false):
+			source.stop()
+	for node in get_nodes_in_group("zone_audio"):
+		node.stop()
 	root.get_node("Soundscape").silence()
 	for i in 10:
 		OS.delay_msec(12)

@@ -1,3 +1,9 @@
+# Black Bloom 0.4.2
+
+Open BlackBloom42.app for the expanded Phase 4 forest. ResumeSanctum42.app reconstructs the fixed end-of-forest checkpoint with both abilities and four seeds. Keep that shortcut beside BlackBloom42.app. Prior app bundles remain separate.
+
+Build from the project root with GODOT=/path/to/Godot sh tests/package_local.sh. This packages the project and an embedded Godot 4.8 engine. It is a local development application. Close this version before rebuilding its game pack.
+
 # Black Bloom 0.4.1
 
 **Interrupted 0.4.0 run** — Open ResumeSanctum.app beside BlackBloom41.app to reconstruct both abilities and four seeds at the final lamp. Press Y to enter. Keep the two apps together. The shortcut always recreates this fixed checkpoint.

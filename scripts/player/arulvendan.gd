@@ -56,7 +56,11 @@ func _physics_process(delta: float) -> void:
 		step_distance += absf(velocity.x)*delta
 		if step_distance >= 70:
 			step_distance = 0
-			Soundscape.play("step",0.44)
+			var timber := false
+			for i in get_slide_collision_count():
+				if get_slide_collision(i).get_collider().is_in_group("timber"):
+					timber = true
+			Soundscape.play("twig" if timber else "step",0.25 if timber else 0.44)
 	else:
 		step_distance = 0
 	var next := State.RUN if absf(velocity.x) > 1 else State.IDLE

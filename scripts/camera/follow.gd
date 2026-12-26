@@ -11,4 +11,4 @@ func _physics_process(_delta: float) -> void:
 	global_position = target.global_position - Vector2(0,lead_y)
 	# Make room for a full outward swing at either end without changing zoom.
 	var x := target.global_position.x
-	offset.x = 104.0*(smoothstep(limit_right-210,limit_right-14,x) - (1.0-smoothstep(limit_left+14,limit_left+210,x)))
+	offset.x = 152.0*(smoothstep(limit_right-210,limit_right-14,x) - (1.0-smoothstep(limit_left+14,limit_left+210,x)))

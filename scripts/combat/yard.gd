@@ -6,7 +6,7 @@ const STONE := preload("res://assets/environments/tilesets/stone.png")
 
 func _physics_process(_delta: float) -> void:
 	var x: float = $Arulvendan.position.x
-	$Camera.offset.x = 66.0*(smoothstep(850,990,x) - (1.0-smoothstep(290,430,x)))
+	$Camera.offset.x = 114.0*(smoothstep(850,990,x) - (1.0-smoothstep(290,430,x)))
 	queue_redraw()
 
 func _draw() -> void:
