@@ -1,3 +1,10 @@
+# Phase 5 review
+
+- Temporary generated illustrations, limited animation frames, repeated platform art and short original music loops need production review. NPC dialogue uses text. Patrols stay on their floor. Players can outrun some guards. No full cave level.
+- Progress resets on death, restart or leaving the chapter. Choices change wording and converge on the same quest.
+- macOS reported PS4 for a previously reported Xbox setup. Override labels in Input Settings. Physical trigger, Y and new haptics require confirmation. Earlier graphical keyboard simulations intermittently stopped short. The final run passed without input recovery.
+- The local debug app embeds Godot and has no distribution signing. The export logged cache write restrictions and null-image diagnostics. The pack launched, gameplay assets rendered and the standalone tests passed. Audio transitions were checked programmatically. A listening pass on the target speakers remains open.
+
 # Phase 4 expansion review • 0.4.2
 
 Physical Xbox verification of the raft, new transitions and enlarged character remains pending. The previous user report confirmed the audio was OK and identified the pad as Xbox despite the OS reporting PS4 Controller. Auto detection may therefore need the saved Xbox label override.

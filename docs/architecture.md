@@ -1,3 +1,9 @@
+# Phase 5 additions
+
+The menu routes the forest victory or direct chapter selection to scenes/levels/chola.tscn. scripts/chola/kingdom.gd builds the level, registers zone audio, attaches traversal and stealth, and coordinates Quest and Dialogue signals. Sky and HUD are CanvasLayers. Actor draws the NPCs and guard presentation. Guard inherits Creature and queries Perception. The pause layer consumes conversation input while the tree is paused. Soundscape lazily adds six reusable music players. The audio and control settings continue to use the existing persistence paths.
+
+[World](chola-world-design.md) · [Guard AI](guard-ai.md) · [Stealth](stealth-system.md) · [Dialogue](dialogue-system.md) · [Trust](queen-relationship.md) · [Missions](quest-system.md) · [Audio](chola-audio.md)
+
 # Phase 1 architecture
 
 The 1280 × 720 canvas keeps its aspect ratio. The title scene and forest level share the environment scene. The title and pause scenes use scripts/ui/menu.gd. Switching scenes frees the old level. Pause processes while the scene tree is paused and clears pause before switching scenes.

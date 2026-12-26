@@ -18,6 +18,7 @@ func prompt_family() -> String:
 var device := -1
 var family := "Keyboard"
 var zone := 2
+var right_trigger := false
 var swapped := false
 var alternate_keys := false
 var vibration := true
@@ -45,6 +46,7 @@ func read_settings() -> void:
 	if config.load(settings_path) == OK:
 		style = clampi(config.get_value("input","prompts",0),0,2)
 		zone = clampi(config.get_value("input","zone",2),0,ZONES.size()-1)
+		right_trigger = config.get_value("input","right_trigger",false)
 		swapped = config.get_value("input","swap",false)
 		alternate_keys = config.get_value("input","keys",false)
 		vibration = config.get_value("input","rumble",true)
@@ -53,6 +55,7 @@ func save() -> void:
 	var config := ConfigFile.new()
 	config.set_value("input","prompts",style)
 	config.set_value("input","zone",zone)
+	config.set_value("input","right_trigger",right_trigger)
 	config.set_value("input","swap",swapped)
 	config.set_value("input","keys",alternate_keys)
 	config.set_value("input","rumble",vibration)
@@ -61,6 +64,18 @@ func save() -> void:
 	apply()
 
 func apply() -> void:
+	if not InputMap.has_action("stealth"):
+		InputMap.add_action("stealth",0.32)
+	else:
+		InputMap.action_erase_events("stealth")
+	var trigger := InputEventJoypadMotion.new()
+	trigger.device = -1
+	trigger.axis = JOY_AXIS_TRIGGER_RIGHT if right_trigger else JOY_AXIS_TRIGGER_LEFT
+	trigger.axis_value = 1
+	InputMap.action_add_event("stealth",trigger)
+	var ctrl := InputEventKey.new()
+	ctrl.keycode = KEY_CTRL
+	InputMap.action_add_event("stealth",ctrl)
 	layout = BASE.duplicate()
 	if swapped:
 		layout.jump = JOY_BUTTON_X
@@ -111,13 +126,16 @@ func select_device(id: int, model: String) -> void:
 		changed.emit()
 
 func observe(event: InputEvent) -> void:
-	if (event is InputEventJoypadMotion and absf(event.axis_value)>ZONES[zone] and event.axis in [JOY_AXIS_LEFT_X,JOY_AXIS_LEFT_Y]) or (event is InputEventJoypadButton and event.pressed):
+	if (event is InputEventJoypadMotion and absf(event.axis_value)>ZONES[zone] and event.axis in [JOY_AXIS_LEFT_X,JOY_AXIS_LEFT_Y,JOY_AXIS_TRIGGER_LEFT,JOY_AXIS_TRIGGER_RIGHT]) or (event is InputEventJoypadButton and event.pressed):
 		if device != event.device:
 			select_device(event.device,Input.get_joy_name(event.device))
 	elif (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
 		select_device(-1,"")
 
 func label(action: String) -> String:
+	if action=="stealth":
+		if device<0: return "Ctrl"
+		return ("R" if right_trigger else "L")+("2" if prompt_family()=="PlayStation" else "T")
 	if device < 0:
 		if action == "attack":
 			return ("K" if alternate_keys else "J")+" / Click"

@@ -94,6 +94,10 @@ func _process(delta: float) -> void:
 	elif player.state==3:
 		angle = 2.85 if state_time<0.115 else -0.36
 		_set_frame(AIR,5 if state_time<0.115 else 6,"descent" if state_time<0.115 else "fall")
+	elif player.stealth and player.stealth.quiet:
+		angle = -0.32
+		$AnimationPlayer.speed_scale = 0.48
+		_set_frame(STRIDE,8+int(phase*4)%4 if speed>1 else 9,"cautious")
 	elif landing>0:
 		angle = -0.2
 		_set_frame(AIR,7,"land")

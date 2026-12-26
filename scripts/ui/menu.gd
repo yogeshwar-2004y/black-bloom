@@ -2,6 +2,7 @@ extends CanvasLayer
 
 @export var in_game := false
 var ended := false
+var roads := false
 var panel := VBoxContainer.new()
 var controls := VBoxContainer.new()
 var mix := VBoxContainer.new()
@@ -22,7 +23,7 @@ func _ready() -> void:
 	add_child(shade)
 	for box in [panel,controls,mix]:
 		add_child(box)
-		box.position = Vector2(360 if in_game else 66,60)
+		box.position = Vector2(360 if in_game else 66,36)
 		box.custom_minimum_size = Vector2(560,574)
 		box.alignment = BoxContainer.ALIGNMENT_CENTER
 		box.add_theme_constant_override("separation",12)
@@ -54,17 +55,22 @@ func _ready() -> void:
 		if get_tree().has_meta("recover_gate"):
 			_living.call_deferred()
 	else:
-		Soundscape.location({"SwordYard":"combat","Sanctum":"guardian"}.get(get_parent().name,"forest"))
+		if get_parent().name!="Chola":
+			Soundscape.location({"SwordYard":"combat","Sanctum":"guardian"}.get(get_parent().name,"forest"))
 	if not in_game:
 		_button(panel,"Encounter Test",_forest)
 		_button(panel,"Living Forest",_living)
-		panel.add_theme_constant_override("separation",7)
+		_button(panel,"Chola Kingdom",_chola)
+		panel.add_theme_constant_override("separation",5)
+		for child in panel.get_children():
+			if child is Button:
+				child.custom_minimum_size.y = 47
 		_button(panel,"Exit",Soundscape.close_game)
 	_label(controls,"Input Settings",40,gold)
 	bindings.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	bindings.add_theme_font_size_override("font_size",19)
 	controls.add_child(bindings)
-	for callback in [_swap,_keys,_zone,_rumble,_defaults,_prompts,_controls]:
+	for callback in [_swap,_keys,_zone,_rumble,_defaults,_prompts,_trigger,_controls]:
 		_button(controls,"",callback)
 		controls.get_child(-1).custom_minimum_size = Vector2(374,43)
 	footer.position = Vector2(0,656)
@@ -173,13 +179,19 @@ func _refresh() -> void:
 		"Controller disconnected" if disconnected else Controls.prompt_family(),Controls.label("navigate"),Controls.label("confirm"),Controls.label("cancel"),back]
 	bindings.text = "%s   Move     •     %s   Jump     •     %s   Attack\n%s   Pause     •     %s\n%s   Dodge and %s   Interact" % [
 		Controls.label("move"),Controls.label("jump"),Controls.label("attack"),Controls.label("pause"),Controls.label("restart") if Controls.device>=0 else "R   Restart",Controls.label("dodge"),Controls.label("interact")]
+	bindings.text += "     •     "+Controls.label("stealth")+"   Sneak"
 	controls.get_child(2).text = "Gamepad   ·   "+("Swap jump / attack" if Controls.swapped else "Standard")
 	controls.get_child(3).text = "Keyboard   ·   "+("W / K" if Controls.alternate_keys else "Space / J")
 	controls.get_child(4).text = "Stick dead zone   ·   %d%%" % roundi(Controls.ZONES[Controls.zone]*100)
 	controls.get_child(5).text = "Vibration   ·   "+("On" if Controls.vibration else "Off")
 	controls.get_child(6).text = "Restore defaults"
 	controls.get_child(7).text = "Button labels   ·   "+Controls.STYLES[Controls.style]
-	controls.get_child(8).text = "Back"
+	controls.get_child(8).text = "Stealth   ·   "+("Right trigger" if Controls.right_trigger else "Left trigger")
+	controls.get_child(9).text = "Back"
+
+func _trigger() -> void:
+	Controls.right_trigger = not Controls.right_trigger
+	Controls.save()
 
 func _prompts() -> void:
 	Controls.style = (Controls.style+1)%Controls.STYLES.size()
@@ -204,6 +216,7 @@ func _rumble() -> void:
 func _defaults() -> void:
 	Controls.style = 0
 	Controls.zone = 2
+	Controls.right_trigger = false
 	Controls.swapped = false
 	Controls.alternate_keys = false
 	Controls.vibration = true
@@ -221,7 +234,7 @@ func _step(direction: int) -> void:
 	var first := 2 if controls.visible or mix.visible else 3
 	var focus := get_viewport().gui_get_focus_owner()
 	var index := focus.get_index() if focus and focus.get_parent()==box else first
-	box.get_child(first+posmod(index-first+direction,2 if ended else box.get_child_count()-first)).grab_focus()
+	box.get_child(first+posmod(index-first+direction,(3 if roads else 2) if ended else box.get_child_count()-first)).grab_focus()
 
 func _process(delta: float) -> void:
 	if not visible or held == 0:
@@ -233,6 +246,13 @@ func _process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	Controls.observe(event)
+	if in_game and not visible and get_parent().name=="Chola" and not get_parent().talk.pages.is_empty():
+		get_viewport().set_input_as_handled()
+		if event.is_action_pressed("pause") and not event.is_action_pressed("cancel"):
+			_toggle()
+		else:
+			get_parent().talk.input(event)
+		return
 	if ended and (event.is_action_pressed("pause") or event.is_action_pressed("cancel")):
 		_title()
 		return
@@ -279,7 +299,7 @@ func _input(event: InputEvent) -> void:
 func _toggle() -> void:
 	held = 0
 	visible = not visible
-	get_tree().paused = visible
+	get_tree().paused = visible or (in_game and get_parent().name=="Chola" and not get_parent().talk.pages.is_empty())
 	Haptics.stop()
 	Soundscape.play("pause" if visible else "resume")
 	if visible:
@@ -309,6 +329,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		var path := "user://%s.png" % get_tree().current_scene.name
 		get_viewport().get_texture().get_image().save_png(path)
 
+func _chola() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/levels/chola.tscn")
+
 func _living() -> void:
 	get_tree().change_scene_to_file("res://scenes/levels/phase_4_living_forest.tscn")
 
@@ -329,7 +353,11 @@ func result(won: bool) -> void:
 	panel.remove_child(resume)
 	resume.queue_free()
 	panel.get_child(3).text = "Retry"
+	if won:
+		roads = true
+		_button(panel,"Take the Chola road",_chola)
+		panel.move_child(panel.get_child(-1),3)
 	settings.hide()
 	mix_button.hide()
-	panel.get_child(3).grab_focus()
+	panel.get_child(4 if roads and not get_tree().has_meta("forest_run") else 3).grab_focus()
 	_refresh()

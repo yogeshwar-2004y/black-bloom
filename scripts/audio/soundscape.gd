@@ -88,6 +88,17 @@ func apply_mix(save := false) -> void:
 		if cfg.save(settings_path)!=OK:
 			push_warning("Audio settings could not be saved")
 
+func prepare_kingdom() -> void:
+	if tracks.has("road"):
+		return
+	for key in ["road","market","fort","garden","court","secret"]:
+		var p := _voice("Music")
+		p.stream = load("res://assets/audio/chola/"+key+".ogg")
+		p.stream.loop = true
+		p.volume_linear = 0
+		tracks[key] = p
+	sounds.horn = load("res://assets/audio/chola/horn.ogg")
+
 func location(theme: String, seconds := FADE_SECONDS) -> void:
 	if theme==current:
 		return
@@ -100,20 +111,20 @@ func location(theme: String, seconds := FADE_SECONDS) -> void:
 		if key == theme and not p.playing:
 			p.play()
 		transition.tween_property(p,"volume_linear",1.0 if key==theme else 0.0,seconds)
-	if theme!="title" and not ambient.playing:
+	if theme in THEMES and theme!="title" and not ambient.playing:
 		ambient.play()
-	transition.tween_property(ambient,"volume_linear",0.0 if theme=="title" else 1.0,seconds)
+	transition.tween_property(ambient,"volume_linear",0.0 if theme=="title" or theme not in THEMES else 1.0,seconds)
 	transition.finished.connect(_settled)
 
 func _settled() -> void:
 	for key in tracks:
 		if key!=current:
 			tracks[key].stop()
-	if current=="title":
+	if current=="title" or current not in THEMES:
 		ambient.stop()
 
 func _process(delta: float) -> void:
-	if get_tree().paused or current=="title":
+	if get_tree().paused or current=="title" or current not in THEMES:
 		return
 	leaf_delay -= delta
 	if leaf_delay <= 0:

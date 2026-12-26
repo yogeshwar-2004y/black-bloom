@@ -1,3 +1,13 @@
+# Black Bloom • A Kingdom of Secrets • 0.5.0
+
+Launch builds/BlackBloom50.app. Choose **Chola Kingdom** for a fresh run or **Take the Chola road** after Guardian victory. Walk east to the first sentry. Use Y / Triangle / E to talk and LT / L2 / Ctrl to sneak. Select Xbox labels in Input Settings if macOS identifies the controller as PlayStation.
+
+[Route and screenshots](docs/chola-world-design.md) · [Controls](docs/controls.md) · [Tests](docs/testing-report.md) · [Limitations](docs/known-issues.md)
+
+![Audience](docs/chola/bb-Audience50.png)
+
+## Earlier builds
+
 # Black Bloom • Phase 4 expansion • 0.4.2
 
 Open builds/BlackBloom42.app and choose **Living Forest**. Below the first rope bridge, board the raft and press Y / Triangle / E. The original upper river crossing remains playable. The hero uses a larger visual scale across every scene.

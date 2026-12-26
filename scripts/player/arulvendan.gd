@@ -13,6 +13,7 @@ signal state_changed(state: State)
 @onready var health := $Health
 var state := State.IDLE
 
+var stealth: Node
 var step_distance := 0.0
 var traversal: Node
 var jump_requested := false
@@ -33,7 +34,7 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 	combat.advance(delta,axis)
-	var target: float = axis * speed * (combat.move_scale if combat.stage else 1.0)
+	var target: float = axis * speed * (0.42 if stealth and stealth.quiet else 1.0) * (combat.move_scale if combat.stage else 1.0)
 	velocity.x = move_toward(velocity.x, target, delta * (braking if axis == 0 else acceleration))
 	if axis and not combat.stage:
 		$Figure.face(axis)
@@ -60,7 +61,7 @@ func _physics_process(delta: float) -> void:
 			for i in get_slide_collision_count():
 				if get_slide_collision(i).get_collider().is_in_group("timber"):
 					timber = true
-			Soundscape.play("twig" if timber else "step",0.25 if timber else 0.44)
+			Soundscape.play("twig" if timber else "step",0.08 if stealth and stealth.quiet else (0.25 if timber else 0.44))
 	else:
 		step_distance = 0
 	var next := State.RUN if absf(velocity.x) > 1 else State.IDLE

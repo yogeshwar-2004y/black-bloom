@@ -1,3 +1,7 @@
+# Chola controls
+
+Hold LT / L2 / Ctrl to sneak. Input Settings can move stealth to RT / R2. Y / Triangle / E interacts. Up or down changes a response. A / Cross / Enter advances, B / Circle / Escape leaves. Menu / Options opens pause during a conversation. Escape during a conversation cancels it. All earlier movement, attack, dodge, pause and rumble settings remain. If the system supplies the wrong model select Button labels in Input Settings.
+
 ## Controller labels
 
 Input Settings → Button labels cycles Auto, Xbox and PlayStation. The override is saved independently from button layout. ResumeSanctum.app selects Xbox labels for recovery. Keyboard input still shows keyboard prompts.

@@ -55,4 +55,7 @@ func run() -> void:
 		await duel()
 		await ticks(123)
 		check("Forest victory",paused and current_scene.get_node("Pause").ended)
+		await press(JOY_BUTTON_A)
+		await ticks(10)
+		check("W01",current_scene.name=="Chola" and current_scene.hero.traversal.wind==3)
 	await finish_suite()

@@ -1,3 +1,17 @@
+# Phase 5 • 0.5.0 • 26 December 2026
+
+Godot 4.8 stable 6b1d9928d on Apple M2. The baseline Phase 4 river route passed before changes. Final headless runs at simulated 30, 60 and 120 FPS with 60 Hz physics passed 36 of 36 runs, 1,245 logged checks including repeated assertions. This is functional testing, not a performance measurement.
+
+[Matrix](chola/regression.txt) columns are suite, FPS, exit code, pass count and failure count. Run Godot with --headless --fixed-fps 60 --script tests/watch.gd or another suite. Run sequentially because the scripts share temporary test settings.
+
+- trail, combat, controller, feedback, guardian, journey, wood, crossing, travel and river_journey cover the earlier systems. Crossing now also chooses the Guardian victory road and checks inherited traversal (W01).
+- watch covers ST01–13, G01–10, W04 and W05 using controlled positions, physics obstacles, trigger and keyboard events, sword strikes, patrol and music observations. A guard previously jammed against a step. Moving its endpoint cleared the collision.
+- chola covers Q01–10, W02–03 and W06–10 through input from title to gate with no position injection. Narrative text and art were also inspected. The optional rooftop route was not exhaustively traversed.
+- [Graphical run](chola/graphical-results.txt) on a separate QA pack completed 56 checks. Two earlier keyboard simulations stopped short on the return walk. The harness now logs and re-presses dropped movement keys. The final graphical run required zero re-presses. Cause unconfirmed.
+- [Standalone pack](chola/package-results.txt) passed 80 checks with external flattened test scripts at 60 FPS launched from /tmp. Export listed all ten new OGG imports. The normal BlackBloom50.app launch reached the title and Tiger checkpoint. The Mac reported PS4 Controller and vibration support. Physical Xbox input and rumble remain unverified for this build.
+
+See [gameplay captures](chola-world-design.md).
+
 # Phase 4 expansion • 0.4.2 • 26 December 2026
 
 Thirty final source-suite runs passed on the development Mac using Godot 4.8 stable, 60 Hz physics and simulated rendering rates. The same current actor scenes and combat controllers remain in use.

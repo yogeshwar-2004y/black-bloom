@@ -1,3 +1,7 @@
+# 0.5.0 local build
+
+Set GODOT to the 4.8 Mac executable and run sh tests/package_chola.sh from the project root after import. Open BlackBloom50.app. It embeds the local engine and game.pck. This unsigned development wrapper is for local review. Quit the same build before replacing it. The 0.4.2 app remains separate.
+
 # Black Bloom 0.4.2
 
 Open BlackBloom42.app for the expanded Phase 4 forest. ResumeSanctum42.app reconstructs the fixed end-of-forest checkpoint with both abilities and four seeds. Keep that shortcut beside BlackBloom42.app. Prior app bundles remain separate.

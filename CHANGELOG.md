@@ -1,3 +1,7 @@
+## 0.5.0 • Phase 5 • 26 December 2026
+
+Connected Guardian victory to nine Chola sections. Added optional rooftop paths, stealth and sight checks, three guard roles, the Queen’s audience, water investigation, hidden gate and regional audio. Fixed a stair collision at a patrol endpoint, a light sprite matte and overlapping dialogue staging. Added configurable trigger side and pause during controller dialogue. Earlier builds remain available.
+
 # 0.4.2 • Phase 4 travel expansion
 
 - Added rope, suspension, stone, broken and living-root bridges with matching collision surfaces.
