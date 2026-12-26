@@ -238,13 +238,18 @@ func guide(deck,x: float) -> void:
 	elif x>=14000:
 		hint = "Approach the keepers’ gate together"
 		if x>14400 and absf(queen.position.x-x)<180:
-			if story.seen.has("gate"): hint = "Together at dawn    ·    The Queen’s Journey complete"
+			if story.seen.has("gate"): action = "cross"
 			else: action = "gate"
 	if action!="":
-		hint = Controls.label("interact")+"    "+str({"departure":"Leave the palace","wood":"Help each other across","raft":"Push off","sail":"Set sail","shore":"Tend to the Queen","gate":"Ask for passage"}.get(action,"Talk with the Queen"))
+		hint = Controls.label("interact")+"    "+str({"cross":"Cross the mountain gate","departure":"Leave the palace","wood":"Help each other across","raft":"Push off","sail":"Set sail","shore":"Tend to the Queen","gate":"Ask for passage"}.get(action,"Talk with the Queen"))
 
 func _unhandled_input(e: InputEvent) -> void:
 	if action=="" or not e.is_action_pressed("interact") or not hero.is_on_floor() or hero.combat.stage: return
+	if action=="cross":
+		var path := "res://scenes/levels/mountain.tscn"
+		if ResourceLoader.exists(path):
+			get_tree().change_scene_to_file(path)
+		return
 	if action=="sail":
 		checkpoint(7360)
 		ship.cast_off()

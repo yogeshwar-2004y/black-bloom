@@ -1,3 +1,7 @@
+# 0.6.0 review
+
+Unsigned local debug app with embedded Godot. Export logged editor help cache, ObjectDB snapshot directory and null image diagnostics. No missing-resource errors appeared on the tested packaged route. Physical controller labels may need the existing manual override. Checkpoints last within this chapter session. Restart or leaving resets them. No save migration. The region is a compact horizontal route with a loft and underpass, not a branching dungeon. Companion navigation uses authored alternate supports and may overlap on reversals. Enemies use single illustrations with procedural motion. The repeated stone edge, static waterfall plates with animated surface effects, gestures and original temporary audio need production review.
+
 # 0.5.1 review
 
 The app is an unsigned local debug wrapper. Export reported editor cache and image-preview diagnostics. The packaged route and audio checks passed. The normal standalone log later recorded a Godot self_list.h:56 condition (p_elem->_root). The final automated graphical route did not reproduce it. Its trigger and gameplay impact remain unconfirmed. The Mac can report an Xbox setup as PlayStation. Manual pad confirmation and a full physical playthrough remain open. The companion can briefly overlap during direction changes or deck repositioning. Staging, clothing motion, reaction poses, the illustrated creature, audio and scenery remain temporary. Travel is one-way and checkpoints are in memory. No region beyond the gate is included.

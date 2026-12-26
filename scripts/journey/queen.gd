@@ -4,6 +4,7 @@ enum {IDLE,FOLLOW,WAIT,OBSERVE,ALERT,ASSIST,DIALOGUE,CINEMATIC,RECOVER}
 var state := IDLE
 var face := 1.0
 var clock := 0.0
+var turn := 0.0
 var stride := 0.0
 var side := -1.0
 var ward := 0.0
@@ -43,12 +44,15 @@ func _physics_process(dt: float) -> void:
 	var dx: float = position.x-h.position.x
 	if absf(dx)>45: side = signf(dx)
 	var target: float = h.position.x+side*103
-	var deck = w.vessel()
+	var deck = w.vessel() if w.has_method("vessel") else null
 	if deck and (deck.moving or deck.aboard(h)):
 		target = deck.position.x+(76 if h.position.x>deck.position.x+175 else 272)
 	elif deck and deck.done and h.position.x>deck.position.x+350:
 		target = maxf(target,deck.position.x+387)
-	if w.story.seen.has("gate"): target = clampf(h.position.x-95,14300,14850)
+	if w.has_method("companion_target"):
+		target = w.companion_target(target)
+	elif w.story.seen.has("gate"): target = clampf(h.position.x-95,14300,14850)
+	var previous_face := face
 	var gap := target-position.x
 	if absf(gap)>9:
 		face = signf(gap)
@@ -56,6 +60,7 @@ func _physics_process(dt: float) -> void:
 	else:
 		face = -side
 		state = OBSERVE if sin(clock)>0.1 else IDLE
+	turn = 0.16 if face!=previous_face else maxf(0,turn-dt)
 	var speed := clampf(gap*7,-342,342) if absf(gap)>5 else 0.0
 	if not h.is_on_floor() and absf(dx)<145 and not deck:
 		speed = 0
@@ -73,8 +78,9 @@ func _physics_process(dt: float) -> void:
 	stride += absf(velocity.x)*dt
 	if is_on_floor() and drop>275: landing = 0.18
 	if landing>0: state = RECOVER
-	if concern>0 or w.beast.active: state = ALERT
-	if w.reveal_time>0 and not w.beast.active: state = CINEMATIC
+	var danger: bool = w.danger_near() if w.has_method("danger_near") else w.beast.active
+	if concern>0 or danger: state = ALERT
+	if w.reveal_time>0 and not danger: state = CINEMATIC
 	if ward>0: state = ASSIST
 
 func _draw() -> void:
@@ -85,10 +91,18 @@ func _draw() -> void:
 	if state==DIALOGUE: frame = 5 if sin(clock*3)>0 else 4
 	if not is_on_floor() or state==RECOVER: frame = 6
 	if state==ASSIST: frame = 7
+	if w.has_method("companion_target"):
+		if state==WAIT: frame = 4
+		if state==ALERT and is_on_floor(): frame = 5
+		if state==DIALOGUE and w.talk.pages.size()>0 and w.talk.pages[w.talk.index][0]!="Chola Queen": frame = 4
 	if is_on_floor():
 		draw_set_transform(Vector2.ZERO,0,Vector2(1,0.17))
 		draw_circle(Vector2.ZERO,36,Color("041c2666"))
-	draw_set_transform(Vector2(0,4),0,Vector2(face,1))
+	var bank := 0.0
+	if w.has_method("companion_target"):
+		bank = velocity.x*0.00019 + face*(0.07*sin(turn*PI/0.16)+0.08*sin(landing*PI/0.18))
+		if not is_on_floor(): bank += face*clampf(velocity.y*0.00024,-0.1,0.1)
+	draw_set_transform(Vector2(0,4),bank,Vector2(face,1))
 	var height := 151.0+sin(clock*3)*1.2
 	var width := height*cell(frame).size.aspect()
 	draw_texture_rect_region(SHEET,Rect2(-width/2,-height,width,height),cell(frame))

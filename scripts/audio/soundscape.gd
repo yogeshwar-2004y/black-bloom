@@ -175,3 +175,16 @@ func close_game() -> void:
 	# Let the mixer drain its final playback references before the window closes.
 	await get_tree().create_timer(0.15,true).timeout
 	get_tree().quit()
+
+func prepare_mountain() -> void:
+	prepare_journey()
+	prepare_kingdom()
+	if tracks.has("heights"): return
+	for key in ["heights","heart"]:
+		var p := _voice("Music")
+		p.stream = load("res://assets/audio/mountain/"+key+".ogg")
+		p.stream.loop = true
+		p.volume_linear = 0
+		tracks[key] = p
+	for cue in ["grind","toll"]:
+		sounds[cue] = load("res://assets/audio/mountain/"+cue+".ogg")

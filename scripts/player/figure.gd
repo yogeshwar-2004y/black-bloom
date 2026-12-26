@@ -79,6 +79,9 @@ func _process(delta: float) -> void:
 		_set_frame(AIR,7 if player.dodge.remaining>0.20 else 13,"evade")
 	elif reaction>0:
 		_set_frame(AIR,10 if knock else (8 if reaction>0.12 else 9),"knockback" if knock else "hurt")
+	elif player.has_meta("reading"):
+		angle = 0.72+0.04*wave
+		_set_frame(STRIDE,12+int(phase*4)%4,"reading")
 	elif player.traversal and player.traversal.pose!="":
 		var motion: String = player.traversal.pose
 		var time: float = player.traversal.clock

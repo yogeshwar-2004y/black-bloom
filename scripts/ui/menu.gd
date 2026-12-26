@@ -55,17 +55,18 @@ func _ready() -> void:
 		if get_tree().has_meta("recover_gate"):
 			_living.call_deferred()
 	else:
-		if get_parent().name not in ["Chola","Expedition"]:
+		if get_parent().name not in ["Chola","Expedition","Mountain"]:
 			Soundscape.location({"SwordYard":"combat","Sanctum":"guardian"}.get(get_parent().name,"forest"))
 	if not in_game:
 		_button(panel,"Encounter Test",_forest)
 		_button(panel,"Living Forest",_living)
 		_button(panel,"Chola Kingdom",_chola)
 		_button(panel,"The Queen’s Journey",_expedition)
+		_button(panel,"Forgotten Kingdom",_mountain)
 		panel.add_theme_constant_override("separation",4)
 		for child in panel.get_children():
 			if child is Button:
-				child.custom_minimum_size.y = 42
+				child.custom_minimum_size.y = 38
 		_button(panel,"Exit",Soundscape.close_game)
 	_label(controls,"Input Settings",40,gold)
 	bindings.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -247,7 +248,7 @@ func _process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	Controls.observe(event)
-	if in_game and not visible and get_parent().name in ["Chola","Expedition"] and not get_parent().talk.pages.is_empty():
+	if in_game and not visible and get_parent().name in ["Chola","Expedition","Mountain"] and not get_parent().talk.pages.is_empty():
 		get_viewport().set_input_as_handled()
 		if event.is_action_pressed("ui_pause") and not event.is_action_pressed("ui_cancel"):
 			_toggle()
@@ -300,7 +301,7 @@ func _input(event: InputEvent) -> void:
 func _toggle() -> void:
 	held = 0
 	visible = not visible
-	get_tree().paused = visible or (in_game and get_parent().name in ["Chola","Expedition"] and not get_parent().talk.pages.is_empty())
+	get_tree().paused = visible or (in_game and get_parent().name in ["Chola","Expedition","Mountain"] and not get_parent().talk.pages.is_empty())
 	Haptics.stop()
 	Soundscape.play("pause" if visible else "resume")
 	if visible:
@@ -365,3 +366,6 @@ func result(won: bool) -> void:
 	mix_button.hide()
 	panel.get_child(4 if roads and not get_tree().has_meta("forest_run") else 3).grab_focus()
 	_refresh()
+
+func _mountain() -> void:
+	get_tree().change_scene_to_file("res://scenes/levels/mountain.tscn")

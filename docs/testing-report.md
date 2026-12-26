@@ -1,3 +1,13 @@
+# 0.6.0 · Mac verification
+
+Godot 4.8 stable. Before expansion the earlier route reached the gate but had no scene change. After linking it, expedition reached Mountain with simulated controller and keyboard. Inspected the gate and two climbs graphically before expanding the terrain. Tested traversal and checkpoint recovery before adding opponents. Tested all Guardian phases before adding the conclusion.
+
+At each fixed 30, 60 and 120 FPS the 15 earlier suites passed 511 checks (trail, combat, controller, feedback, guardian, journey, wood, crossing, travel, river_journey, watch, chola, accept, expedition, shipwreck). The final mountain and mountain_keys routes each passed 50 checks at each rate. Total 1,833 gameplay checks. Headless examples use "$GODOT" --headless --fixed-fps 60 --script tests/mountain.gd --quit-after 18000. Both routes navigate the title, pause, resume, read, climb, collect, traverse, reset and solve, force lethal damage for checkpoint recovery, win through input and finish dialogue. The boss used all four attack patterns and the hero ended with 34 HP. Existing simulated recovery opened Sanctum via Y with 120 HP. Mix suites logged 53 passes.
+
+The Apple M2 graphical QA pack passed 50 checks with a fixed 60 FPS step, 4,443 process frames in 43.981 wall seconds including screenshot work. The final headless controller runs processed 2,251 / 4,501 / 9,002 frames in 2.723 / 2.338 / 2.903 seconds. These are accelerated simulation measurements, not sustained display rates. No frame pacing or physical 120 Hz certification.
+
+The normal Mac wrapper launched to the title and the opening conversation. The installed pack also passed 50 headless checks using the flattened mountain test outside the pack. QA captures are in docs/mountain. The Mac reported PS4 Controller with rumble capability. No physical Phase 6 controller or vibration verification.
+
 # Phase 5.1 • Godot 4.8 stable • Mac M2
 
 Before modification all 36 baseline runs passed. Final matrix passed 45 runs and 1,527 logged assertions. Columns are suite, simulated FPS, exit code, PASS count and failure count. Fixed 60 Hz physics. Functional results do not measure rendering performance.

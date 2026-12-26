@@ -1,3 +1,11 @@
+# Black Bloom · The Forgotten Kingdom · 0.6.0
+
+Open builds/BlackBloom06.app and choose **Forgotten Kingdom**, or cross after the keepers’ conversation in The Queen’s Journey. Use Y / Triangle / E at the seal. Build on Mac with Godot 4.8 by setting GODOT to the executable and running sh tests/package_mountain.sh after importing resources.
+
+[Guide and screenshots](docs/forgotten-kingdom.md) · [Tests](docs/testing-report.md) · [Limitations](docs/known-issues.md)
+
+## Earlier builds
+
 # Black Bloom • The Queen’s Journey • 0.5.1
 
 Open builds/BlackBloom51.app and choose **The Queen’s Journey**. Use Y / Triangle / E to begin. Advance with A or X, Cross or Square, or Enter. Reach the mountain gate together. The previous chapters remain in the menu.

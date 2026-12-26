@@ -1,3 +1,7 @@
+# 0.6.0 · The Forgotten Kingdom
+
+Connected the keepers’ gate to nine mountain areas. Added root climbing, a ravine crossing, sluice sequence, optional lore and vitality, wildlife, wolves, a stone sentinel and the three-phase Guardian. Extended Queen reactions and dialogue. Added original temporary artwork, music, environmental audio, tests and a Mac debug package script.
+
 ## 0.5.1 • The Queen’s Journey • 26 December 2026
 
 Separated dialogue and menu inputs from sword combat. Extended Chola through a companion expedition with shared raft and boat travel, a five-wave survival encounter, shore recovery and a mountain gate finale. Added a Queen atlas, environment art, ten music loops, four audio effects and ambience assets. Adjusted terrain alignment, camera framing and hero pose transitions.

@@ -1,3 +1,7 @@
+# Mountain audio · 0.6.0
+
+Original temporary generated audio in assets/audio/mountain. heights.ogg and heart.ogg are 59-second exploration and Guardian loops. breeze.ogg and grotto.ogg are 19-second ambience beds. grind.ogg and toll.ogg are five-second stone cues. Stereo Vorbis at 32 kHz. Looping assets have a one-second end-to-start blend baked in, with runtime looping from zero. Existing chapter themes and natural beds fill the remaining zones. Transitions use 2.4 seconds between zones and two seconds on boss entry. Existing bus controls, saved levels and independent haptics remain. mix6 captured nonzero signal after wrap and only one active music track. Listening and final loudness approval remain open.
+
 # Phase 5.1 expedition
 
 Original temporary instrumental music and effects generated for Black Bloom with Sound. Two 150-second suites supply ten 29-second Vorbis loops after one-second seam blends. In travel order they are departure, highway, wild, crossing, strand, sail, maw, refuge, ascent and summit under assets/audio/journey. Surf and squall blend with earlier canopy, grove and waterfall beds. Roar and crack are one-shots. Music changes over 3.2 seconds and beds over 2.4 seconds, with a brief hush before the creature surfaces. Independent buses and haptics remain intact. Longer arrangements, dedicated clothing and character reaction sounds, and a listening review remain open.

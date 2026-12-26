@@ -111,6 +111,9 @@ func run() -> void:
 		await photo("Gate51")
 		await chat("gate")
 		check("R07 CP10",w.story.seen.size()==8,w.story.seen)
+		await tap_action(JOY_BUTTON_Y,KEY_E)
+		await ticks(12)
+		check("Mountain connection",current_scene.name=="Mountain")
 	if pictures:
 		print("Frames ",captures)
 		RenderingServer.frame_post_draw.disconnect(record)
