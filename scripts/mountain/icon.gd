@@ -28,8 +28,9 @@ func _draw() -> void:
 				draw_arc(Vector2(side*f.wave,0),34,PI,TAU,22,Color.GOLD,7,true)
 	var h:float = [107,182,315][f.kind]
 	if warn:
-		draw_rect(Rect2(-96,-h-50,192,37),Color("101625ed"))
-		draw_string(ThemeDB.fallback_font,Vector2(-96,-h-25),f.move,HORIZONTAL_ALIGNMENT_CENTER,192,19,Color("ffdf98"))
+		var label_height := maxf(h,157)
+		draw_rect(Rect2(-96,-label_height-50,192,37),Color("101625ed"))
+		draw_string(ThemeDB.fallback_font,Vector2(-96,-label_height-25),f.move,HORIZONTAL_ALIGNMENT_CENTER,192,19,Color("ffdf98"))
 	var frame := pose()
 	if frame!=current:
 		previous = current

@@ -52,15 +52,17 @@ func _draw() -> void:
 	for i in 68:
 		var pt := Vector2(fposmod(179*i-w.elapsed*(22+i%20)*(3 if w.zone in [1,7] else 1)-camera.x*0.31,1280),fposmod(91*i+w.elapsed*9+12*sin(w.elapsed+i),720))
 		draw_circle(pt,1.5,Color(1,0.9,0.61,0.35+0.3*sin(w.elapsed*2+i)))
-	for prop in [[1650,410,2,95],[2010,410,1,342],[2500,230,2,86],[2990,410,2,148],[4270,410,1,345],[5790,410,2,235],[6480,410,2,147],[6790,410,2,225],[8740,196,2,108],[9350,122,1,335],[10730,122,1,405]]:
+	for prop in [[1650,410,2,95],[2010,410,1,342],[2990,410,2,148],[4270,410,1,345],[5790,410,2,235],[6790,410,2,225],[9350,122,1,335],[10770,122,1,465]]:
 		decor(prop[2],Vector2(prop[0],prop[1])-camera+Vector2(640,367),prop[3])
 	decor(0,Vector2(2480,396)-camera+Vector2(640,360),433)
 	if w.zone==3:
 		for i in 64:
 			var age := fposmod(i*0.17+w.elapsed*0.54,1)
 			draw_circle(Vector2(640+sin(i*53.2+age)*610,862-camera.y-age*125),1+age*3,Color(0.86,1,1,0.38*sin(age*PI)))
-	decor(0,Vector2(55-camera.x*0.2,267),285)
-	decor(2,Vector2(1300-90*sin(camera.x*0.003),830),235,Color("608087"))
+	if w.zone in [0,1,2,3,5]:
+		decor(0,Vector2(55-camera.x*0.2,267),285)
+	if w.zone in [1,2,3,5]:
+		decor(2,Vector2(1300-90*sin(camera.x*0.003),830),235,Color("608087"))
 
 const DETAIL = preload("res://assets/mountain/detail.png")
 func decor(index:int,base:Vector2,height:float,tint:=Color.WHITE) -> void:

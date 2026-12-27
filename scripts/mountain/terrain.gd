@@ -19,15 +19,25 @@ func body(x: int,y: int,width: int,h: int,one:=false) -> StaticBody2D:
 
 func slab(x: int,y: int,width: int,one:=false) -> void:
 	body(x,y,width,24 if one else 350,one)
-	var count := ceili(width/545.0)
+	# Art seams follow changes of material, independent of the collision runs.
+	var joins := [x]
+	for seam in [490,1465,2050,2600,3060,4380,4920,5410,5740,6250,6600,6970,7440,7830,9270,9660,10235,10610]:
+		if seam-x>220 and x+width-seam>220 and seam-joins.back()>210:
+			joins.append(seam)
+	joins.append(x+width)
+	for j in joins.size()-1:
+		dress_span(joins[j],y,joins[j+1]-joins[j],one)
+
+func dress_span(x:int,y:int,width:int,one:bool) -> void:
+	var count := ceili(width/590.0)
 	var span := float(width)/count
 	for i in count:
 		var tile := Sprite2D.new()
 		var origin := x+span*i
 		var band := 0
 		if origin>=8100: band = 3
-		elif origin>=6980 or (origin>=2110 and origin<3100): band = 2
-		elif origin>=5740 or (origin>=1050 and origin<2110) or (origin>=3100 and origin<4170): band = 1
+		elif origin>=6980 or (origin>=2050 and origin<3060): band = 2
+		elif origin>=5740 or (origin>=1050 and origin<2050) or (origin>=3060 and origin<4380) or origin==490: band = 1
 		var h := 69.0 if one else 152+18*sin(x+i)
 		tile.texture = preload("res://assets/mountain/shelves.png")
 		var unit := tile.texture.get_size()/540
@@ -37,7 +47,14 @@ func slab(x: int,y: int,width: int,one:=false) -> void:
 		tile.scale = Vector2(span+9,h)/tile.region_rect.size
 		tile.position = Vector2(origin+span/2,y+h*(0.5-0.16))
 		tile.modulate = Color.WHITE.lerp(Color("88afbc"),0.18+0.13*sin(origin))
-		tile.flip_h = i%2==1
+		tile.flip_h = int(origin/191)%2==1
+		if not one:
+			var mat := ShaderMaterial.new()
+			mat.shader = preload("res://assets/mountain/strata.gdshader")
+			mat.set_shader_parameter("uv_bounds",Vector2(cuts[band]+1,cuts[band+1]-2)/540.0)
+			mat.set_shader_parameter("seed",origin*0.047)
+			mat.set_shader_parameter("depth",0.34 if band==3 else 0.16)
+			tile.material = mat
 		add_child(tile)
 
 func landscape(world: Node) -> void:
@@ -80,8 +97,27 @@ func landscape(world: Node) -> void:
 	stone.position.y = 10
 	lift.add_child(stone)
 
+func greenery(crop:Rect2, foot:Vector2, high:float, mirror:bool, tint:Color) -> void:
+	var tree := Sprite2D.new()
+	tree.texture = preload("res://assets/wood/trees.png")
+	tree.region_enabled = true
+	tree.region_rect = Rect2(crop.position*tree.texture.get_size(),crop.size*tree.texture.get_size())
+	tree.scale = Vector2.ONE*high/tree.region_rect.size.y
+	tree.position = foot - Vector2(0,high*0.5)
+	tree.flip_h = mirror
+	tree.modulate = tint
+	tree.z_index = -3
+	add_child(tree)
+
 func relics() -> void:
-	for row in [[0,138,550,412],[3,862,550,128],[0,1380,480,292],[1,2235,410,282],[1,3120,410,188],[3,4440,410,168],[3,5620,410,192],[0,6060,410,355],[0,6660,410,456],[2,7180,338,309],[2,7900,338,372],[2,8610,196,207],[3,9540,122,245],[3,10695,122,245]]:
+	var crown := Rect2(0,0,0.565,1)
+	var vine := Rect2(0.58,0,0.42,1)
+	greenery(crown,Vector2(107,556),655,false,Color("b1a875"))
+	greenery(crown,Vector2(1265,490),315,true,Color("94a390"))
+	greenery(vine,Vector2(3125,228),555,false,Color("bad6c2"))
+	greenery(crown,Vector2(5990,420),650,false,Color("73ac9a"))
+	greenery(vine,Vector2(6570,232),552,true,Color.WHITE)
+	for row in [[3,862,550,128],[1,2235,410,282],[3,4440,410,168],[3,5620,410,192],[2,7180,338,309],[2,7970,338,197],[3,9540,122,245],[3,10695,122,245]]:
 		var art := Sprite2D.new()
 		art.texture = preload("res://assets/mountain/relics.png")
 		var size := art.texture.get_size()

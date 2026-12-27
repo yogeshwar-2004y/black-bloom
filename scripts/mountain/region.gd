@@ -20,8 +20,14 @@ var reveal_time := 0.0
 var hint := ""
 var seen := {}
 var seal: StaticBody2D
+var moonlight := ShaderMaterial.new()
+var rim_active := false
 
 func _ready() -> void:
+	moonlight.shader = preload("res://assets/mountain/edge.gdshader")
+	# Use the same shader at scene entry and in the arena. The first draw
+	# prepares the pipeline while the inactive branch preserves normal artwork.
+	hero.get_node("Figure").material = moonlight
 	add_child(terrain)
 	seal = terrain.body(740,-500,30,1060)
 	var skills := preload("res://scripts/wood/traversal.gd").new()
@@ -85,6 +91,10 @@ func danger_near() -> bool:
 
 func _physics_process(dt: float) -> void:
 	elapsed += dt
+	var fighting: bool = is_instance_valid(guardian) and guardian.state not in [guardian.IDLE, guardian.DEATH]
+	if fighting != rim_active:
+		rim_active = fighting
+		moonlight.set_shader_parameter("fight_light",rim_active)
 	reveal_time = maxf(0,reveal_time-dt)
 	var x: float = hero.position.x
 	if restarting: return

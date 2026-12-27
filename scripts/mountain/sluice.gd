@@ -5,12 +5,20 @@ const ART = preload("res://assets/mountain/detail.png")
 var angles := [0.0,0.0,0.0]
 var step := 0
 var door: StaticBody2D
+var wrong_index := -1
+var inserts := []
 var warning := 0.0
 var fall := 0.0
 var target := Vector2.ZERO
 @onready var w := get_parent()
 func _ready() -> void:
 	z_index = 1
+	for i in 3:
+		var insert := preload("res://scripts/mountain/inlay.gd").new()
+		insert.mark = i
+		insert.position = Vector2(4690+i*265,303)
+		add_child(insert)
+		inserts.append(insert)
 	if w.seen.has(9): step = 3
 	if not w.seen.has(9): door = w.terrain.body(5520,-650,60,1060)
 
@@ -23,6 +31,7 @@ func turn(index:int) -> void:
 	if index<0 or step==3: return
 	if ORDER[step]!=index:
 		step = 0
+		wrong_index = index
 		warning = 1.3
 		Haptics.pulse("hurt")
 	else:
@@ -58,12 +67,21 @@ func _draw() -> void:
 	for i in 3:
 		var p := Vector2(4690+i*265,410)
 		var lit: bool = w.seen.has(9) or ORDER.find(i)<step
+		inserts[i].display(lit,warning>0 and wrong_index==i)
 		angles[i] = lerpf(angles[i],PI if lit else 0.0,1-exp(-get_process_delta_time()*5))
 		draw_set_transform(Vector2(p.x,303),angles[i])
 		draw_texture_rect_region(ART,Rect2(-100,-109,200,216),Rect2(ART.get_size()*Vector2(0.53,0.5),ART.get_size()*Vector2(0.46,0.49)),Color("80fffa") if lit else Color("a59080"))
 		draw_set_transform(Vector2.ZERO)
 		if w.gallery.above(): continue
 		draw_rect(Rect2(p.x-64,154,128,37),Color("0e1326"))
-		draw_string(ThemeDB.fallback_font,p+Vector2(-64,-230),MARKS[i],HORIZONTAL_ALIGNMENT_CENTER,128,20,Color.CYAN if lit else Color("ffdc96"))
+		var label := str(MARKS[i])
+		var text_color := Color("ffdc96")
+		if warning>0 and i==wrong_index:
+			label += "  ×"
+			text_color = Color("ff956c")
+		elif lit:
+			label = "%d  ·  %s" % [ORDER.find(i)+1,label]
+			text_color = Color.CYAN
+		draw_string(ThemeDB.fallback_font,p+Vector2(-64,-230),label,HORIZONTAL_ALIGNMENT_CENTER,128,20,text_color)
 	if not w.seen.has(9):
 		draw_texture_rect(preload("res://assets/mountain/seal.png"),Rect2(5370,-165,377,580),false)

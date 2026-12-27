@@ -16,6 +16,36 @@ var disconnected := false
 var ivory := Color("fff0cd")
 var gold := Color("ffc574")
 
+# Freeze before the hero's next physics step even when the compositor stops
+# drawing but still dispatches ticks. Only an explicit Resume can unpause.
+var interrupted := false
+var watch_window := false
+
+func unavailable() -> bool:
+	if not watch_window: return false
+	var window := get_window()
+	return not window.has_focus() or not window.visible or window.mode == Window.MODE_MINIMIZED or not DisplayServer.window_can_draw()
+
+func _notification(what: int) -> void:
+	if watch_window and is_inside_tree() and what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
+		_interrupt()
+
+func _physics_process(_dt:float) -> void:
+	if unavailable(): _interrupt()
+
+func _interrupt() -> void:
+	held = 0
+	if visible or ended or get_tree().paused: return
+	interrupted = true
+	var hero = get_parent().get_node_or_null("Arulvendan")
+	if hero and hero.is_node_ready():
+		hero.jump_requested = false
+		hero.combat.pressed = false
+		hero.combat.queued = false
+		hero.combat.buffered_until = -1
+		hero.dodge.buffered = 0
+	_toggle()
+
 func _ready() -> void:
 	var shade := ColorRect.new()
 	shade.size = Vector2(1280,720)
@@ -98,6 +128,9 @@ func _ready() -> void:
 	controls.hide()
 	_refresh()
 	visible = not in_game
+	watch_window = in_game and DisplayServer.get_name() != "headless"
+	process_physics_priority = -100
+	set_physics_process(watch_window)
 	if visible:
 		panel.get_child(3).grab_focus()
 		panel.modulate.a = 0
@@ -260,6 +293,10 @@ func _process(delta: float) -> void:
 		repeat_after = 0.14
 
 func _input(event: InputEvent) -> void:
+	if unavailable():
+		_interrupt()
+		get_viewport().set_input_as_handled()
+		return
 	Controls.observe(event)
 	if in_game and not visible and get_parent().name in ["Chola","Expedition","Mountain"] and not get_parent().talk.pages.is_empty():
 		get_viewport().set_input_as_handled()
@@ -312,6 +349,8 @@ func _input(event: InputEvent) -> void:
 			button.pressed.emit()
 
 func _toggle() -> void:
+	if visible and unavailable(): return
+	if visible: interrupted = false
 	held = 0
 	if in_game and get_parent().name=="Mountain":
 		panel.get_child(5).visible = get_parent().seen.has(12)
