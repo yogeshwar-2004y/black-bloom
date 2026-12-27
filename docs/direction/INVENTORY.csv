@@ -1,0 +1,634 @@
+﻿path,bytes,"dimensions, duration, functions, nodes or headings",sha256
+.gitignore,98,,bb8a85ff4aff40159e06e70c5e968e8400a3240eebf9d1ecf570a5fce38e665d
+AGENTS.md,3466,Black Bloom permanent development requirements | Visual direction | Controller-first interaction | Verification and quality gate,17f9a8f32d5fb9337fc7237ee03ae8537149e5051d9f908de5a497a286137c36
+CHANGELOG.md,5706,"0.6.1 · Forgotten Kingdom refinement | 0.6.0 · The Forgotten Kingdom | 0.5.1 • The Queen’s Journey • 26 December 2026 | 0.5.0 • Phase 5 • 26 December 2026 | 0.4.2 • Phase 4 travel expansion | 0.4.1 • Living Forest • 26 December 2026 | 0.1.0 • Phase 1 | 0.2.0 • Phase 2 | 0.2.1 • Controller-first foundation | 0.2.2 • Arulvendan, haptics and mix controls | 0.2.2 • Scale and soundtrack refinement | 0.3.0 • Dark Forest and Forest Guardian",29fb2316017b365895178589c9cbc87cdb07725a656d8c3020e76fc0d964af1c
+README.md,9029,Black Bloom · The Forgotten Kingdom · 0.6.1 | Previous version | Black Bloom · The Forgotten Kingdom · 0.6.0 | Earlier builds | Black Bloom • The Queen’s Journey • 0.5.1 | Previous versions | Black Bloom • A Kingdom of Secrets • 0.5.0 | Earlier builds | Black Bloom • Phase 4 expansion • 0.4.2 | Black Bloom • Phase 4 • 0.4.1 | Black Bloom • The Last Bloom | Phase 3 • 0.3.0 | Phase 2.2 • 0.2.2 | Previous milestones | Controller-first build • 0.2.1 | Phase 2 • Sword combat • 0.2.0 | Phase 1 archive • original build and setup | Play | Verify and export,e5a5dcf49d7179896c7eef29795e7d9a6528b6c80b10321105a95218ba6501db
+assets/audio/.gitkeep,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+assets/audio/ambience/canopy.ogg,241234,2ch 32000Hz 18.000s,0e31caacfa3569383357901b0ed85820ed9cc87ec61c02b61f855991b859d21c
+assets/audio/ambience/canopy.ogg.import,395,"importer=""oggvorbisstr"" source_file=""res://assets/audio/ambience/canopy.ogg""",14a20e1e4e2f9d5479bd4f272c347949ee6f3599f34b70fc442eeebd7887f4e0
+assets/audio/ambience/falls.ogg,191143,2ch 32000Hz 14.000s,4724fb527eb33c149ea659eaa2c4f4e613536e4c9285185c1461c136b3d75970
+assets/audio/ambience/falls.ogg.import,392,"importer=""oggvorbisstr"" source_file=""res://assets/audio/ambience/falls.ogg""",b43dc403cf447a21207048f188c3c7c381f0e76c4089845a9e365c652537c5f9
+assets/audio/ambience/forest_ambience.ogg,467760,2ch 32000Hz 36.000s,b6f7a95be00073d35644a9cd4516c7f0855040eb44628b384c175bf8dd07db99
+assets/audio/ambience/forest_ambience.ogg.import,422,"importer=""oggvorbisstr"" source_file=""res://assets/audio/ambience/forest_ambience.ogg""",6145212fae6d0f976870c413c44e49c2cb1cd473de9c941b499abddd2c7a3f1e
+assets/audio/chola/bazaar.ogg,226266,2ch 32000Hz 14.000s,883cbbb317eb157fc623c61dc2159f7a12edf4656fcd6da023fd32655c7c480e
+assets/audio/chola/bazaar.ogg.import,393,"importer=""oggvorbisstr"" source_file=""res://assets/audio/chola/bazaar.ogg""",24c8b7129bfe355cc4c42764a5d31073959c0a3d5efd1f11bccb7508f797ad42
+assets/audio/chola/court.ogg,334456,2ch 32000Hz 19.000s,3d01391cc2dc4a5d6c26284bcb60ec69933148aead9d17b3fa205615afb36d5b
+assets/audio/chola/court.ogg.import,390,"importer=""oggvorbisstr"" source_file=""res://assets/audio/chola/court.ogg""",cb5c27d324c53df82de77bbae84bbe5c5847f223fa82dd3ee1a5c6f19148bb24
+assets/audio/chola/drip.ogg,144389,2ch 32000Hz 9.000s,7a40fa0544fc7558405dbe9cbfb274268821f22c0ff48d9c83b8a06eeeb98c6f
+assets/audio/chola/drip.ogg.import,386,"importer=""oggvorbisstr"" source_file=""res://assets/audio/chola/drip.ogg""",b4a1c7fe115b67869cc7af0431df54d0b37c1a904cb48dcce89d6778000d701a
+assets/audio/chola/fort.ogg,366570,2ch 32000Hz 19.000s,a04f2f18508355db41bd0e617fe585b9d96bfba41973aaa0d12a6b9220f5e970
+assets/audio/chola/fort.ogg.import,386,"importer=""oggvorbisstr"" source_file=""res://assets/audio/chola/fort.ogg""",4ac85b4bf0568148c4d165b2f408d3adf0a9c0f0922f9ace6535afe180af9fc5
+assets/audio/chola/garden.ogg,319972,2ch 32000Hz 19.000s,da55d9cf8c11a8d4cd8861a92326301134290ba42d41fd39ec06254820e9986e
+assets/audio/chola/garden.ogg.import,393,"importer=""oggvorbisstr"" source_file=""res://assets/audio/chola/garden.ogg""",04fe856dee70a73d51ed922fa002950ed23b5341cfb01128533b76b0b8152815
+assets/audio/chola/hall.ogg,143313,2ch 32000Hz 9.000s,97d45e820f3d7f8f91de358db7dd7b6dad03ad55064209756337d32043707cf8
+assets/audio/chola/hall.ogg.import,386,"importer=""oggvorbisstr"" source_file=""res://assets/audio/chola/hall.ogg""",0dac7721e236bab67b3dde717e0d624a6f848b80ae7d29d910e905807d6001bc
+assets/audio/chola/horn.ogg,66710,2ch 32000Hz 4.000s,7c02739d00123e0f4a5c9c74b9877ee556de06fc2727a47d8117e08f631dda9d
+assets/audio/chola/horn.ogg.import,387,"importer=""oggvorbisstr"" source_file=""res://assets/audio/chola/horn.ogg""",4f340c9bd7b4a44769b49b090083964e60c602cd39565edf79705ec391012500
+assets/audio/chola/market.ogg,321510,2ch 32000Hz 19.000s,1ace346c61bfb9563dbf0355daf4edbc2f93726e44194e9fa1b78fb16129cd82
+assets/audio/chola/market.ogg.import,393,"importer=""oggvorbisstr"" source_file=""res://assets/audio/chola/market.ogg""",841826fb60a6841b50eb431e7db457e2b80d1570a775795cba4e7c9863a382bc
+assets/audio/chola/road.ogg,310653,2ch 32000Hz 19.000s,f8c97acc1f6823a0f8066265e423e3520eef5159b4504a7337c68cc8236452ef
+assets/audio/chola/road.ogg.import,387,"importer=""oggvorbisstr"" source_file=""res://assets/audio/chola/road.ogg""",6cd22d2aef1e8f4c73e9476c0776695d6c33be3ad683d0e6f246f55dff176535
+assets/audio/chola/secret.ogg,351048,2ch 32000Hz 19.000s,4a5ac1757c6b637aa114795713ad4ce8fb7afd475b7706b64472008af35da511
+assets/audio/chola/secret.ogg.import,393,"importer=""oggvorbisstr"" source_file=""res://assets/audio/chola/secret.ogg""",c87e7c68cee1487df8202525b589bc785ec3f01d8da7cb04508aa515b845c95f
+assets/audio/journey/ascent.ogg,510584,2ch 32000Hz 29.000s,c420cf8891042cd031117f416a38b4c394ad2253b9e1191031e3f2d25bb12fdb
+assets/audio/journey/ascent.ogg.import,395,"importer=""oggvorbisstr"" source_file=""res://assets/audio/journey/ascent.ogg""",710c589e091ea813447470962baa8e013ba40929fc61e0f68df6c79eb3bcb491
+assets/audio/journey/crack.ogg,81239,2ch 32000Hz 5.000s,3b7ed82b68221c2279e74f2534de33591a5a604cf83eda6f35b4a7112766d785
+assets/audio/journey/crack.ogg.import,392,"importer=""oggvorbisstr"" source_file=""res://assets/audio/journey/crack.ogg""",a7ea95f43c0a1c292775b989e30bbc670bdc86bbd0f36b2a3e339a4139eabdb5
+assets/audio/journey/crossing.ogg,504571,2ch 32000Hz 29.000s,dbd971403b59b58cf214ca66d3fd8bdfa49774b0f8caceb4e680f3a93dde9f8c
+assets/audio/journey/crossing.ogg.import,401,"importer=""oggvorbisstr"" source_file=""res://assets/audio/journey/crossing.ogg""",a641cd8e6d0b16c1919e3a2ceb38f20cba869728676f0a790329a0e8a1f6b6f0
+assets/audio/journey/departure.ogg,459479,2ch 32000Hz 29.000s,a3a536b21bef33e16555a978a3cbed062fe5bc5b3e720d3f2452a1191b64d9cc
+assets/audio/journey/departure.ogg.import,403,"importer=""oggvorbisstr"" source_file=""res://assets/audio/journey/departure.ogg""",548db37ab9d9c27cd5ece85712fd8b3d258eccc13943e8c0006b2a397af969ff
+assets/audio/journey/highway.ogg,509587,2ch 32000Hz 29.000s,3468c4b32d7e992e1a0a7d5803b00ba5a0003c3813367fad023841d228a7bc8d
+assets/audio/journey/highway.ogg.import,398,"importer=""oggvorbisstr"" source_file=""res://assets/audio/journey/highway.ogg""",42609d67056e37e8bb558daf7ef788b4b3a3542ee42cc65382a3071c967425c0
+assets/audio/journey/maw.ogg,488188,2ch 32000Hz 29.000s,6716979a333c601871f0d35cc63d65bfc375a5a08f152d88f52e78e141e60124
+assets/audio/journey/maw.ogg.import,385,"importer=""oggvorbisstr"" source_file=""res://assets/audio/journey/maw.ogg""",8fc697bc681cf62ae19f12af400ca8d81daab8358fc86445268bf034f987cc9f
+assets/audio/journey/refuge.ogg,466370,2ch 32000Hz 29.000s,735f0f91730150d3ac73c82614a1f6ef940d4187375a139e9d67c08bb14d06b1
+assets/audio/journey/refuge.ogg.import,394,"importer=""oggvorbisstr"" source_file=""res://assets/audio/journey/refuge.ogg""",883d1a153d1040010ea8cfd4fb30c0a237ca72e13281cbb846b4fd6827759295
+assets/audio/journey/roar.ogg,82827,2ch 32000Hz 5.000s,60e5aae2fb247a85fe4936b8ca8c1b701b035199074ebadf1549c5fa150652bb
+assets/audio/journey/roar.ogg.import,388,"importer=""oggvorbisstr"" source_file=""res://assets/audio/journey/roar.ogg""",e06211d034fd3890596e61958763ea953b75dbe46aa0af9b50c6f569477e2610
+assets/audio/journey/sail.ogg,480556,2ch 32000Hz 29.000s,a2791bc2d11c1a55700635de9a6adf58633a47f464a89e2df8c7aa8d39643699
+assets/audio/journey/sail.ogg.import,389,"importer=""oggvorbisstr"" source_file=""res://assets/audio/journey/sail.ogg""",dc38ed1ca5bd08f018e32bd28580dac5772f30f11357eaf4381328782d8b058f
+assets/audio/journey/squall.ogg,129496,2ch 32000Hz 9.000s,1754edececa5deb8fef1c924df789378d5548f627273474ae8f34bf33e1a435d
+assets/audio/journey/squall.ogg.import,395,"importer=""oggvorbisstr"" source_file=""res://assets/audio/journey/squall.ogg""",b47a7f9d6a8e4352c2217554e0132c997419d2d67d1b6752508a0bbc3528a04f
+assets/audio/journey/strand.ogg,479555,2ch 32000Hz 29.000s,2a5cad1c359d12953b1d1f290fc5c18dc778d7dcf9c229f66131392aa416226b
+assets/audio/journey/strand.ogg.import,395,"importer=""oggvorbisstr"" source_file=""res://assets/audio/journey/strand.ogg""",40db74c45c44ba02b57bb2acadc983e16c8260e6e8e2ebc4666754fdff8aaaa8
+assets/audio/journey/summit.ogg,486795,2ch 32000Hz 29.000s,39dd6cfeeb3d8fc75bd1dbfd4133a481280cc6e632aa762df99485e156ecb36e
+assets/audio/journey/summit.ogg.import,394,"importer=""oggvorbisstr"" source_file=""res://assets/audio/journey/summit.ogg""",b153cc014edf00da348b70987960fcc227b3960a2abfffbc3cb4e5bb84c80b6d
+assets/audio/journey/surf.ogg,296135,2ch 32000Hz 19.000s,36f69a62d74fd8310a515f7c522e68b74b1a13f95250d919cbb786d5959e99d1
+assets/audio/journey/surf.ogg.import,389,"importer=""oggvorbisstr"" source_file=""res://assets/audio/journey/surf.ogg""",af86576e699146f289927fe679c6ac004e76df32c5f22afb7a0c6ba24d225502
+assets/audio/journey/wild.ogg,402794,2ch 32000Hz 29.000s,2df98c908bd22ff0318c0a61fc2a8b10f7f6400d228bd7d75e54c0f0e379a056
+assets/audio/journey/wild.ogg.import,389,"importer=""oggvorbisstr"" source_file=""res://assets/audio/journey/wild.ogg""",9674db58daff10771e86fa02784f5e7012d4d1e717586e9360a17a8aad930282
+assets/audio/mountain/breeze.ogg,980878,2ch 32000Hz 62.000s,d4b8e7961b790adeb56f5e1c6cfbb931a20048c284e98b1a6d57c3aad48aa37b
+assets/audio/mountain/breeze.ogg.import,395,"importer=""oggvorbisstr"" source_file=""res://assets/audio/mountain/breeze.ogg""",5464330ce2a2b3187db1e522a509d1a34c3298297e7118cd720bf0d75baced6c
+assets/audio/mountain/grind.ogg,82153,2ch 32000Hz 5.000s,a14e5c87ec0e55628c10806e9062c3690e213caced892676f14f824928cf0eaa
+assets/audio/mountain/grind.ogg.import,393,"importer=""oggvorbisstr"" source_file=""res://assets/audio/mountain/grind.ogg""",970810255ced5bc5f7133cd785ae1cfa6ede024f40086503195fa54f16476683
+assets/audio/mountain/grotto.ogg,303964,2ch 32000Hz 19.000s,56ea764b55bf72be4f993f8bfa595f1e5045bf0f753e0c9e7378b0d6b0fb835c
+assets/audio/mountain/grotto.ogg.import,396,"importer=""oggvorbisstr"" source_file=""res://assets/audio/mountain/grotto.ogg""",20f2a58a9f3c81695bffc7593a680be1c82b0332f4b9b61211b9618c40301dce
+assets/audio/mountain/heart.ogg,908413,2ch 32000Hz 59.000s,f9bef6495a7bcbb3b9c0fe6a2098d89f967019c90e20093397813e64d3a71631
+assets/audio/mountain/heart.ogg.import,393,"importer=""oggvorbisstr"" source_file=""res://assets/audio/mountain/heart.ogg""",ee16c0861994bb1bb39f128341941903071c463ea64ad39c851086370208ce12
+assets/audio/mountain/heights.ogg,957507,2ch 32000Hz 59.000s,d1a97a8f195fc6f412fc3e282b537b556e7b40bf68afb111adc043e199477f69
+assets/audio/mountain/heights.ogg.import,399,"importer=""oggvorbisstr"" source_file=""res://assets/audio/mountain/heights.ogg""",9502d1e1c227b20796feb51dd614827d0d1143f3b69b326a5ca45c935954bce7
+assets/audio/mountain/toll.ogg,80922,2ch 32000Hz 5.000s,8dc848aa6467b0d1f63578ec45d6cc19e5ccd870fc45f06d19abf7826d4c1322
+assets/audio/mountain/toll.ogg.import,390,"importer=""oggvorbisstr"" source_file=""res://assets/audio/mountain/toll.ogg""",c4993d011c7e79d8b1d2d4c7b252628ad31dc5dfad720d8d7716f636ab69f4d7
+assets/audio/music/combat_theme.ogg,951213,2ch 32000Hz 68.571s,3a94dc61e113a9be9b0212c3b29f1d533acc0eec23f1a9fa342cb38e7f3412b8
+assets/audio/music/combat_theme.ogg.import,410,"importer=""oggvorbisstr"" source_file=""res://assets/audio/music/combat_theme.ogg""",e399c7e237a99bca7f4bea5532a94e0c172ebdccbc20f158069a72b76645e552
+assets/audio/music/corruption.ogg,862434,2ch 32000Hz 63.529s,cae01ddeba55f07b90faaa8ab4aa9b7d2a16b59453cc7eb5f55f42df97d84578
+assets/audio/music/corruption.ogg.import,403,"importer=""oggvorbisstr"" source_file=""res://assets/audio/music/corruption.ogg""",0c235f8079cfeb9cd685d4e2e42c851329cf35b8ad721a713b38a2d51f3f3c73
+assets/audio/music/forest_exploration.ogg,1230432,2ch 32000Hz 90.000s,94ce92819a5c977b3f873f70e21c662b3caeb34c15ab3749a6e37f26b0fbde58
+assets/audio/music/forest_exploration.ogg.import,428,"importer=""oggvorbisstr"" source_file=""res://assets/audio/music/forest_exploration.ogg""",3905c80af9c7c1254b291a98383d934d48bf8d6a0208bc7de77e98d3aceae20e
+assets/audio/music/guardian.ogg,1055528,2ch 32000Hz 80.000s,bacbfe035b75037a8b2d1b19d176ea09c1c24ff897907e239510d643c5abe47e
+assets/audio/music/guardian.ogg.import,397,"importer=""oggvorbisstr"" source_file=""res://assets/audio/music/guardian.ogg""",487d733611e1d283bd4f9d24eee96b4293a945ac424664fbb70ab0e7db35e089
+assets/audio/music/main_menu_theme.ogg,859648,2ch 32000Hz 64.000s,d75733dd6dc37be8ad525500b80f30b26583317967e5e7f90538ef876a6363d8
+assets/audio/music/main_menu_theme.ogg.import,419,"importer=""oggvorbisstr"" source_file=""res://assets/audio/music/main_menu_theme.ogg""",cf9e179c73e3fbf326d28676328805b71af94c5d4788724414cdc65169617b63
+assets/audio/sfx/alert.ogg,13420,2ch 32000Hz 0.720s,c6c1233b09e0dc893fb8093173f0c72ffcd4f51f5c14f856e228991f3ce78520
+assets/audio/sfx/alert.ogg.import,388,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/alert.ogg""",cddc72d1d7734f22a317ea865215acd7d9f23d025730a746dcfdc9a4af98ffa8
+assets/audio/sfx/awaken.ogg,29035,2ch 32000Hz 2.100s,063925c3ffc8dba8433c2a02b38f816a0dbbc7c55e951b7adb90fda16fc93bf1
+assets/audio/sfx/awaken.ogg.import,391,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/awaken.ogg""",cf19070f7e57dfd40a9a0128c27d0b84844abdd1283b5902f546c2d8f4824a73
+assets/audio/sfx/bark.ogg,11047,2ch 32000Hz 0.520s,35415e8801874c470e9a7e1bb94222184281427149913338893790163ff7034c
+assets/audio/sfx/bark.ogg.import,385,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/bark.ogg""",17cf7e2d1e27bcf69b1f3e2ac1e844d810476e41dc036090d43da936689a61d6
+assets/audio/sfx/bark_call.ogg,10747,2ch 32000Hz 0.530s,55c4daf4e2b6129b1ecc5b647b8c586973a3214cfd036e0db86b0dbbd8375c58
+assets/audio/sfx/bark_call.ogg.import,399,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/bark_call.ogg""",099500642793432610da64fb954faca237e73a5fd16a40207c28ac03808deac7
+assets/audio/sfx/bird.ogg,15307,2ch 32000Hz 0.860s,9521590c6f629ec4fd224cfaf8d6f41e66a10553d4094f75dc633cb9d1e73d94
+assets/audio/sfx/bird.ogg.import,384,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/bird.ogg""",d1b5fcc1941ad3b972030b7dc5ea9b3a86386a3e1da02feeac152b7583ecfcc5
+assets/audio/sfx/brush.ogg,26525,2ch 32000Hz 1.900s,101502b6de5ed409071f7e9996b2e089ed1ccb3d94329cf14e22adce0f201ae8
+assets/audio/sfx/brush.ogg.import,388,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/brush.ogg""",4fbbfe8f960c56c28ef6dec60f826798e2edc4216a382ff9fbe9c98add11b4a9
+assets/audio/sfx/creak.ogg,17795,2ch 32000Hz 1.120s,5a4ecb61bb56598c26db79ce4b1e5cababf0bda83e184fa47aa8c69b5043bc5b
+assets/audio/sfx/creak.ogg.import,388,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/creak.ogg""",3d1b80948672ba01b281aaca359c2c2ea334a1e5dc2fef8cb265da8e8837ad88
+assets/audio/sfx/distant.ogg,20759,2ch 32000Hz 1.350s,3bca3e1216b7934b8d338065dc1354999b238a758d821699d706e50f009d9b51
+assets/audio/sfx/distant.ogg.import,394,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/distant.ogg""",144dcc5a359902d960f75eb8a9cf81acf187f1ac51fafe6a5c72c5008ce51ba7
+assets/audio/sfx/evade.ogg,8985,2ch 32000Hz 0.330s,79c88e53962fbe491f1b70f1a2d0aca8d0aa716f4966320ddfcf86043b7f9cd0
+assets/audio/sfx/evade.ogg.import,388,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/evade.ogg""",e4902b3b5c0fd10a2488fa2b969a35067a143bc55f258b59f0ae41a7293cc7d1
+assets/audio/sfx/finish.ogg,11683,2ch 32000Hz 0.920s,f721015fd5ad3be1abeda97a22106441b6294b2039a0bdac2100c6de514be560
+assets/audio/sfx/finish.ogg.import,391,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/finish.ogg""",f727fe46fbeb4089c0a19c4667a809be87998f71364529db7f4dc1a0a6e2bb45
+assets/audio/sfx/flap.ogg,14906,2ch 32000Hz 0.830s,5618156d82c17b3777f5e7f0ae09840bdea8e9521725f01bf8a10b8fe73772f7
+assets/audio/sfx/flap.ogg.import,384,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/flap.ogg""",af1dd01b117c045da6ce54f03062511d6d7e5d827a547b1e16d8dd36aee55b75
+assets/audio/sfx/footsteps.ogg,8623,2ch 32000Hz 0.320s,58841cc713976df74a1fa1cc0f45b97a6d381619da46fcd1f6883a5c945741e5
+assets/audio/sfx/footsteps.ogg.import,400,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/footsteps.ogg""",837bdbf30466a98d647bc792035a9efb572c835c917a1cdd5aee7e724da80666
+assets/audio/sfx/gift.ogg,20110,2ch 32000Hz 1.900s,c47ab09adc1db86191ff9de48d8a3f46ec2e151d9c512ac5327a4a73db7187a2
+assets/audio/sfx/gift.ogg.import,384,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/gift.ogg""",38dd509243f033b8a9cf72f0961b25879b6b72695026df856f0ba992b50c341f
+assets/audio/sfx/hoof.ogg,10494,2ch 32000Hz 0.410s,9170dcfed3f0875c2dc1d065bb2028f0f1be445d7adf597628db029b98fd9bb7
+assets/audio/sfx/hoof.ogg.import,385,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/hoof.ogg""",f2b7aaa953ca9ccfd937ccb7dad1d26eeb8c21c181ad231c919dec0922d40f78
+assets/audio/sfx/jump.ogg,9909,2ch 32000Hz 0.470s,5643430c562f685ea6c551666f9469b023182534595d5c3baef15ede0f84cd8c
+assets/audio/sfx/jump.ogg.import,384,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/jump.ogg""",faac20c3d1c293008cd4c266375b3164bd5aff75bec481fa6373ad04f534e6a7
+assets/audio/sfx/lamp.ogg,19990,2ch 32000Hz 1.900s,2c719aa24636085f0545ed4757615a4cff28e9e1b296054506439a3f3218a4d7
+assets/audio/sfx/lamp.ogg.import,383,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/lamp.ogg""",bfa22cd2f111ec29e53296184176321de3a9661eb6023999a21b5e6e668f5e8e
+assets/audio/sfx/landing.ogg,10797,2ch 32000Hz 0.520s,c8dff530d90eb78ec374a8a4383874a8d4e6ac49ec39a7e7700e45a14fa2f9ed
+assets/audio/sfx/landing.ogg.import,393,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/landing.ogg""",c115298ce06f2d1e172575da06e0f1fbbd07d8e082123ab2542124cf1abb871c
+assets/audio/sfx/langur.ogg,18505,2ch 32000Hz 1.150s,d73b3bd54414e17cc757461d0ebfb888a4286fbd8f093f05c188f5df11f5cadf
+assets/audio/sfx/langur.ogg.import,391,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/langur.ogg""",ef2e01d000a556ae62dabf18adcfb728b354d240a8f3dc0b0c0fe5d2d77b2a2d
+assets/audio/sfx/leaves.ogg,19745,2ch 32000Hz 1.400s,7ddbe930f7c106140245639db7325bc4c6a85304602312f8c1523df4ed5454a2
+assets/audio/sfx/leaves.ogg.import,391,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/leaves.ogg""",2eab3457a89e23b56edd20298ac30164e252182bb270e40947611afe20336964
+assets/audio/sfx/lunge.ogg,10825,2ch 32000Hz 0.490s,a2135a60c9bdfd81ab712b0af9fe26781af25e1ed5403b2edc393a2a8becaa27
+assets/audio/sfx/lunge.ogg.import,388,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/lunge.ogg""",f40e82c4d3a0905207e01213345a03d0c22bb7cec6da0d6b3b047dfd576ed466
+assets/audio/sfx/menu_confirm.ogg,8671,2ch 32000Hz 0.670s,b5b07e3e126bd770a04f9487c9756ebcb74b2225c2823747cd4e232ac583d6fe
+assets/audio/sfx/menu_confirm.ogg.import,408,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/menu_confirm.ogg""",5282323c006f1297e5438693f47941e8d98c44e99a717b576e186772b4849649
+assets/audio/sfx/menu_select.ogg,6670,2ch 32000Hz 0.290s,783df077f867b560a0bca0901dbb95c582f82b6201ee69b592d3b3999475548c
+assets/audio/sfx/menu_select.ogg.import,406,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/menu_select.ogg""",f2e0255c4bc89ca6dd6568388cd5f4c6d13d2b51eb24be396e3f1cfc200d9dc5
+assets/audio/sfx/pause.ogg,8011,2ch 32000Hz 0.480s,dfc3820bf7f5bb5f5e0eca6e4ae99ee37ad56083edbd25ec4df202283ec9d9f9
+assets/audio/sfx/pause.ogg.import,388,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/pause.ogg""",6620aded279236b32571f12105b03c7de28349952e4e26e54d772fc6b6599495
+assets/audio/sfx/release.ogg,34586,2ch 32000Hz 2.600s,7d5c3acbe2ba3da888379f60ce39c50c9df2d8f98c9350b2f6caad5b16cf3157
+assets/audio/sfx/release.ogg.import,394,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/release.ogg""",f10bc6fb8e5aa58cae092992527c8f2b6efb99e4105a5aa6abd53075d47e7bc6
+assets/audio/sfx/resume.ogg,8258,2ch 32000Hz 0.520s,e498c96e360450d39ff9f76538dc91eca95e6b8e551dc3bce7219cba9d8e74a5
+assets/audio/sfx/resume.ogg.import,391,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/resume.ogg""",1712b02ade7a9fe27376474ae9ead1b58cd3d28ef0cca2da549805f800efb622
+assets/audio/sfx/rootfruit.ogg,19975,2ch 32000Hz 1.900s,29f79d9531be1d2f365cc25449c787dc2e0c64359f6ffb4e0dc0c1261a511bcd
+assets/audio/sfx/rootfruit.ogg.import,399,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/rootfruit.ogg""",06bb3a3d0045b6f78d928d662872fe0696ba624c04da3cfc50685a88cc120cd2
+assets/audio/sfx/rupture.ogg,22971,2ch 32000Hz 1.600s,d104c2bbc5ec830dc0e11b0884196fbaa9f064138a9f4e61e0ad59832b532ddf
+assets/audio/sfx/rupture.ogg.import,394,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/rupture.ogg""",dd6e5e726ea00ee899274859030c8bd8e1e73caee516ecb09c284e2380adaa30
+assets/audio/sfx/slam.ogg,14627,2ch 32000Hz 0.850s,d390baa3ae68e01459a200004a34695c61d8bd098a94412a8c8e66d36e566321
+assets/audio/sfx/slam.ogg.import,385,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/slam.ogg""",5d905981781940dfbf99adbc04fe2ef85881fb963212e30c49f4e33a9527cfc4
+assets/audio/sfx/snort.ogg,12528,2ch 32000Hz 0.680s,e1385f4d07a2c6e870ce44754d0a2c9eea710b10ed6777f0102bfe804197cdf7
+assets/audio/sfx/snort.ogg.import,388,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/snort.ogg""",354a8d26e908082f55911ce20df73d51c47200c561bd9f707cf3563f98fdd47f
+assets/audio/sfx/straw.ogg,8634,2ch 32000Hz 0.320s,39b981ee490cbcd2798b1e8d5f3525adcc100d086d667d2c44cff644e8ca1b83
+assets/audio/sfx/straw.ogg.import,388,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/straw.ogg""",14633aed6d05d48e43f21dd2b054078e6ea9d564bead3d9ec179ae98cd4de99e
+assets/audio/sfx/sword_impact.ogg,10624,2ch 32000Hz 0.680s,30a53baae2148f2b3ec04effa3c2b8a622adba850a17b46be795ce3a1dbc7f16
+assets/audio/sfx/sword_impact.ogg.import,408,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/sword_impact.ogg""",390e92dc5d9fd83f9bc33437585618660f721f8eae2b38add944ddb2868e15e5
+assets/audio/sfx/sword_swing_1.ogg,8770,2ch 32000Hz 0.340s,225c571af2c5cf55155d833f108dc91ba2a92fa847ec78b1910be8f1096479f5
+assets/audio/sfx/sword_swing_1.ogg.import,412,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/sword_swing_1.ogg""",c881ba2df8279797bff0840896c81704ab1acc5194bdefb7a615b7f626f81120
+assets/audio/sfx/sword_swing_2.ogg,9486,2ch 32000Hz 0.410s,fabc979e002d34ccbc4284e75058f73a62ed9f65fa7ac3c895fc3f0738261170
+assets/audio/sfx/sword_swing_2.ogg.import,412,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/sword_swing_2.ogg""",a1661f97a8f5ae3f4503ebc7cfff6f3655668e9a91a4c70e2e935c0ae8c2620f
+assets/audio/sfx/sword_swing_3.ogg,10567,2ch 32000Hz 0.510s,6ba3cbd2aeb390959988b3ba5a9a01305931308758e6426d416e38b74766bf63
+assets/audio/sfx/sword_swing_3.ogg.import,411,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/sword_swing_3.ogg""",1ddd05379a3ed307af3015c6f1968857da7f509b3aa5eb3aaab76d6f250f6d2e
+assets/audio/sfx/twig.ogg,10772,2ch 32000Hz 0.390s,1b7bd754b21d3579d4b898e25ecd9e9c36c07ea5edb4e5256e275acc20df54e9
+assets/audio/sfx/twig.ogg.import,385,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/twig.ogg""",35c74892cabe0f6d060e633858b0db83faedbcaf5609bc7777017f2754da25ba
+assets/audio/sfx/windfruit.ogg,18117,2ch 32000Hz 1.900s,d1870068f501e912c1427d569c4ec957d97d6aaf5d2df0a155c853da20078bdf
+assets/audio/sfx/windfruit.ogg.import,399,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/windfruit.ogg""",7abf0f8ba64e24fa9cba6c2b3b55d0b06936e71b6c3263ce6556f8e171379137
+assets/audio/sfx/wither.ogg,17769,2ch 32000Hz 1.100s,36b45b98120808e4889940e47cd0b24e5491facaa755605d60b428dbf9f51704
+assets/audio/sfx/wither.ogg.import,391,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/wither.ogg""",d329defa65462a9956ea2c2079fd765f76661618fccfccd01f80040f7eb90d67
+assets/audio/sfx/wound.ogg,9373,2ch 32000Hz 0.370s,b9dc12432e5e074915c23e1d2b6b7592de6ee65a21f18e7be12c1b36ebfecb99
+assets/audio/sfx/wound.ogg.import,388,"importer=""oggvorbisstr"" source_file=""res://assets/audio/sfx/wound.ogg""",68ea71b9d7996eae74e71046ab24a7393c990cbf86bbde929f79e556efbd01cf
+assets/characters/arulvendan/air.png,1432157,1254 × 1254,940a8c23623d95f4b9ad6289425ed39003d813e5a53e8d99768ca179a7bd4718
+assets/characters/arulvendan/air.png.import,1045,"importer=""texture"" source_file=""res://assets/characters/arulvendan/air.png""",1caeda04e3371d84e61a2ab7f5adc27ddf2d69902189750b248d078bddf95cb0
+assets/characters/arulvendan/fall/.gitkeep,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+assets/characters/arulvendan/idle/.gitkeep,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+assets/characters/arulvendan/jump/.gitkeep,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+assets/characters/arulvendan/run/.gitkeep,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+assets/characters/arulvendan/stride.png,1492521,1254 × 1254,02c50b275f24d6e198d3aa1ce0096093f9282ef058a16672ba42a38a13b98578
+assets/characters/arulvendan/stride.png.import,1055,"importer=""texture"" source_file=""res://assets/characters/arulvendan/stride.png""",409fdeabc836a3b21f0aef021ed43ebb16243634078af60c8681c436eb7683b7
+assets/characters/arulvendan/strike.png,1557414,1254 × 1254,0523ed32801632351f3e411f65819ee2a2831fa9a1cce42fbd1e213483250c6d
+assets/characters/arulvendan/strike.png.import,1055,"importer=""texture"" source_file=""res://assets/characters/arulvendan/strike.png""",779c398536f1b44446e56c4b0c12a7ed07db3bf4569e65aa5d7b8e119bd56263
+assets/characters/arulvendan/sword.png,647191,2172 × 724,732cdb2690f400c02a415557bedd29096fa18ed3fed98d03252d49f4c199fc36
+assets/characters/arulvendan/sword.png.import,1051,"importer=""texture"" source_file=""res://assets/characters/arulvendan/sword.png""",82bfbca276345747b75881e62c91feccafc8ef489cf4d5ccb8da105c071a80d0
+assets/characters/forest/guardian.png,3510806,1254 × 1254,93163e146ddf804ae7e8c37184feb145f82d26670ae12749683ac5b1968fbab3
+assets/characters/forest/guardian.png.import,1058,"importer=""texture"" source_file=""res://assets/characters/forest/guardian.png""",c3787d66786cc302f0687f4b2822a99ebd41dfc2c8c3fe7df51d699598f3b05d
+assets/characters/forest/stalker.png,2505804,1254 × 1254,1fffa693d96d619a0e0351a7f83aa59473e0b134334ff67c563894d86d582862
+assets/characters/forest/stalker.png.import,1054,"importer=""texture"" source_file=""res://assets/characters/forest/stalker.png""",07f6bbe04fa2852177e8ffacaaf4e1457a399738685b2b3b86d5acc8e38c994b
+assets/chola/attack.png,2927326,1536 × 1024,40a050e2beca6d30f1394947f96b0f876abb8ab4dd21dbebffa4f440c9045cfe
+assets/chola/attack.png.import,1039,"importer=""texture"" source_file=""res://assets/chola/attack.png""",bc61b12c60d2e6931781508d71174d316356e3d5407e0b3bb31b3ce9c0f6f1a1
+assets/chola/cistern.png,1828950,1774 × 887,e339ac700d438622c2af79eebfccac55889e91abb97132a5c589d23773f72ffa
+assets/chola/cistern.png.import,1043,"importer=""texture"" source_file=""res://assets/chola/cistern.png""",34c17eb76e07b347a6e8a7829c39e0953721fff891ffe92f7d9d54ff74da178c
+assets/chola/city.png,3688970,1536 × 1024,a3a0af0d1bcdcbd85212a2d54f63c7e968abb84185ade477b59216c2df54e9d5
+assets/chola/city.png.import,1034,"importer=""texture"" source_file=""res://assets/chola/city.png""",dfe2dcb0b597d42bc67b2eed23e3c9c73a387ada495c180747e3bd110a0ac6b7
+assets/chola/idle.png,2430021,1536 × 1024,a6c1f076b85a0ef599445a4c71ecc1ab05d2b79b9248bda36f41dfb6e484d794
+assets/chola/idle.png.import,1034,"importer=""texture"" source_file=""res://assets/chola/idle.png""",1805ed98121161b8955521ca9992734d8e369c39a16b2ef9062bdaa93a57bad0
+assets/chola/people.png,2620519,1536 × 1024,960ac29ab88d86be448c8af72d675b7162b8f59db3edab41438c7230d5e1eb0f
+assets/chola/people.png.import,1039,"importer=""texture"" source_file=""res://assets/chola/people.png""",abe8daa681857dc6d2cec16f867715be694c6f8a651794047c22d1c0a211f215
+assets/chola/props.png,2063956,1254 × 1254,1c60492718f2b4654cba332477af18f642057d7ae4d865edc5d1c9fd04bead9a
+assets/chola/props.png.import,1037,"importer=""texture"" source_file=""res://assets/chola/props.png""",81c8e8a59e39a6f32403b5dc9c53e2a4e06905cb1f90e8d805634e6098bcb25c
+assets/chola/step.png,2539912,1536 × 1024,c23944d98d8f38b21c571b31012230505bef7a706480e0783d61e1ab334c7319
+assets/chola/step.png.import,1034,"importer=""texture"" source_file=""res://assets/chola/step.png""",68cd2ceff7d5b37db76bf7424392cd15e2f1d6844bb269c32c3003c73e7bef4b
+assets/effects/.gitkeep,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+assets/effects/bark.gdshader,331,13 lines,5f1d717436bf22970eb325ba79e3eaf08c8697cac9cd19077d861b1abd56b320
+assets/effects/bark.gdshader.uid,20,,e43b27121b4f5469bff2f8f8e268f797ca5692b06198cbb2eed5aa3f40c2c84f
+assets/effects/mist.gdshader,206,6 lines,d61c84de071d7316097264a4d6f710f0ee1682a74dc6f6d943d0d7104e254eb2
+assets/effects/mist.gdshader.uid,20,,6fd2acab05ad5837e8d9fc278475783d8fd1689c1f419a7823dc5be6313597b3
+assets/environments/backgrounds/.gitkeep,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+assets/environments/backgrounds/lotus_sanctum.png,2631278,1672 × 941,9eb47dfaf771a1ba9606b05a742f2b35f7c8ac962785ac3914dd354dcb0640de
+assets/environments/backgrounds/lotus_sanctum.png.import,1079,"importer=""texture"" source_file=""res://assets/environments/backgrounds/lotus_sanctum.png""",3898bee11c0228c537b921a8927efaba785d0d1b5c7b5f169d674a16317e2881
+assets/environments/backgrounds/sacred_grove.png,2827487,1672 × 941,8d54a595f67c2baad7ce1ae9ff842c40ef4f47b19dc44d2845fa976d285d7bf6
+assets/environments/backgrounds/sacred_grove.png.import,1077,"importer=""texture"" source_file=""res://assets/environments/backgrounds/sacred_grove.png""",782c76e724d0fb76dc379adc4235381f6768f76a9c400a3fe80ff3b085469c3b
+assets/environments/decorations/.gitkeep,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+assets/environments/tilesets/.gitkeep,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+assets/environments/tilesets/stone.png,2885955,2172 × 724,03996ba346ec658eb1fcbbd96cf336cae1dffcf6f6d85ac259e3fc807857e9f9
+assets/environments/tilesets/stone.png.import,1053,"importer=""texture"" source_file=""res://assets/environments/tilesets/stone.png""",3e4bf64ab4743bad00d828abcba6ca9885880e8776229ce076ecc8cefe369e06
+assets/fonts/.gitkeep,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+assets/journey/ground.png,2731293,1024 × 1536,033a973dc93670107a9be62195e8265312110bbabdf78c79bea9266079fd6e35
+assets/journey/ground.png.import,1041,"importer=""texture"" source_file=""res://assets/journey/ground.png""",f9fdf07bce45f62b8248aa417fb818255bfa8ac8468447cdc4ae487054f70e70
+assets/journey/lands.png,3654330,1536 × 1024,e0478aa6e5d0b10b942549add5db3c9af8f6da70a600690d56accc39c8809207
+assets/journey/lands.png.import,1039,"importer=""texture"" source_file=""res://assets/journey/lands.png""",e683159d654493eb505e065a7c170e0441a728fbe59e020290f41c57fb80f761
+assets/journey/queen.png,2493782,1536 × 1024,8dc7e755cc4d3fa29b87a71af80b7c1d7d00002e317ddd14f21e9257bf78c1fe
+assets/journey/queen.png.import,1039,"importer=""texture"" source_file=""res://assets/journey/queen.png""",1f885f08d60ad4c2732cb4ccfa363b5992d6f8216810c73be245f83b57305f67
+assets/journey/relics.png,2570976,1254 × 1254,aac23e222a7ba61f9310c3f03c07edb6b8783ca18aad86a8d1ee00327dee9f07
+assets/journey/relics.png.import,1042,"importer=""texture"" source_file=""res://assets/journey/relics.png""",ca488efcb500d0b0e08c155ca0b25b7bd2d317291f484967796d0b7ace30b7fc
+assets/mountain/dawn.gdshader,1522,35 lines,ae104a91032ce1e902c0444f618198bca2f5413cf5f847ce0ce3a682cc881955
+assets/mountain/dawn.gdshader.uid,19,,b1b80b279d2eb67b897c46fc83eba4ff7d5daeeb010480fa3e2bdcdaebf09fb3
+assets/mountain/detail.png,2836870,1254 × 1254,ef51136431c8e75be3993c7975759a1872f2565cd15023755b822f03948dc67d
+assets/mountain/detail.png.import,1043,"importer=""texture"" source_file=""res://assets/mountain/detail.png""",85612224bcc6274aa6a28ad874469b061feda4eeb6468673f513b14f6673d4c9
+assets/mountain/edge.gdshader,666,16 lines,37efa850bd89cd2e886f544db9123c61a7167c8d8f026c20ae678ee7c39f5dfb
+assets/mountain/edge.gdshader.uid,20,,e08e021d97ba1fb4977f7bbc8220fba653218ddb98da4a5bf1931822a4094bd9
+assets/mountain/foes.png,2149130,887 × 1774,149140210512165e98364d0937c7808c5795a575345bde0746b2ebd8938eccbd
+assets/mountain/foes.png.import,1037,"importer=""texture"" source_file=""res://assets/mountain/foes.png""",a8863fd0e9bac93754a61724e7974df0d5e0b34bba3f991f608b527e023351b2
+assets/mountain/foliage.gdshader,310,11 lines,e7710d5176c62c630ba5f30ee5f71a0ba990cd00924f56392ed3a569838bb9ce
+assets/mountain/foliage.gdshader.uid,20,,53bced57813b9adc1df903f994146b7118a580dc5f525dd242ac1a54caa77503
+assets/mountain/guardian.png,2882402,1216 × 1293,7395af9d988e75decb83ffc720c3eb2c9f0f2db155238d6d4c8e14c941c6fa03
+assets/mountain/guardian.png.import,1049,"importer=""texture"" source_file=""res://assets/mountain/guardian.png""",c80d89336a9a79c8ac8ae395952d632b8a67fb247bdf3c376f1f02619c2589b1
+assets/mountain/heart_motion.png,3801587,1774 × 887,82039f51167a28cea966e70238f333adad00f36b8256a87aac4bd1c254b74359
+assets/mountain/heart_motion.png.import,1060,"importer=""texture"" source_file=""res://assets/mountain/heart_motion.png""",c077a6a2756f91d5e626b9dc90e9e060d16221b8f7bbbb080b08153373c32237
+assets/mountain/lands0.png,3563111,1254 × 1254,5392f1aa15b0607a3da43d283b12e7353c92d1ed61d2258896524ac4f179d6a5
+assets/mountain/lands0.png.import,1043,"importer=""texture"" source_file=""res://assets/mountain/lands0.png""",040303ebbf63ecb250001e08543dd69a2381fb7cb5343f7bf551ca846bd45d7c
+assets/mountain/lands1.png,3263747,1254 × 1254,645ce8c480412ed53ed63d706f9aee08ed6ceb68ee1a2138433c57c9cfecb2b2
+assets/mountain/lands1.png.import,1043,"importer=""texture"" source_file=""res://assets/mountain/lands1.png""",dc75a5ee320579c5163d19ed9f645be36104c171c72141af5ab8901af6d3fc08
+assets/mountain/lands2.png,2866321,1254 × 1254,e6e5f5c9711e32f61566481ac0adf1400d9c6ef285d91e83536bd8c5a5c15e25
+assets/mountain/lands2.png.import,1043,"importer=""texture"" source_file=""res://assets/mountain/lands2.png""",2d74cee3b1c60a6201f04c412fa801e282d85808f307b77598115227fe1962e5
+assets/mountain/lands3.png,3308110,1254 × 1254,0a7b1118ae202d6f57c454d8d4906d8df67715c0e0b3cc5a42267e3bb37ab774
+assets/mountain/lands3.png.import,1042,"importer=""texture"" source_file=""res://assets/mountain/lands3.png""",649bffc82b6e36f8cd1577abcc3a0fbee98785c6f55bfa2ebe3db310ee71fce8
+assets/mountain/motion.gdshader,175,7 lines,8bff37d9001caaa4fdee9cfe377ebf8ed0d3eab6bd7a8ee2665995a61c24350c
+assets/mountain/motion.gdshader.uid,20,,3ad6a31f37e05df6e8b7d437488cf1e42951fd31a1716e683549dc1964612f86
+assets/mountain/pass.png,3261729,1672 × 941,bdde0036374ba0411ef2bb97b42431a641d06333d78a52773a9c7539b34283ba
+assets/mountain/pass.png.import,1037,"importer=""texture"" source_file=""res://assets/mountain/pass.png""",254d21c795dfde8e85378060d56ff1d599b92b1c99c2d78fa06c820f84b18b91
+assets/mountain/queen_motion.png,2851287,1774 × 887,c22e15e24d8acb763dfcd2dd36155033846beb4708611fc6758ead07ab66700d
+assets/mountain/queen_motion.png.import,1060,"importer=""texture"" source_file=""res://assets/mountain/queen_motion.png""",82e1f9bdcd3c1c683ee65ee7b0e4f97e5d96180e98b7a3af8987ecb7250a6758
+assets/mountain/relics.png,3849625,1254 × 1254,4f91997b4a96e232b14fe4cb1cc7037a5e4cf7c4520e9e8a0f2f3044c80c7e02
+assets/mountain/relics.png.import,1042,"importer=""texture"" source_file=""res://assets/mountain/relics.png""",9643656c9643e88cb373b51fe41bd58b295b2720c455e0bc202c87e54704fad8
+assets/mountain/seal.png,3435745,1254 × 1254,f201f66d020fc44368a526aa043f6c10352ef62d217b15500e52e2d2d688d8c7
+assets/mountain/seal.png.import,1036,"importer=""texture"" source_file=""res://assets/mountain/seal.png""",6b100dc8eed42f00f28693ba0c122c39ba9d2a994aaaedf544a855e6f2b4d169
+assets/mountain/shelves.png,3431908,1254 × 1254,d50a09bf9d7029786f0576ae56bb65d5909ade2d85a28f280e8fe0eecf83e57a
+assets/mountain/shelves.png.import,1046,"importer=""texture"" source_file=""res://assets/mountain/shelves.png""",6d71f37e803832f9256acd9bc9d341d677a99db4d8b7165c32bd9e279d314c2c
+assets/mountain/stone_motion.png,3573625,1774 × 887,407036f38716b014f6afd24e7b9a0fe00149aefce75777b7e244a424e5a93382
+assets/mountain/stone_motion.png.import,1061,"importer=""texture"" source_file=""res://assets/mountain/stone_motion.png""",d20a7728364492c4fb095afd0a01761ba3b3e5e33bfc3d26532d3efc5da3a516
+assets/mountain/strata.gdshader,707,18 lines,7fdb87930a06f0256f19b7e9cd839cd8186c25712ef48aef4b33976286b17e67
+assets/mountain/strata.gdshader.uid,19,,bb914d76e2bb4b933809f8b6f6404e0c46c71fa1211e7f6f35bfed06c69cddf8
+assets/mountain/wolf_motion.png,2853622,1774 × 887,527e3583b3a71c9a4c2e04845dcaab318c8d90fb3fab9795e1fff648cec0e87c
+assets/mountain/wolf_motion.png.import,1058,"importer=""texture"" source_file=""res://assets/mountain/wolf_motion.png""",e55e4119eca3f221269788fa451bcc5204ec9e14fd3e4b7d992621cb68c6ebf9
+assets/ui/.gitkeep,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+assets/wood/animals.png,3091405,1254 × 1254,8f32df2aeb7bb7e55f38c5c49958741f66f8c342a009dabe5fbc5d2ee4514c0f
+assets/wood/animals.png.import,1042,"importer=""texture"" source_file=""res://assets/wood/animals.png""",d57cd416f6366d38478f2b58c93d8c5e99fe806dde50dd30631bd7165e38ada2
+assets/wood/chera.png,3240873,1672 × 941,892b24de52eee4e0af6b23939da43b8eb81a4da9c90a104b7f6db041e89640ad
+assets/wood/chera.png.import,1036,"importer=""texture"" source_file=""res://assets/wood/chera.png""",dad13a4123f653b44d78b80a604df5df9acb6bc36ff58be222490879c47e5299
+assets/wood/heights.png,2934704,1672 × 941,261ccc7d0953d2e0b775f66a05d88ffe5bc850a8e7c2d43b9a6cc03cab54ab8e
+assets/wood/heights.png.import,1042,"importer=""texture"" source_file=""res://assets/wood/heights.png""",71db372059648a8ab53f9b09d0726dae34b2921dce843ffd4ea4df92ce659c34
+assets/wood/props.png,1561343,1254 × 1254,fae5f27242ce8affd2faae1e734f0c90cbcc4c3f79d73eec848db767122b1f5c
+assets/wood/props.png.import,1036,"importer=""texture"" source_file=""res://assets/wood/props.png""",86c502b76dd74e310b5907634f9d79fd11c1b2ce0f696d688cae10ff0475e5ce
+assets/wood/raft.png,1636198,2172 × 724,5a130c4276890f5e366a3b876f4cfcec80f4bd81327a9942bdc4ff09e535f186
+assets/wood/raft.png.import,1033,"importer=""texture"" source_file=""res://assets/wood/raft.png""",9e072042dee16fd2fc87aaeba17de8376519358bd0222a2392ef8c307d27d9b0
+assets/wood/river.png,3036792,1672 × 941,b3b7e8bb01fe91de1853899f56a0367f8de31e6323ece61edf9db0cd175ee5b9
+assets/wood/river.png.import,1036,"importer=""texture"" source_file=""res://assets/wood/river.png""",a640afe63b69ea02946cace1484b010facc4799fb96062ab0351fbab20a46e7a
+assets/wood/shrine.png,3090109,1672 × 941,92eacf331f7fdd3a605d6ab990754c18e6e8176e98c52f9bdd84bfcee6c1d601
+assets/wood/shrine.png.import,1039,"importer=""texture"" source_file=""res://assets/wood/shrine.png""",591cd88ea8c8684efadb199a6aecde23ac692f40564d0d7e8996fce974024b78
+assets/wood/travel.png,2461029,1199 × 1312,1250184f8ee0b375d27e8fdcbbe69e14a81fa3462644c9bdc48ae337755ca136
+assets/wood/travel.png.import,1039,"importer=""texture"" source_file=""res://assets/wood/travel.png""",b5f5dbf156a0b5fd30af9da6b1bb95725b6298df737e3bed70557df1064883a6
+assets/wood/trees.png,2310377,1254 × 1254,d7556841fe53f680b533ef573c5ad123c524e9593628c909be4d6221f7d43a05
+assets/wood/trees.png.import,1036,"importer=""texture"" source_file=""res://assets/wood/trees.png""",f19ba9e215dee4a051e6dc906850102160079aff9ccdfa6a668b9714758cab3e
+builds/.gdignore,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+builds/README.md,3388,0.5.1 | 0.5.0 local build | Black Bloom 0.4.2 | Black Bloom 0.4.1 | Black Bloom 0.3.0 | Phase 2.2 refinement | Black Bloom 0.1.0 • macOS local build | Phase 2 • 0.2.0 | Current • 0.2.1 | Phase 2.2,8d99a0575f0c4a57a2b43313561b0d5306857994e5876e1789eaa8ca2907544c
+docs/.gdignore,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+docs/Arulvendan.png,2807377,1536 × 1024,5ae28908d2afdf5001acd61f5e46bbfd99ececf216a6a239a44405d026bbddea
+docs/ForestTrail.png,61721,1280 × 720,00d426c7134833bd5e35b208115e42bd15e9a040b3c9d55dc085956bd88bf3fb
+docs/SacredGrove.png,1921187,1280 × 720,9dabc90b94b2812a51eca88f0cfb31a9e382b32aceaabb0829e8687d86ca73b6
+docs/Strike1.png,101083,1280 × 720,ebf74b599cd408319487128a0898c995dc9abe45128bc82d5bec30a8d479ae66
+docs/Strike2.png,99616,1280 × 720,b07cdf117a22770bdf575e4362ff28f7d972bec8eb3076754ca92a45d79427ea
+docs/Strike3.png,102145,1280 × 720,d7cb807af48285a5d8976f75eae7f172ffa25df24bc7cc7d92e46cb05966d192
+docs/Title.png,80212,1280 × 720,d3832e9ce9eb49542fe553cab302c21830d9d177e89c2eec3d26b10e6e4419c0
+docs/Trail22.png,1884275,1280 × 720,1771d21ab1519004fe05d338323878ce377440c10c1440a489a471b0845f7a03
+docs/animation-system.md,2409,Illustrated animation integration,8affdcacfe9d96b51725f8bf6aa58dcce41e7076d794511db9771e21e45a974b
+docs/architecture.md,5307,Phase 5.1 | Phase 5 additions | Phase 1 architecture | Phase 2 | Controller-first input | Phase 3,31e75e3bada69ceb338ef66de98f5361f179b4571239e0e5092bb32c54c7c804
+docs/asset-manifest.md,2729,Temporary art | Controller-first visual prototype | Phase 2.2 assets | Phase 2.2 audio,5ee2aabce4493ef68a5a7a331a1928f73f5aaf5b2876a2a3821d1ece76498da2
+docs/audio-system.md,7956,Mountain refinement · 0.6.1 | Mountain audio · 0.6.0 | Phase 5.1 expedition | Phase 4 zone transitions • 0.4.2 | Phase 4 forest mix | Phase 2.2 • Original temporary audio | Runtime | Rebuilding the temporary material | Phase 3 additions,7d1af92ad29f2f7b4cada9bd616b8efcdf6f75d712aa459daa86a4c897c6fa93
+docs/bb-Finish22.png,1482965,1280 × 720,b1e64e6fdfbc70feb6d3622e86b515549c77210be9eb36dcdc032a5e5a1f55cc
+docs/bb-Quick22.png,1482110,1280 × 720,19474ca659da63cc62b692f044f4cbaba60e6009275522e42a19a1324da7fef5
+docs/bb-Ready22.png,1481372,1280 × 720,59d385a7703427ad641dc3d0e53797e9be41583b5c86c5d53e89dd08d46d34c0
+docs/bb-Reverse22.png,1482510,1280 × 720,56fd42119024b9d023f66f4ebb9a6ed6fd8648ad10459d0b7502f827bf0a5a2c
+docs/bb-Settings22.png,956936,1280 × 720,f78f287b45f9f8365ce18edc70d1b5478ea526bbdbbaa41371f3b2908d8a850b
+docs/boss-combat.md,1268,Guardian attacks,ab3a03676b33a1710d275da2152fbacdea0ffba60d9b2188c18dfe67410a0595
+docs/character-design.md,3919,Phase 4 scale review • 0.4.2 | Arulvendan • Phase 2.2 | Phase 2.2 scale review,9d3abe14eb6a466f9d06b8f80cccc1b503ac4be55d4e0e4695940ca59d0d1d10
+docs/chola-audio.md,1174,Kingdom audio,604ac57e035010dea55fac9395d967b67d564acbf550830443961d5bcc625f1b
+docs/chola-world-design.md,2438,A Kingdom of Secrets • 0.5.0 | Art and animation handoff,38e1e4b91f244f89e2283cdf2a6e239fcb6fd93958f6f0fd0c01289169a8458c
+docs/chola/.gdignore,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+docs/chola/bb-Audience50.png,1214622,1280 × 720,108b9e7ec995a21f6276ca7ba63b07542ddb68f205bbd138c4a04f2079ecf589
+docs/chola/bb-Fort50.png,1455066,1280 × 720,86efa428d690cf165a3f5c96cedf5d1759706b82a89b0c9421b93397d6eab35c
+docs/chola/bb-Garden50.png,1622706,1280 × 720,0ed97892eaee62b19eea1319c911aaa73eedae7366874a3bb30ca8ca3ab99a7c
+docs/chola/bb-Market50.png,1461186,1280 × 720,0cacca8ad7c4d3010d1dc36157d656c9c09303859c39ffb998a1392f04a0ffa9
+docs/chola/bb-Passage50.png,1399930,1280 × 720,bfeb99096a68d91446a5b1915879990b4a5c5a41caf05209076d730557f0b1c7
+docs/chola/graphical-results.txt,1577,62 lines,0de0cd1ee094e986202b247f6075cfa9c436654c4e8e0ac39a8f82392a0437c5
+docs/chola/package-results.txt,1781,84 lines,d111055cb0da5e977ac0f9b2e06703a8be286db3c9a2c9089c6a81d3db4f5b3a
+docs/chola/regression.txt,660,36 lines,3814d04f674e957cec2596d953559696e08847a624d6c20b60aa1dc6d0217c19
+docs/combat-system.md,2495,Arulvendan's sword | Contact and damage,7ae615150a5073c836fc4a849be0f51bc67d84a41fc2b7cea78f015f8bdc4b89
+docs/controller-haptics.md,1474,Haptic feedback • macOS / Godot 4.8,67283906ac335556a367bd9c8282da9c038fc04e18dc275eab83e492db69e90c
+docs/controller-testing.md,1697,Phase 4 | Controller verification • 0.3.0,a905a5f7a4e9ba1355ca6b47fc7b1f33b95f748c9a5c94b375dcbcb2a9d2e5ab
+docs/controls.md,4228,Phase 5.1 dialogue | Chola controls | Controller labels | Living Forest | Controls | Sword yard | Controller-first defaults • 0.2.1 | Audio Settings • Phase 2.2,97d6b23eb6f67306f92c7be202efd9f5ac27b09d1043e7bd3e93bb33d0f4b2cf
+docs/dialogue-system.md,631,Audience and conversations,6de81b58617860278b6db388e83aafe5185ea1b0b9f9e80db8ead9841c2c31ce
+docs/dodge-system.md,727,Defensive dodge,23034911e804748338759195e3ef03ef55409aa92311d4db6687abea49929021
+docs/enemy-ai.md,1450,Bloom-Touched Stalker | State flow,ede39310dc2f26a9f2f25194aae40741eff2ab6b5a9b9960a980da8afb41f5fb
+docs/expedition/.gdignore,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+docs/expedition/baseline.txt,660,36 lines,3814d04f674e957cec2596d953559696e08847a624d6c20b60aa1dc6d0217c19
+docs/expedition/bb-Coast51.png,1508963,1280 × 720,eed120e18fbe5205326ec699853ab8d0155d1afd671c16c99c782e58dd37a205
+docs/expedition/bb-Court51.png,1500894,1280 × 720,a75495b98de24ae19e65177a9444eac684155be2599b2b7509ac77340677594e
+docs/expedition/bb-Crown51.png,1275472,1280 × 720,12fc48f550f8a498c857bd1057e567dfedd6c8889d4b7adba1e70d3ecf68eaa7
+docs/expedition/bb-Gate51.png,1734182,1280 × 720,80bfd9ce376623fb1e2b6bdbac45879028cb2c6c1716425d8cd98f7fc02724f7
+docs/expedition/bb-River51.png,1435512,1280 × 720,6ac9d819418411477a3cb9b082d29f30038da05de9a17ca28f7a2364969b47b9
+docs/expedition/bb-Road51.png,1552406,1280 × 720,38c8b53d9442c987114e905fe5a8c2b02f2dd491df84a36754e7f0d25a7a550b
+docs/expedition/bb-Scale51.png,1637708,1280 × 720,09f11cdb5efcdf76d2d0ef14d4182fb68dd0769c5b792710a14e54cb255cb26c
+docs/expedition/regression.txt,834,45 lines,43fd2cc22922aeb2482b4b55010c5064cbbc9885026b0e68424d853e1af8bd33
+docs/expedition/results.txt,8175,268 lines,d2b6411f279b76a16a5fd30ac96ea6719b13631f6982170fdd829d79e0db75f2
+docs/forest-guardian.md,1168,Forest Guardian,bdc32ec9191d1d8a3bf9c03ea789a110a7e527f306d1544cbdc53e126ac59f26
+docs/forgotten-kingdom.md,3500,The Forgotten Kingdom · 0.6.0 | Route | Implementation and replacement notes | Mac gameplay captures,0fd9f8a19d8b2b241482d02f6a1594861796495ff79770b727d9e74597495ac6
+docs/guard-ai.md,815,The watch,982e2a48aea902475886af62583c92049489430e3bdbd0e351c7fbc3d1c0ff6b
+docs/known-issues.md,7852,0.6.1 review | 0.6.0 review | 0.5.1 review | Phase 5 review | Phase 4 expansion review • 0.4.2 | Phase 4 review | Phase 3 review items | Known limitations | Phase 2 | Controller-first build | Phase 2.2,fcccb259bf0caba4108e9f40c1e6a3acb4cbeb63c3b86fc1e7edb413056f3e29
+docs/living-forest.md,3789,Living Forest • 0.4.1 | Route | Session and implementation | Art handoff,b2b756c97bbb385ddb9567142874a0da5e7549a3bd2e2d5f71fabb15764529ac
+docs/mountain/.gdignore,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+docs/mountain/Bridge.png,1743900,1280 × 720,be45801f25ee0b6d028c0609f11bea6be62e0f917d3d09b4dc7d834a097b609b
+docs/mountain/Dawn.png,1837736,1280 × 720,b688ea18ed51e012a242d5b9420e0a242b186cc8b57eef2510356dc7b456711b
+docs/mountain/Heart.png,1537396,1280 × 720,68da450bab7fd7f61f35e34b4f73cfb6303f3db735a9afbdc93284b22b89e363
+docs/mountain/Loft.png,1989085,1280 × 720,25efd13106597b77fc11adb5be5b6d68a1f90a01eb8f43bb060a4454a4cb29c5
+docs/mountain/Pass.png,2045575,1280 × 720,ce6e62ede29f02a82de2ac01d3626250ec33e81243e8e579076482450cc1d8dc
+docs/mountain/Spring.png,1905884,1280 × 720,c22f3b9ff254ac6c93cd5d1366b8ee444bc84b20d85f390e692e1394a82f81b0
+docs/mountain/Temple.png,1808632,1280 × 720,adfc6916317e532baf4c7aba1ca203bd92938a9b8d35b33f0910e1bf027edc0f
+docs/mountain/Threshold.png,2153842,1280 × 720,85344db58a86759ef3d211e10c3bf786e88bacce49819b2e6f88ed749f9eeb4c
+docs/mountain/WardenFault.png,1821728,1280 × 720,6b92940c67111096c9a85403c7d90fad7c995d745ba5ee822508c7560ba9bdb9
+docs/mountain/WardenHammer.png,1748345,1280 × 720,e5e4989c386b376545dbe16b681f887eb47d72f89e2deda894cd7067324cd056
+docs/mountain/WardenStarfall.png,1831071,1280 × 720,b24cd1477b57fc2c215cda51ecff05199a2c9e0b41ff8b8a7b1c3de14ffd9663
+docs/phase3/bb-Cleared30.png,816711,1280 × 720,590e1fdb6ff26a4ed13f17b1953eb315e7bb1f19c4c28368bf6137845fcea166
+docs/phase3/bb-Entry30.png,1409084,1280 × 720,e75dd44cdefd4cc2dfe1ecb507a50e31accb8bd7c545a1b239d623a48a024728
+docs/phase3/bb-Fallen30.png,880092,1280 × 720,edcbb9184618db18ea44daaf25e986b3e620762a266e8d01b3e7b0b3b6569523
+docs/phase3/bb-LiveGroundSlam.png,1447523,1280 × 720,4112a79eee7a9ab2973041e6bf72e17cf47e3ec5d84246ca2a43c23ac2bf5799
+docs/phase3/bb-LiveLunge.png,1340533,1280 × 720,c3d502cb22623eb8cd39df6de29ef2005aca94eff032baafe4cb3654c9c80d80
+docs/phase3/bb-LiveRootSweep.png,1445219,1280 × 720,28614b955b127684b28c08774d0901f89267265ac56abdd2076ecaad4d38c12a
+docs/phase3/bb-LiveThornRush.png,1311385,1280 × 720,709f8ae9e118ebcc4aacf41074b17812f15288c4b6508df2b85c7d3d9a059f10
+docs/phase4-expansion-spec.md,15075,"BLACK BLOOM — PHASE 4 EXPANSION | CONNECTED TRAVEL, BRIDGES, RAFTS, TRANSITIONS AND CHARACTER SCALE | 1. CONNECTED WORLD DESIGN | 2. BRIDGE SYSTEM | Wooden rope bridge behaviour | Broken bridges | Bridge audio | 3. WOODEN RAFT SYSTEM | Visual requirements | Gameplay | Water interaction | 4. TRAVEL AND CAMERA PRESENTATION | 5. DISTINCT ENVIRONMENT TRANSITIONS | 6. AUDIO TRANSITION SYSTEM | Audio quality requirements | 7. CHARACTER AND MOVABLE ENTITY SCALE | Scaling implementation | 8. PLATFORM AND TERRAIN VARIETY | 9. TESTING | Bridge tests | Raft tests | Transition tests | Character scale tests | 10. ACCEPTANCE CRITERIA | Black Bloom permanent development requirements | Visual direction | Controller-first interaction | Verification and quality gate",8c50e085fa994bd9a2af1de83a5e89c06cfa61ad6ff1bcad6923c8c300e9f607
+docs/phase4/.gdignore,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+docs/phase4/bb-Chera40.png,1900252,1280 × 720,4427181af97c6111958965bdc4406a37ee34fa6024acf088ac1d081f6443f98c
+docs/phase4/bb-Gate40.png,1831824,1280 × 720,e720fdea6e4dba0cb85ddadfee5c5c8906952e5e35645357dc80ffe7cf57dcd0
+docs/phase4/bb-River40.png,1717563,1280 × 720,fdc483e33244b21ca756cbbf32fb277d60b0ca4213a4d179e6e36ab4d63bb299
+docs/phase4/bb-Shrine40.png,1798062,1280 × 720,2eb3396de904846839ecc28dcae4e233820bd8847f4b3bb571b583216f1568b0
+docs/phase4/bb-Vine40.png,1576223,1280 × 720,c9ae911b12e28f6f22bd67ecff352405a5fe450237b2f8a98ebc89f649bb0e06
+docs/phase4/bb-Wall40.png,1747218,1280 × 720,38dcdb9c144d7063deae1eca80d900c914d562a265b3662586833794b1d13449
+docs/phase4/bb-Wood40.png,1776057,1280 × 720,76fa3388f76813aa5c011cb7b98bae8b4f28d1699f210e00bf32bcdd3f2fc6fa
+docs/player-health.md,697,Player health,d2eeaaed11ab49ec430109073db25a23a99807e7a5db84dd750df6d7996e1501
+docs/quality61b/Acceptance.md,9594,Black Bloom 0.6.1B · Acceptance | Visual review and defects | Rendering and interruption findings | Gameplay and repeatability,61e071001e702358b8fa7025dec59b001b89e63378b998b7e1f9c654e9923f38
+docs/quality61b/Controller.md,1762,Black Bloom 6.1B · Xbox verification,09d66b49acd698b924fdfed8b99ecfc8822ec4ea1286cee465204b0d09d56a91
+docs/quality61b/Release.md,1641,Black Bloom 6.1B · macOS export gate,4b6440dd7252fe934de52195776479d261a141f6a3dba82a0d020e7f1471b908
+docs/queen-relationship.md,475,The Queen’s seal,05aed20b1b7766009310d49ead836534be01c4cf32d9b40da61d6b5a1d9a9f55
+docs/queens-journey.md,3680,The Queen’s Journey • 0.5.1 | Character and story direction | Production handoff,457d54320b41e75e248d66d62be7c411a0dc91f426f5233cad8adc7e92cfacd3
+docs/quest-system.md,495,Nine objectives,bd981d4b103865539590ce96bb80deb5f8803edb547ee3310a42ec62115dc6bd
+docs/refinement.md,5782,Forgotten Kingdom refinement · 0.6.1 | Baseline at d549f4a | Priorities and file boundaries | Artwork | Playing and saving | Companion and prompts | Verification | Visual comparisons and recording,1464a624586d52220323c1221eac0e0671416c8dbdcbf0b0dff5e2c72215eb05
+docs/refinement/.gdignore,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+docs/refinement/Bridge.png,1748298,1280 × 720,e4ed83ecda9b860191dadd13e9b830866ef819f897c97b9427b8d68b0ee086fc
+docs/refinement/Dawn.png,1855109,1280 × 720,7e4ff94e26cde22a7f6e91198dfc2c67c88c09086ec61d4492bb019f760c6757
+docs/refinement/ForgottenKingdom61.mp4,65230951,,9199f3a77d22d8e3c5f0a5731a6fe77327da73d00e0f545fb2ab3573233638bc
+docs/refinement/Heart.png,1556038,1280 × 720,effe032316d9e22cb4baf487315827f8222a63e4850fca9db093dca085acc32e
+docs/refinement/Loft.png,2016915,1280 × 720,be4b1036fbee993eefdcea12b9d684c979aa6ca7ee0f9b14be470d3c05b4641b
+docs/refinement/Pass.png,2093322,1280 × 720,3298b35046cb16456772c30f1228a2552105e7b15ad6b5a94ff2e2b1252d792b
+docs/refinement/Pearl.png,1786341,1280 × 720,0479b37963362507164094ac349b6fbaf562ee73c23f10ed9ff91c02fdff4bb2
+docs/refinement/Spring.png,2070354,1280 × 720,b4bafd988ed3662ce6a4388fdacc8e4b0b03af278c8d0427e6626b24af99e48d
+docs/refinement/Temple.png,1816533,1280 × 720,ee5bc7439bac7f4b115229786245f9e94484778142c5f081187f1b5b974d7fd2
+docs/refinement/Threshold.png,2188457,1280 × 720,ac93c0da54bffb2d1069bd35f26875718c8b6cdc1f0ff6c93ff8e20bc988fea6
+docs/refinement/WardenFault.png,1810553,1280 × 720,6a71bb16056a29d338a398729d5d2b4dcfe102c546bc7576b7aa04d1e9f63de5
+docs/refinement/WardenHammer.png,1756636,1280 × 720,8d8f833f669572367e9cdc06f9eba2256d46df920399020d0c18f372598a9bfb
+docs/refinement/WardenStarfall.png,1828785,1280 × 720,0eabcdce789a8f240a93bfe3373384223948eb9b4695934fb8017c8d8b4e4d2f
+docs/refinement/bb-FinishAfter.png,1473366,1280 × 720,8e0a251716ee0bdef8478e48c0f86985062350a479b60e05d4e08814f5b06a8c
+docs/refinement/bb-FinishBefore.png,1471621,1280 × 720,7718e7c3670225e0efbe895a3d6a76231e2390c3a2066580b0ed72daf9b92293
+docs/refinement/bb-ForestAfter.png,1916885,1280 × 720,064034ea1b8d2df5db2e151d7e89b97cf31f799c1c9fe32ae99fbbf7c7f556dd
+docs/refinement/bb-ForestBefore.png,1916641,1280 × 720,93f6646c8e3cb4b12945a668ea3a380fdd1f454889c8ffa213f7fad54dd53f5c
+docs/refinement/bb-LeapAfter.png,1924641,1280 × 720,89b398a8e2c6ae10e239b297328ed7eabce51ff368a46e3a4902ce7f9ff1e532
+docs/refinement/bb-LeapBefore.png,1923964,1280 × 720,5ffe64628a26d97c31551aa3a508ea6d41c99ded00d0eaf0de7ca0677ccd5a95
+docs/refinement/bb-QuickAfter.png,1471295,1280 × 720,f93cb60f234b1cacc5127d4941890bfc66649736ae2498068fdb1d77968955a2
+docs/refinement/bb-QuickBefore.png,1469584,1280 × 720,006a64491a011cc0682cf1176e65db3fe1056cbdac6bd4100e2fdf04d3019343
+docs/refinement/bb-ReverseAfter.png,1472844,1280 × 720,903f35d9d03868c45da24039f627efff553cd35d8e89ceca736e078e3b491614
+docs/refinement/bb-ReverseBefore.png,1470192,1280 × 720,70c60a6d79db24313f2cb6dbefe4bdc5dc1cb438528672ba44150d0696f82a23
+docs/refinement/bb-RunAfter.png,1918966,1280 × 720,c74e874644ebcde9d480e4ba417fff522590c0ae6107a71f46a696d261121d63
+docs/refinement/bb-RunBefore.png,1918462,1280 × 720,e1f0c5148f2c94912202dcb53deb6d16ffa36df036450e383bc597b72cca30e2
+docs/refinement/bb-Settings22.png,939107,1280 × 720,3a08417dcc972d00bc9a1d53898427a14f8341a42af06cd481220204bb7c5157
+docs/stealth-system.md,692,Quiet movement,da58047195d2a289166ea4687c626b17d689cae8001271843ea25781ac70d704
+docs/testing-report.md,31020,"0.6.1 · Apple M2 / Godot 4.8 | Functional checks | Rendering and playback | Audio and input | 0.6.0 · Mac verification | Phase 5.1 • Godot 4.8 stable • Mac M2 | Phase 5 • 0.5.0 • 26 December 2026 | Phase 4 expansion • 0.4.2 • 26 December 2026 | Expansion evidence | Packaged application | Limits and reproduction | Phase 4 • 26 December 2026 • 0.4.1 | Phase 3 • 26 December 2026 | Phase 2.2 refinement • 26 December 2026 | Phase 1 verification | Fixes and limitations | Phase 2 • Godot 4.8 stable on macOS | Controller-first regression • 0.2.1 | Phase 2.2 • macOS Apple M2, Godot 4.8 stable",d30ad0f37fec8b53e5272b57080bc169e88e76ab9ad2bd81229b9c3afa7b1874
+docs/travel-system.md,3581,Phase 4 travel expansion • 0.4.2 | Play the crossings | Environment profiles | Visual handoff,4963b672399ac083efe00bbad26cead64c05012b0f5d24057a87207b4736a8c4
+docs/travel/.gdignore,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+docs/travel/asset-prompts.md,2128,Original temporary traversal art | Bridge atlas | Raft,cbf3d6f866fddc709a9dabf02d03083cb061ff28457ed882584ae731432925f5
+docs/travel/bb-Broken42.png,1762934,1280 × 720,2d45974684fdb1628ef8f398bceb50abac85721d7e8c7825a416144eb40c01f7
+docs/travel/bb-Chera42.png,1904374,1280 × 720,5386d2ba93041dc4d77f838b4ac93dc9cfd45e19bd7dc9e1fa7d0c6a6802048f
+docs/travel/bb-Raft42.png,1660604,1280 × 720,9c1e65cd0ca5c6852d22226c12ab5962777e16d2cd87b85a892f006a94b587cc
+docs/travel/bb-RaftBank42.png,1748543,1280 × 720,d1b7d02c84d9a3d9a32d75d0325589c9a0ebd3b7095308e3c1fea7b373f62a86
+docs/travel/bb-Root42.png,1566786,1280 × 720,7d15b3caf4a0815ad9ae3969e14d378caf57c7f9edfbdc3f31db1152563f7c27
+docs/travel/bb-Rope42.png,1731615,1280 × 720,74236fb30cd790ccf86fb7c5d5f748e403ec3023b9dbe48de40c8bac093bec24
+docs/travel/bb-ScaleAfter42.png,1973974,1280 × 720,029756463d2ed88b234fd7ffe902676ad05924971cf4cfc6fefea5b530db12a3
+docs/travel/bb-ScaleBefore42.png,1973652,1280 × 720,34f1274a350fcfe25bf2fccd0d939c72d5ee41d26a44d13d863affa4621bf998
+docs/travel/bb-Stone42.png,1754235,1280 × 720,ecf8068a6621a3737ca7bf82d54f261b8de00aef4c2d7e068d6c8e3af583b4ab
+docs/travel/bb-Suspension42.png,1757921,1280 × 720,324bb748d12857e20dd2531cc65224a4bcd229449173b4ee14b8d824dff420a2
+docs/travel/test-results.txt,3921,153 lines,a894787ea5eeb1f62e56a8031ae7ef2aed3b3dbcb9380a579c8c1b003aff4bc2
+docs/visual-integration.md,2264,Visual review • 0.2.1,796f8fb3667eca272e428b2fc39c10fdec30fff565118fafbdb5b3331ca51086
+export_presets.cfg,357,13 lines,bbe657ff09e569e3ab408b67f50e5abded8d4e42f32b206067220d28b24be0fa
+project.godot,2019,42 lines,233d2fa52c58e6713c9552b574d0c21bf29be2c701fe75b81f935a0d3f17acd7
+resources/.gitkeep,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+scenes/bosses/forest_guardian.tscn,873,Creature / Shape / Hurtbox / Shape / Portrait,9585eddcd67c24998441e0bc8085d8a9fdbdd4ac37af3bce8e8ec54efe1a313b
+scenes/combat/training_dummy.tscn,566,Dummy / Hurtbox / Shape,8b516b6664218215030c57be578d36a9d605944005e0aa034afdbc71d087baef
+scenes/enemies/bloom_touched_stalker.tscn,871,Creature / Shape / Hurtbox / Shape / Portrait,479e2c095c5f3ed838276d81ef53435af442c17a3901fa09fcab80845358b141
+scenes/enemies/guard.tscn,865,Creature / Shape / Hurtbox / Shape / Portrait,b1df14a6b3a70632c4f036687bc3b886c9d1f63adc4c772050f8239c8d3c2b6d
+scenes/enemies/mountain_warden.tscn,871,Creature / Shape / Hurtbox / Shape / Portrait,5f10da4f69535d5d5d3d37c99bbfdf4c27967b1b5b1c8e87fecd780ffc427e12
+scenes/environment/.gitkeep,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+scenes/environment/forest.tscn,218,Forest / Sky,3d68eae6765816ad4668986be72338ab9c098f0605ea92bb3085c04c6f24d7d3
+scenes/levels/.gitkeep,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+scenes/levels/chola.tscn,1154,Chola / Sky / Landscape / Camera / Arulvendan / HUD / Display / Pause,4f526f52b48bf26cfbe398ca49139d418f41b482303ebfb1cba3ad4b71fc6332
+scenes/levels/expedition.tscn,1177,Expedition / Sky / Landscape / Camera / Arulvendan / HUD / Display / Pause,017c08f8ab065e8b85efd1c36cff243a3c375e73bef3d1987b0239c0c74cd1bb
+scenes/levels/mountain.tscn,1168,Mountain / Sky / Landscape / Camera / Arulvendan / HUD / Display / Pause,95a71c5c10b58c36b31df682932d42fdad28debe5ea9b9d32f954b98630f7fdc
+scenes/levels/phase_1_test_level.tscn,1062,ForestTrail / Forest / Terrain / Arulvendan / Follow / Pause,928e4730866e93ab83fe2bd5f7421181468e0b645d2af68d1603549472f6ecc9
+scenes/levels/phase_2_combat_test.tscn,1376,SwordYard / Forest / Floor / Left / Right / Arulvendan / Dummy / Camera / Pause,373a7bcde6d7fa1c1fe6dd88d4619f61a82c0ec9814dbd8f746030596d716929
+scenes/levels/phase_3_boss_arena.tscn,1377,Sanctum / Forest / Camera / Floor / Left / Right / Creature / Arulvendan / Pause,d744f96e7f94038a2fa7837b5031b19e542fb27f6a3b8e5543970cef8c017cbe
+scenes/levels/phase_3_forest_encounter.tscn,1382,Grove / Forest / Camera / Floor / Left / Right / Creature / Arulvendan / Pause,d200310b7248bab28e6aedb23cc518265cdebfbc14037bd099f69d0084b02091
+scenes/levels/phase_4_living_forest.tscn,1155,Living / Sky / Landscape / Camera / Arulvendan / HUD / Display / Pause,a236b6c04a097ab108b69513eb1115c426846bd30bf267594b68e824d57bc145
+scenes/main/.gitkeep,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+scenes/main/title.tscn,296,Title / Forest,c4342600c01c864005c5a4141cd89f80b2c1759cd1487258130c252afedd6696
+scenes/player/.gitkeep,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+scenes/player/arulvendan.tscn,2230,Arulvendan / CollisionShape2D / Figure / AnimationPlayer / CombatController / AttackHitbox / Shape / Dodge / Health / Shape,52f511e84abb0f72ea49cd6cd51ca7686efdd28f1144fee663c2b2feb1ba6616
+scenes/ui/.gitkeep,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+scenes/ui/pause.tscn,185,Pause,e39a53c41d5b177293cf38fdff39326880a09c92a98ff2207985cda014641397
+scripts/audio/soundscape.gd,6233,"_ready, _asset, _voice, read_mix, apply_mix, prepare_kingdom, prepare_journey, location, _settled, _process, play, silence, _notification, close_game, prepare_mountain",e3e720ca903b5510d5e5b14c0a1d49071d6dd8d930ccdb8cd593f9ece37d9583
+scripts/audio/soundscape.gd.uid,20,,44f75970e3c7c6d8cadd2beb3ebd7bf1d54e01cd06bb1b59359070b22ca9f0fb
+scripts/camera/.gitkeep,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+scripts/camera/follow.gd,472,"_ready, _physics_process",c7db0bd1f36dc07333dabe4ab5d1099dbf007487f2b380fc5dca59f86c7bace1
+scripts/camera/follow.gd.uid,20,,afe7a6cb4e3475c88cbff4e746fe19b26add6bacc9ed211cc300b2cf95565312
+scripts/chola/actor.gd,2596,"cell, _ready, _process, _draw",510a12f0380b48b1604c8e2e5a129d110690ecdbf3e320f169683a5ffae455f4
+scripts/chola/actor.gd.uid,20,,35c27315fa4706c5406b6e43799296ed5d257dd18f9c2a752d4c024132007805
+scripts/chola/dialogue.gd,1007,"begin, input",105002847be899ebaae2f90948b50cb30811bcd555de083b9e5633399df9bf37
+scripts/chola/dialogue.gd.uid,20,,eb48638689425f63d9a496a18a2d4273aa7e303942069c497458fe2575abea58
+scripts/chola/guard.gd,3421,"setup, enter, _strike, _physics_process",f4c585b3e36b1a9c335e8e63a385449fc5790c18d226e11d2d395bf9d42b5916
+scripts/chola/guard.gd.uid,20,,e690bf532c0d125c95cabc1059bcc682c3091e5b0fe524e26dc85b1df01f6e0b
+scripts/chola/hud.gd,2500,"_ready, _process, line, _draw, dialogue",24bd2480f469106a3cf1559291f92bc0ba652308b53a688f01506068c9b3c4a2
+scripts/chola/hud.gd.uid,19,,d7fe2525c1099e8cb4342976ec2ddc3ed85a74377fda8d2086c87599373843ad
+scripts/chola/kingdom.gd,10194,"_ready, actor, block, prop, _enter, _physics_process, _unhandled_input, _finish, _reward, _draw",f6ea471166f5f460303f85c00c4296bae38afe4197428717aad22995d6dbaaac
+scripts/chola/kingdom.gd.uid,20,,5e6323f64e6c48736ae8d712e18718ecc8b1d7ae01c11e2bdda1c2158b633d04
+scripts/chola/matte.gdshader,231,7 lines,2ae01ecd0714067aaf0a64b8b7d22fcd3250e3aed4b9e464cc51a7310b26f0a3
+scripts/chola/matte.gdshader.uid,19,,517a4ca7582ba3b2d505175f4a055371883be3a3758569bc5f778857fc453f1f
+scripts/chola/perception.gd,817,"clear, sample",b4091a5967f6a7039b3072c91bf2ce6f3e5fb2270083c5e16f94be267dd7a604
+scripts/chola/perception.gd.uid,20,,b203a59f737e4b8e8171705c4a41cc3a8daa53265843191be2aaec79d24f645c
+scripts/chola/quest.gd,810,advance,0119a9978dcc6a51a3235e89f74b7876b164b8066e514d8f6e28bc51446e58aa
+scripts/chola/quest.gd.uid,20,,bd1e7b675dde7e35aa36c7d8ba116d9b297337009c23a270b3d92e11099f48ed
+scripts/chola/sky.gd,1009,"change, _process, _draw",92b48d602e6e64424e9a04266125e252d0668ada4cb96d181909db1d2778e7e8
+scripts/chola/sky.gd.uid,19,,7f54cf470c44c2db8cfd6c68ab546f31ef08213173a286e367059f3077162f6a
+scripts/chola/stealth.gd,682,"_ready, _physics_process",18112cdc3c63642c3f89caea046516ba19fab5f54de6642a98ab86ae1da4fe97
+scripts/chola/stealth.gd.uid,20,,cd2f5c3fcd2fb9d6795d34c53370754c504f5d8c6d3a8525e3893ae0caa8b304
+scripts/combat/attack_hitbox.gd,1172,"close, sweep",db6e10275313438c1aad8bb016acddc95578966688e316145189ce4269247208
+scripts/combat/attack_hitbox.gd.uid,20,,1dd4415c654a579d00237b86bc44a38b06715467df87e81551c8236cd70ba354
+scripts/combat/combat_data.gd,218,duration,99b776127762c34cd4741d4264ce78ed94524adef568b6b7e756be9d87e7c56d
+scripts/combat/combat_data.gd.uid,19,,0b97cc7e42f1deeb85f865ac82864f3d36dde75241b185c1d022ef1b20711c51
+scripts/combat/damage_receiver.gd,455,take_damage,67c0f5d3059fe29661b4d35b86f06cc8f162532fe042787385c0ab8fbadbc447
+scripts/combat/damage_receiver.gd.uid,20,,9455a9677e21446d52dd9c20175fd6131819b3a1426751091ecfbf6ffb4f2e1c
+scripts/combat/encounter.gd,5078,"_ready, _burst, _unhandled_input, _physics_process, _process, text_at, gauge, _draw",15870556cf0d27d19839dc5044b707d5cae96fdb6bb3a96a463862f619f3cce8
+scripts/combat/encounter.gd.uid,19,,3f731f0fd938aa3175d66d2252eab2e1c5120be1243ef106cc6a0962be4927c6
+scripts/combat/training_dummy.gd,1590,"_ready, _react, _physics_process, _draw",967cb365a30f2e2eb0c830de6b940f16e79e64793f8df5b6641c93d16fc2f011
+scripts/combat/training_dummy.gd.uid,20,,0be9e4eaab87591e86a137dff897e83ddeb8c033cf47422d5405fe26acc80207
+scripts/combat/yard.gd,2901,"_physics_process, _draw, _ready, _unhandled_key_input, _on_hit",55c0b077a8694a3c950436156b0f9b4fc52d92a208107de6d3ff7803bc779f10
+scripts/combat/yard.gd.uid,19,,d4f0ecbb5d1ecd83bef2b311ee6a1d5acba5d74677e002a44f6d1036dec6a419
+scripts/enemy/creature.gd,4770,"_ready, enter, _wounded, _physics_process, _strike",e7f58b04c5e2b19b101d21c526a56f8b31b80b6f4fc5b5e2f7fbadc616195854
+scripts/enemy/creature.gd.uid,19,,ebafb3f9dccbecb1fa8a9d095f5836dafddea1cfe6c8a17b99e92c88be3a567c
+scripts/enemy/portrait.gd,2582,"_process, _draw, _ready",44218de29782d1e2e9e0e5aa099cf73c2ad3cdd0708a7de00bcc25feaf2a251b
+scripts/enemy/portrait.gd.uid,19,,02c90da9358555be381f16c737850501c53920493f497282363999c1c7339bf7
+scripts/input/controls.gd,7185,"prompt_family, _ready, read_settings, save, apply, dialogue_prompt, connection, select_device, observe, label",1b0a62b0f5ee864f590ace04cb4699bea78b02907241fd36ec153e8af81fc323
+scripts/input/controls.gd.uid,20,,3bb3d5b99d6de3a21c1f71abb2c57b322406192f61f1a199278a1b1c4abd38a7
+scripts/input/haptics.gd,2286,"_ready, _connection, _check, pulse, _process, stop, _notification",1d80b68b6aba22028ea0339c323264fcce45b38a42bea266c87747012df2ecd3
+scripts/input/haptics.gd.uid,20,,bd1ee30892df712b68558b5dbc91a80123ed2a15ba7e66c2aeed3614ccd7dc7b
+scripts/journey/beast.gd,2057,"begin, _physics_process, _draw",8e20c2871c443ae23dc39cb8194cc1d9d8a518845885e3ca62d38ef47da51710
+scripts/journey/beast.gd.uid,20,,d1baca99d96f343fdf356c8195b4d93ca85d546de528e28d9cd3d82bd0acf941
+scripts/journey/expedition.gd,10588,"region, _ready, block, land, vessel, call_at, reveal, checkpoint, retry_sea, landed, jump_prompt, enter, ambient, _physics_process, guide, _unhandled_input, _finish, _draw",a0b82879ac5abef7e76d0c478d21a90c94e39847c7a567437b8385bb5138d9f3
+scripts/journey/expedition.gd.uid,20,,6ec2a264dfee2f6760a265c806e6f2635f751382fe9e4b0c9acc1e025529785a
+scripts/journey/horizon.gd,1397,"change, _process, _draw",57e4e94aca57f17b0b84eb2b09e3e983b1b1afaa6f2572b8d01e7fea92c18a6a
+scripts/journey/horizon.gd.uid,20,,2ee7e09668cf1745091926562b1f33fabdcb306e4afb978d307810dcd802f5eb
+scripts/journey/overlay.gd,723,_draw,398ee1855f7865f62c78f8656b9d87bc0e14a3060a82c83082222dc10645dc07
+scripts/journey/overlay.gd.uid,20,,ec529efa53460107b38fedf76a0fe1fe4a3acc2bade83bff521e2e3a6fdce47e
+scripts/journey/queen.gd,6120,"cell, _ready, _physics_process, _draw",459ff6469f6ed17a945104329a9f4d6b9f4d221aee31d0143486bd81fe633bd6
+scripts/journey/queen.gd.uid,20,,4ad552b04d95fa0feac6478437277c19de1efcca5fbb5d4a2dc88b5c14723bfd
+scripts/journey/story.gd,2525,"start, finish",85f0e417fdc60b5b760ba9fdb4f08a0490fa08d17742fdbf54f484196a16d6a2
+scripts/journey/story.gd.uid,20,,f429233544c3bd6e40f557571106192902c6aaf86847857ca3cd971604b83277
+scripts/journey/vessel.gd,2096,"setup, aboard, cast_off, _physics_process, _draw",4da87f858df8e170d6e1cf040a36bd79e50351aeeba4b5f4cd7cdeba938bf14a
+scripts/journey/vessel.gd.uid,20,,f63e307b806db37c1464b5912cdf156e06af8f72b50a7555b28af2a48ebe4f89
+scripts/managers/.gitkeep,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+scripts/managers/terrain.gd,1920,"_ready, _draw",102672563d8565dc29793ede1f7e6b6435f8798fbefff0cb5693ae28bf9480d3
+scripts/managers/terrain.gd.uid,20,,d4304d5569a40bc3dffc8194a539a395dc49d1a99e1580af0c06a9af55c8e05d
+scripts/mountain/archive.gd,2523,"path, read_slot, load_run, store_run",2ca062ab08ab34b250c68b53bd4768d1dffd49a9ec4e50312bec943308ed2bfd
+scripts/mountain/archive.gd.uid,20,,1282d17d42cb45d3626a3130c7227dc9c20ba54e244826b3a2e676b2a72c9288
+scripts/mountain/gallery.gd,1617,"_ready, above, focus, hint, touch, _process, _draw",c98f6ff08fa9743fff6dbdc7e910639a7433493a865730ef3061c350f89f7ed1
+scripts/mountain/gallery.gd.uid,19,,846ed216f428e4491af573bf4d90ebdb6810dd08a4bb449f9e5a4b85d043c0a3
+scripts/mountain/hud.gd,747,_draw,de794c37465308b09ea1008419a4218792fc29018a628ab098a75f5fd6791b31
+scripts/mountain/hud.gd.uid,19,,74359a80b3b0e91bbd724b9cf0d93002da7f96ba2fcbf8dd038b925172ad8fbb
+scripts/mountain/icon.gd,3060,"_ready, _process, _draw, pose, paint",4f65bfd7db426ec23b4f303d11ce160349154da4f1b6724c8763db2badd814ea
+scripts/mountain/icon.gd.uid,20,,4dd6247268bfe8bb31c7b60b364c0b7e3223781259b3381c1dac64a4ed202afc
+scripts/mountain/inlay.gd,2203,"display, _draw",b8d27740329a3a09d299117a97f18b2c37eeaac0fcb3c25b30714613cff0ed67
+scripts/mountain/inlay.gd.uid,20,,f25ad9f602fd805b1546104ccda5562c964d9077c04a53dccef8a0857c302fc7
+scripts/mountain/memory.gd,3241,"_ready, focus, read, _process, _draw",61da64dc36006eea28c166b7b49c84f453c357aa26995ae810f6b363564fd421
+scripts/mountain/memory.gd.uid,20,,76347e4f63b55836914f4a1b8281e621ba2138fdbe0e9a5f66c93700e021e383
+scripts/mountain/motion.gd,1275,region,b0d35f0c14589b74b8d1226c662f5f8357fb9a4e21b2436f4a9dd151f6d83fc4
+scripts/mountain/motion.gd.uid,20,,33b90c1b247296c326ed3f37d2c3a9dd859f0d4c344d25a8e07e8395b85ea537
+scripts/mountain/region.gd,10017,"_ready, companion_target, danger_near, _physics_process, checkpoint, write_point, respawn, replay_chapter, replay_guardian, call_at, _unhandled_input, finish, prepare_audio, ambient, _exit_tree",300c1d7abf65977dd685a1dc1bb392eb79da0a2bda227901cea7bb08e3d33281
+scripts/mountain/region.gd.uid,20,,7635ed075682bca0cdad4a9d5873767ee1242e0bbc327baa9f2746247f17de34
+scripts/mountain/sluice.gd,2845,"_ready, focus, turn, _physics_process, _draw",2fcf14dd6c07f20ed170db6ace293754d5f6c620b117296928ea969f85fe7b06
+scripts/mountain/sluice.gd.uid,20,,0db794c4141ca50aa6cdb2d384427308a2b60ea28f69c7b86be13d582e8d5324
+scripts/mountain/terrain.gd,5715,"_ready, body, slab, dress_span, landscape, greenery, relics",bf092a7432ff3a50aca33b61b8ac133c94cdd2c23de0cf20edbc92ea6abddc7d
+scripts/mountain/terrain.gd.uid,20,,c86efbab7a8e68785e248b44ecaaab6b6c2bba01d181def4b770a28bc910412d
+scripts/mountain/vista.gd,3945,"_ready, _process, _draw, decor",6567b9599c3cff4359284678cfa75444323d9479f73398d45ff3a4c1d48afbed
+scripts/mountain/vista.gd.uid,20,,72b69ba85de5e410384c971aa9e7626421aaa257a56f56969117f38a63ad50c7
+scripts/mountain/warden.gd,4002,"spawn, _ready, enter, _wounded, _physics_process, _strike",6a5eecf3d6505adbfa2e6972212c49e158932e39eaa384f39a035b616d32bf7d
+scripts/mountain/warden.gd.uid,20,,6a2ed8469ce1739e2a363290fb250671679f8ed3e9e9181e31f72855c3b9441d
+scripts/player/.gitkeep,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+scripts/player/arulvendan.gd,2531,"_unhandled_input, _physics_process",142e173c776753d51d1a9f5972a49584bf42f242fd1ce1c001ce4f8150899c92
+scripts/player/arulvendan.gd.uid,20,,13e060b1719acdb9af2f25c920cddcfcc1aa8e15e3f3fb2ac4d7c8145afb6bf2
+scripts/player/combat_controller.gd,2288,"_ready, _connect_hit, _unhandled_input, _begin, cancel, advance",ef48942116216a695c2d7318a4a9679d87bc638c1e73c2c28fd76f5d414ac190
+scripts/player/combat_controller.gd.uid,20,,c10ffe02302a40de2b7ec7474e7548e5c48e65f0db9ef3dcdda6e6566d6fc4ee
+scripts/player/dodge_controller.gd,830,"_unhandled_input, advance",974a11cbd01d5a778d5f8305077f57ee1dddc8903f72356d5b8ff14edcb411c9
+scripts/player/dodge_controller.gd.uid,19,,d85a9d68708c8bc64f23f6ec0506a76ee2805c48b397481c78fc90d9c04a48e1
+scripts/player/figure.gd,7034,"face, _ready, _play, react, _process, _set_frame, strike, end_strike, _draw",6c0612759777cb76814a2ad2316d3be0caf2d635c4944007151019474e33f799
+scripts/player/figure.gd.uid,19,,8284ba1e786e5b7500effac57f1f0dcc64aeb0b85c0c2cf7feddc2165c8fb341
+scripts/player/frames.gd,1347,,4fd2146dd0e4dbac95603b796673c7a963037794f4962112e8d76eb04ab5c77d
+scripts/player/frames.gd.uid,20,,22b209ec8aac4964b6c79f797cc031a45092f848ef57339cec5c9012f4f40300
+scripts/player/health_component.gd,1363,"_physics_process, take_damage",a0149201d5111197e3daed6ba42334467f850245327d7bedfeabdd5a93d96498
+scripts/player/health_component.gd.uid,20,,3266c34efad2585e244baa18fb65090f2d113b5b360282126babcba92b42b953
+scripts/ui/.gitkeep,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+scripts/ui/menu.gd,15640,"unavailable, _notification, _physics_process, _interrupt, _ready, _label, _button, _mix, _adjust, _controls, _refresh, _trigger, _prompts, _swap, _keys, _zone, _rumble, _defaults, _lost, _step, _process, _input, _toggle, _combat, _start, _restart, _title, _unhandled_key_input, _expedition, _chola, _living, _forest, result, _mountain",cf9e749f4466b7fcbb6c99f51a08b7d711adf7b58886e0ae7aa6e1ecf9c49f02
+scripts/ui/menu.gd.uid,20,,35ca32b822476f4f40c424d3eee9a10cc6e8471dc36596f5f29847b9119dcca7
+scripts/utilities/.gitkeep,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+scripts/utilities/forest.gd,1911,"_ready, _process, _sparkles",745c937298a0a49c5e5b558ff706d399de825f731591c1c94323fd972253503d
+scripts/utilities/forest.gd.uid,20,,7758ae30e6f48ef399a393cfdfbbed1a5694fff78cfcca149f1419f8345ba5c0
+scripts/wood/art.gd,619,stamp,37cda3e65c3ec0e9a2ab621d4b6d65333e8e3d31462df13687787ea369472b44
+scripts/wood/art.gd.uid,20,,ac75fc7b79a51ec3aa91dbb6cb5fdf5937181fe89835393a0018fdde15985680
+scripts/wood/bridge.gd,2946,"setup, step_on, _physics_process, stamp, _draw",b90457f749c9af71180fda39d438ff3892be8e1f30347abb6ab2617d77466b67
+scripts/wood/bridge.gd.uid,19,,bab08143c1b435a804fc1ab659a30527077cfcbe49c3e3e26a4b2ed5ddf7ad83
+scripts/wood/forest.gd,10402,"_ready, _spawn, notify, call_at, collect, respawn, _unhandled_input, _physics_process, guide",5440c2406ad2b912687122c8a3f4fb2a8adca2741fdfdc3f143cda90eca5c3f7
+scripts/wood/forest.gd.uid,20,,35bfb83f61aefa6c2afcbcc4a1e12a704b28bac44d71e1868fc29e70ca19ca0a
+scripts/wood/garden.gd,3660,"_init, _process, light, _draw",3f5b5fecb7508d8b9f6cfd504754fafbfbc7f6a2c20fdf5d389a38cf7c5ef45d
+scripts/wood/garden.gd.uid,19,,285a656f846b644124e209cafc5b7d1a08282de2d9db566ab8a67402e9a3071d
+scripts/wood/hud.gd,2107,"_process, caption, _draw",d1f8c02d0aaa5fc9d4e0a0fbf4381ca0a1c6a604a665283ec1153b1112b74db2
+scripts/wood/hud.gd.uid,20,,7c27f8dc16ed8da49a61f022fbe8961a45aef76f93c725ddad48faba04e54445
+scripts/wood/layers.gd,2199,"_ready, _process, _draw",aa09f87383d1cf8673097e82b68e99aedf64eced44005c2ce9e3774ea235ef54
+scripts/wood/layers.gd.uid,20,,8bdef1447c6956045e0721046cf1d63cb54dccac0f2477f91b5f92477abcd38a
+scripts/wood/ledge.gd,2570,"setup, reset, step_on, _physics_process, _draw",f4ce588e6447f5d54c13e8ef360147ae1f41832f8f4e0d3328a804ba30c7952d
+scripts/wood/ledge.gd.uid,20,,3a318427eb56069e0db2d7998f468c5da8a704427d196e4e5a61f3d6139be1ac
+scripts/wood/path.gd,1804,,000dd3e7dce7be2eca37bf3807901e97f239646cad3d5d0ca97655e4c9c8eecf
+scripts/wood/path.gd.uid,19,,cc4c5951815d687cc7dc0e98c79a18fc6ad3934ea7f9e496535355991aa03a9e
+scripts/wood/raft.gd,2640,"_ready, reset, boarded, activate, _physics_process, _draw, draw_ellipse_shadow",1181bbb81c39c920ed011c746b16b74ab4c64d60f41071f10adede58c0a3543b
+scripts/wood/raft.gd.uid,20,,b5de598760a4532f3359c78c7cb68e5483c8c5d98955df1ee25c97c9ed6bef3d
+scripts/wood/traversal.gd,2003,"animate, tick",70cf755224764f5c759578dba01274dcbc3a6100ef9f7a757aaaed63951b49a9
+scripts/wood/traversal.gd.uid,19,,2a9e2890e150115b3c6d2c74cdd133c59a604117426f18d9d3c58550561dae2d
+scripts/wood/wildlife.gd,4179,"setup, change, sound, _ready, _process, _deer, _bird, _langur, _draw",23d57f3c0f632f6798b4ea18a40bf4ab68f0aaa8c3673a1816b0dc4bd1a5816d
+scripts/wood/wildlife.gd.uid,19,,780c81694ecedd59ede0c64d78b175638fb3e7940f58adc161c084335dc1a4ab
+scripts/wood/zones.gd,3953,"_ready, enter, _weight, _process",13279976cf9347ba768c41d8bf5d2a8d3bf38ae2987e2ed033d46d0984046236
+scripts/wood/zones.gd.uid,20,,445cdab7e940c0faef4ef2a33fa6ffa2fc5d29593a0bc6bcea9dbc8f81e54dfc
+tests/accept.gd,1657,run,aecc17f076f151b2beb8de1d79e281b242acfdbd9615b346cf53b08197be1fb7
+tests/accept.gd.uid,20,,a63cfcc1f91b19ad059292023f0087a6a32d4a76714cbe7ee196fb0ea045c4a4
+tests/archive.gd,2002,run,6c0f2c7b9547e97eaf9bf8ffa2267379bbab8d23109804fdefef5f0c95423a5a
+tests/archive.gd.uid,20,,0fe6210e61082db46495c40918885ccf77437b058363b9c89e31c65e9ada0361
+tests/chola.gd,3017,"action, walk, speak, run",a6992ff7a03765d064bb3c47ce8e74b7c11ffc85431b453f0b845e2a96072915
+tests/chola.gd.uid,20,,58603af3da30ae59f2ad7d8079a017b96f2985aa20d6491609ee06658a58cc66
+tests/combat.gd,4232,"bind_yard, run",508a569639bc65d08ef0ab237d98354f8032134c2a79a4f09e1dc82b16a86914
+tests/combat.gd.uid,20,,ea2f788546e7e6ffb0ba72ec6eeaacc96ee16998cd279e2b9a3932387b1d0fd5
+tests/controller.gd,5436,"button, press, stick, run",bbc59536bd45f971d8c1366746716cdedf742d34d7069201a3ac9d6ad0aec83a
+tests/controller.gd.uid,20,,a8044aede0c4654d10a74a31b5d3ef2aa849b63df07b6fcfdfddccba163bda3c
+tests/crossing.gd,2118,"travel, run",d3e31dfad6f42bcf72f15220b6b5de823a0d5b5d797a6722dd3b2d3c8e8b6c32
+tests/crossing.gd.uid,20,,e4e6728cb205d42c32fab8e704372f1b66781e2880c4709027099cb18f9ccaa0
+tests/expedition.gd,3701,"tap_action, walk, chat, leap, record, run",51b46399775f900c231ebaa3dce45fd844b4c4c8293a9368e844725752397781
+tests/expedition.gd.uid,20,,e42d32f038fad7bee9757d36b01950ee5d7a0eebf81e6972cfe66007e00ca52b
+tests/families.gd,1206,run,52b88b01206d119da3a54c08ebd2c4dcc42f3af5bf0380b92ece41711082f2d4
+tests/families.gd.uid,20,,26caf685db2f4a941b741eadb247079dc96c7f26254ec88aed8789d5373e14f6
+tests/feedback.gd,5566,"run, edges",3aa7ee3354981240e83d32e0f5f9014a00b70af35a675b80dbc214f4d436cabd
+tests/feedback.gd.uid,20,,40b96ae623aeb1713b984378ff4c8f3f26082d4985773f4db27c476e981c40f5
+tests/film61.gd,1589,"measure, capture, run, finish_suite",73950afe77084411a50c28f27468cf00d90f95ac995a0ef4b0b9dad36cc2d548
+tests/film61.gd.uid,19,,c25487959e4d9fc85476b01a8a5f0a7530e05c6d60c44eafc899b1827f4cbb7e
+tests/gallery.gd,1290,"pair, contact, run",c12b5a9e7c494c912b24e33a9273d3b3ca13e9e2053e7b70d0a29fd9747ea02b
+tests/gallery.gd.uid,20,,b10d3a173f714951e175ba9d4fdd0d0cc86953e5df5a1e72c49f51354127ea73
+tests/gate.gd,959,"_initialize, run",7f2312878b26d0433b44c5d1f15a0ef06e405a98575b801787d8783c14582ba2
+tests/gate.gd.uid,20,,4bdc59df6769925f55f9d782f536e249d78cb27271c7dd18b9aa60a5d47921bf
+tests/guardian.gd,5955,"bind, load_level, until, run",c5a518646bae08c519620542bc6b14deb5c28661ad8aecb03ea22cb2a771ae15
+tests/guardian.gd.uid,19,,3c360f461693cebb7c1a7ed82c5139570b41d0b802275b8d1bb435b32a23fd2e
+tests/journey.gd,1536,"duel, run",35ef9e0b45d0852cb5809258b68a8b8057423c6000bea0ad5847ac7bc87f5282
+tests/journey.gd.uid,20,,0c81f1d4e1f76a387dbe7e57b3b7258837913c29b3571abce01ac6ae759d9078
+tests/mix51.gd,1079,"_initialize, run",de3495ef812f3eeaac70368fce0bf5c84c693eb51d723b4a3175bba21cb1f6e0
+tests/mix51.gd.uid,20,,597625944eb710546b0fe7ca325f5c28dbfcc8b0cf09dd9e9fb1e67bf5ab9799
+tests/mix6.gd,1010,"_initialize, run",4af0d18d7ff74a3df6073e9d959329541ae9aaf15fa4d5d1a3ef91c71af7645f
+tests/mix6.gd.uid,20,,1a9b8f32b3171bfbde788005de4176ab139549ac718c05d6714642d6b5770d18
+tests/mix_check.gd,4290,"_initialize, verify, wait, reset, peak, run",91472254de9c1a45ac50672512beedaa97e7630aee0735b8a6fa980cf28ef188
+tests/mix_check.gd.uid,19,,35a66631b4721054492c44e5b0cf8a3f5f0b2146b96216229b88e3f56df44cf7
+tests/mountain.gd,4545,"speak, battle, run",7954b11d3cfdc84f408d8a83f24e3dda86998e348fe918ef6d67b53d3e3e365d
+tests/mountain.gd.uid,20,,1e85b00a38da89b483fdb4af9280a3dc44b9cb8f594956316ba2f0187d16f9b5
+tests/mountain_keys.gd,477,"button, stick",7658d201c4a6e4c4071dae3a89310a921f4ace725b7583ab0408b7c74694f76c
+tests/mountain_keys.gd.uid,20,,40e10d38e848a96f5893bc730122b55a5a4f93bdc232f5a59c3461dd52777b02
+tests/mountain_mix.gd,953,run,9ed00f200d687ce455edaa05858be6694461242b64ed727830b52327b808ebd6
+tests/mountain_mix.gd.uid,19,,e7cee9b665e6d310b5e572aa144c7468706d0d248a445ba0cf97259e2b863e29
+tests/package_chola.sh,1128,28 lines,efde42498a18050ad75be9f22a47cfc98116814dcb9e40eb3dbd46d1c0ea60ba
+tests/package_journey.sh,1128,28 lines,6afb92c5d79c98c1d35ae21756b9ef408b25ae49d28113fe23589288da78f762
+tests/package_local.sh,1597,39 lines,46354cf1f016139473c29234c53859db822e7cb7be1b89e117c292207f497619
+tests/package_mountain.sh,1128,28 lines,5216177c0a81dbbf9858d3787c73a6e94a236ed6cea25d5597c845ab54f43516
+tests/package_quality.sh,1733,43 lines,e93d08a2eca74ee01b58ce571157f8d4420a5b689a3f2791e7a499125605cce0
+tests/package_refinement.sh,1530,37 lines,1f0f18dcd6aaeea40f6051e144756abe496b1ebaac2a88b2c52ae12b1017703a
+tests/poses.gd,613,run,260ffa4bc283917084b921882f13e96caa16e7ca5a3de1382e3c1bd0a397395a
+tests/poses.gd.uid,20,,83f89ab328007a5dd59085b22217f29a4cf1f3fef99b1874c4ee6f04102c97cb
+tests/presentation.gd,2343,"settle, run",32b05b6e5560aa8b448d52050d32020a3945acd05be0997e39b631d7008349ff
+tests/presentation.gd.uid,19,,c1581f295c5844cc8430192d84e0a9dac5797ef984e433bc22f7785e6d1bb3fd
+tests/quality61b.gd,1859,run,556154ac781d638398b07e22a76a23cba2ee5cc392d4c06055ca94a81bfd4b2d
+tests/quality61b.gd.uid,20,,0af674ca46459832e5467ca5e2f6911fefa3cf8a447e25a032272e08672a6f87
+tests/river_journey.gd,1470,run,3733ae80106e5a8fa2fd199f6dffe64ae9003552d1555e7dc96c9a66fa39e44a
+tests/river_journey.gd.uid,20,,4d6629ac48495958b67f18c10faa04d903bfc1dea18a2c86fc247ffb3526ec92
+tests/scale51.gd,791,"_ready, place",f23a00b300882cf36ac98743c82b2dacf374a8c912e0c51ba6fae0805f37895f
+tests/scale51.gd.uid,19,,18f80b5fdca8caf1b1b3bd58e9c0c07bb4244d730dad43a07322960700c83fd0
+tests/scale51.tscn,293,Expedition / Lineup,25e25f02d350eecb8c165956c2911077df52686fcc6989dad1bcf0fb573f8434
+tests/shipwreck.gd,958,run,5101909b990f6c0ce6924ff8344f8779c0cd02568c7b62612ef95de3f80fd525
+tests/shipwreck.gd.uid,19,,5f65de302acac2c73840ec2d7f451b1714399845834f9d7191fd3522a645d057
+tests/spacing.gd,999,run,4b724cf6cad787d7bd01743a9c1d143b9c8a357ffdd943ee5cd586baf7c69701
+tests/spacing.gd.uid,20,,74fd33d4ba797869c35c931b5e99444c011fde8bf2b51aaf873358cc4ad3a930
+tests/trail.gd,4568,"_initialize, check, ticks, key, tap, photo, run, finish_suite",34ffd99ad9c8252d37179f1e87bc356a7c5dd16eeb4d82f16bb6790ce3a8cef1
+tests/trail.gd.uid,20,,9e578eb9ac4a528ff488f39c8b7155b7cbfea998dec5f2469093a33b482c0906
+tests/travel.gd,4615,"place, run",2990110206bab4fa4e6fa13de04b866418c69dcbd4620a444d80f497563b4005
+tests/travel.gd.uid,20,,ed00aab590c12ffa5a139226aad5bda5d8196b0f7ca392045a5b34941c9a5ad8
+tests/verify_refinement.sh,1064,29 lines,c22b41e7e44617603b0621f9548957f1a78da0bac3399776fa66e8b0859d382f
+tests/watch.gd,3105,run,96a0dd05e959bd57e104e1ceb91fb5b07cf782234572eab726af1621c2dedf14
+tests/watch.gd.uid,20,,d290166efc379386b09918f85e1a3e16a9c4d605b10050ec95cf849c3d7678e1
+tests/wood.gd,4703,"place, run",20ffb2886aa953050023cbd442d463e767f6865321c01849345075ab92888858
+tests/wood.gd.uid,20,,f9533d479a018e05fde736df95667f5d1055553989bbddc6e29e498a25751cf3
+tools/.gdignore,0,,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+tools/score/encode.py,2726,63 lines,6c9f1bf131b691e2cb29ca5558c70140218f64acbfa971d7ba9907274423ddbb
+tools/score/render.cpp,12443,292 lines,024a66c74c09a3f2c4f0f43b08a7bf66bc083128b4b05302c25c707d15a84a2c
+tools/score/wild.cpp,2163,59 lines,953e3bbb5fbc6051e7002fa4b0d69bf86b61a63d7e1ce010888efb6248423890
