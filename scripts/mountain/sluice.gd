@@ -2,6 +2,7 @@ extends Node2D
 const MARKS = ["Star","Flower","River"]
 const ORDER = [2,0,1]
 const ART = preload("res://assets/mountain/detail.png")
+var angles := [0.0,0.0,0.0]
 var step := 0
 var door: StaticBody2D
 var warning := 0.0
@@ -9,6 +10,7 @@ var fall := 0.0
 var target := Vector2.ZERO
 @onready var w := get_parent()
 func _ready() -> void:
+	z_index = 1
 	if w.seen.has(9): step = 3
 	if not w.seen.has(9): door = w.terrain.body(5520,-650,60,1060)
 
@@ -26,7 +28,7 @@ func turn(index:int) -> void:
 	else:
 		step += 1
 		warning = 0
-	Soundscape.play("grind",0.34)
+	Soundscape.play("grind",0.23)
 	if step==3:
 		door.queue_free()
 		w.seen[9] = true
@@ -56,7 +58,11 @@ func _draw() -> void:
 	for i in 3:
 		var p := Vector2(4690+i*265,410)
 		var lit: bool = w.seen.has(9) or ORDER.find(i)<step
-		draw_texture_rect_region(ART,Rect2(p.x-100,194,200,216),Rect2(ART.get_size()*Vector2(0.53,0.5),ART.get_size()*Vector2(0.46,0.49)),Color("80fffa") if lit else Color("a59080"))
+		angles[i] = lerpf(angles[i],PI if lit else 0.0,1-exp(-get_process_delta_time()*5))
+		draw_set_transform(Vector2(p.x,303),angles[i])
+		draw_texture_rect_region(ART,Rect2(-100,-109,200,216),Rect2(ART.get_size()*Vector2(0.53,0.5),ART.get_size()*Vector2(0.46,0.49)),Color("80fffa") if lit else Color("a59080"))
+		draw_set_transform(Vector2.ZERO)
+		if w.gallery.above(): continue
 		draw_rect(Rect2(p.x-64,154,128,37),Color("0e1326"))
 		draw_string(ThemeDB.fallback_font,p+Vector2(-64,-230),MARKS[i],HORIZONTAL_ALIGNMENT_CENTER,128,20,Color.CYAN if lit else Color("ffdc96"))
 	if not w.seen.has(9):

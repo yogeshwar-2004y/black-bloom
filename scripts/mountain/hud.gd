@@ -1,6 +1,7 @@
 extends "res://scripts/chola/hud.gd"
 func _draw() -> void:
 	if w.zone<0: return
+	if w.save_error: line(44,109,"Save failed · Session only",18,Color.ORANGE)
 	draw_rect(Rect2(26,32,395,50),INK)
 	line(44,64,"%s   ·   %d HP" % [w.ZONES[w.zone][1],w.hero.health.health],19,GOLD)
 	if not w.talk.pages.is_empty():

@@ -1,3 +1,13 @@
+# Black Bloom · The Forgotten Kingdom · 0.6.1
+
+Launch builds/BlackBloom61.app on the development Mac. Choose **Forgotten Kingdom** or **Continue Kingdom**. At the gate press Y, Triangle or E. Confirm with A, Cross or Enter. Select the physical controller family under Input Settings → Button labels if Auto is wrong.
+
+[Refinement guide](docs/refinement.md) · [Silent gameplay recording](docs/refinement/ForgottenKingdom61.mp4) · [Test results](docs/testing-report.md) · [Limitations](docs/known-issues.md)
+
+Run sh tests/package_refinement.sh with GODOT set to the Godot 4.8 executable after importing assets. This builds an unsigned local debug wrapper. Preserve older builds and quit the target app before staging another export.
+
+## Previous version
+
 # Black Bloom · The Forgotten Kingdom · 0.6.0
 
 Open builds/BlackBloom06.app and choose **Forgotten Kingdom**, or cross after the keepers’ conversation in The Queen’s Journey. Use Y / Triangle / E at the seal. Build on Mac with Godot 4.8 by setting GODOT to the executable and running sh tests/package_mountain.sh after importing resources.

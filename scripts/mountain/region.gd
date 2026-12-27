@@ -1,9 +1,13 @@
 extends Node2D
 const ZONES = [[0,"Mountain Gate"],[875,"Forgotten Pass"],[2050,"Abandoned Village"],[3140,"Waterfall Ravine"],[4320,"Ancient Temple"],[5740,"Sacred Forest"],[6850,"Ruined Fortress"],[8050,"Cursed Mountain"],[9300,"Mountain Sanctum"]]
+var gallery := preload("res://scripts/mountain/gallery.gd").new()
 var memory := preload("res://scripts/mountain/memory.gd").new()
 var foes := []
 var guardian
 var sluice := preload("res://scripts/mountain/sluice.gd").new()
+const Archive = preload("res://scripts/mountain/archive.gd")
+var save_error := false
+var base_hp := 100
 var saved := {}
 var restarting := false
 var terrain := preload("res://scripts/mountain/terrain.gd").new()
@@ -26,19 +30,23 @@ func _ready() -> void:
 	hero.traversal = skills
 	hero.add_child(skills)
 	var bonus: Vector3i = get_tree().get_meta("forest_run",Vector3i.ZERO)
-	hero.health.max_health += 5*bonus.z
-	hero.health.health = hero.health.max_health
+	base_hp += 5*bonus.z
 	if get_tree().has_meta("retry6"):
 		saved = get_tree().get_meta("retry6")
 		get_tree().remove_meta("retry6")
+	else:
+		saved = Archive.load_run()
+	if saved:
 		seen = saved.seen.duplicate()
 		hero.position = saved.point
-		if seen.has(0): seal.queue_free()
-		if seen.has(3):
-			hero.health.max_health += 10
-			hero.health.health = hero.health.max_health
+		base_hp = saved.base
+		skills.wind = saved.wind
+		skills.root = saved.root
+		seal.queue_free()
 		$Camera.position = hero.position-Vector2(0,171)
 		$Camera.reset_smoothing()
+	hero.health.max_health = base_hp+(10 if seen.has(3) else 0)
+	hero.health.health = saved.get("hp",hero.health.max_health)
 	queen.position = hero.position-Vector2(112,0)
 	queen.z_index = 4
 	add_child(queen)
@@ -50,15 +58,24 @@ func _ready() -> void:
 		foe.spawn(row[0],row[1],row[2])
 		add_child(foe)
 		foes.append(foe)
-		if foe.boss: guardian = foe
+		if foe.boss:
+			guardian = foe
+			if seen.has(10160):
+				foe.hp.health = 0
+				foe.state = foe.DEATH
+				foe.age = 2
+				foe.visible = false
 	add_child(memory)
+	add_child(gallery)
 	talk.finished.connect(finish)
 	prepare_audio()
 
 func companion_target(target: float) -> float:
 	if guardian and guardian.state not in [guardian.IDLE,guardian.DEATH]: return 9340
 	if zone==4 and not seen.has(9) and sluice.step>0: return 4520
-	if danger_near(): return minf(target,hero.position.x-162)
+	if hero.position.x>2440 and hero.position.x<2810 and hero.position.y<275: return 2510 if hero.position.x>2605 else 2620
+	if hero.position.x>3540 and hero.position.x<3830 and not hero.is_on_floor(): return 3505
+	if danger_near(): return hero.position.x+queen.side*165
 	return target
 
 func danger_near() -> bool:
@@ -82,10 +99,12 @@ func _physics_process(dt: float) -> void:
 	var next := 0
 	for i in ZONES.size():
 		if x>=ZONES[i][0]: next = i
+	if hero.is_on_floor() and next>=2 and not seen.has(10160):
+		var anchor:int = ZONES[next][0]+30
+		if x>=anchor: checkpoint(anchor,Archive.ANCHORS[anchor][0])
 	if next!=zone:
-		if next>zone and hero.is_on_floor() and next in [2,3,4,6,8]: checkpoint(ZONES[next][0]+30,int(round(hero.position.y)))
 		zone = next
-		Soundscape.location(SCORE[zone],2.4)
+		Soundscape.location("refuge" if seen.has(12) else SCORE[zone],2.4)
 		ambient(AIR[zone])
 		reveal_time = 2.4
 	$Camera.position = hero.position+Vector2(92+114*sin(PI*reveal_time/2.4),-171)
@@ -101,13 +120,38 @@ func _physics_process(dt: float) -> void:
 		if sluice.focus()>=0: hint += "      "+use+"Turn "+sluice.MARKS[sluice.focus()]
 	var site := memory.focus()
 	if site>=0 and not seen.has(site): hint = use+memory.PROMPTS[site]
+	if gallery.above(): hint = gallery.hint()
 	if seen.has(12): hint = "The Forgotten Kingdom    ·    End of chapter     "+Controls.label("pause")+"   Menu"
 	if hero.traversal.vine and hero.position.y<196: hero.traversal.vine = false
 
 func checkpoint(x:int,y:int) -> void:
 	if saved and saved.point.x>=x: return
-	saved = {"point":Vector2(x,y),"seen":seen.duplicate()}
 	hero.health.health = hero.health.max_health
+	write_point(Vector2(x,y))
+
+func write_point(point:Vector2) -> void:
+	if hero.health.dead: return
+	saved = {"point":point,"seen":seen.duplicate(),"hp":hero.health.health,"base":base_hp,"wind":hero.traversal.wind,"root":hero.traversal.root}
+	save_error = not Archive.store_run(saved)
+	if save_error: push_warning("Mountain checkpoint could not be written")
+
+func respawn() -> void:
+	if saved: get_tree().set_meta("retry6",saved)
+	get_tree().call_deferred("reload_current_scene")
+
+func replay_chapter() -> void:
+	# Keep the last chapter on disk until the new seal is opened.
+	get_tree().set_meta("retry6",{})
+	get_tree().paused = false
+	get_tree().call_deferred("reload_current_scene")
+
+func replay_guardian() -> void:
+	seen.erase(10160)
+	seen.erase(12)
+	hero.health.health = hero.health.max_health
+	write_point(Vector2(9330,122))
+	get_tree().paused = false
+	respawn()
 
 func call_at(key:String,pos:Vector2,volume:float) -> void:
 	if hero.position.distance_to(pos)>600: return
@@ -115,9 +159,11 @@ func call_at(key:String,pos:Vector2,volume:float) -> void:
 	Soundscape.play(key,volume*0.52)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("interact") or not hero.is_on_floor(): return
+	if not event.is_action_pressed("interact") or not hero.is_on_floor() or hero.combat.stage or hero.dodge.remaining>0: return
 	var site := memory.focus()
-	if site>=0 and not seen.has(site):
+	if gallery.above():
+		gallery.touch()
+	elif site>=0 and not seen.has(site):
 		memory.read(site)
 	elif zone==4 and not seen.has(9):
 		sluice.turn(sluice.focus())
@@ -130,6 +176,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		hero.velocity.y = -260
 	elif not seen.has(0):
 		hero.set_meta("reading",true)
+		hero.get_node("Figure")._process(0)
 		talk.begin([["Chola Queen","Two fins around a falling star. The lost Pandya court carved this mark. Our chronicles end at this very gate."],["Arulvendan","The same star fell above our well. Somewhere up there grows the flower that can save my village."],["Chola Queen","Then we cross together. Put your hand beside mine."]],0)
 		get_tree().set_deferred("paused",true)
 
@@ -149,12 +196,22 @@ func finish(id: int) -> void:
 		seal.queue_free()
 		Haptics.pulse("gate")
 		Soundscape.play("release",0.46)
+	write_point(saved.get("point",Vector2(360,550)))
 
 var beds := {}
 var fade: Tween
 const SCORE = ["heights","heights","refuge","crossing","secret","wild","fort","ascent","summit"]
 const AIR = ["breeze","canopy","breeze","falls","grotto","grove","breeze","breeze","grotto"]
+var filters := {}
 func prepare_audio() -> void:
+	for bus in ["Music","Ambience"]:
+		var eq := AudioEffectEQ6.new()
+		eq.set_band_gain_db(0,-4)
+		eq.set_band_gain_db(3,-1.5)
+		eq.set_band_gain_db(4,-3 if bus=="Music" else -4)
+		eq.set_band_gain_db(5,-5)
+		filters[bus] = eq
+		AudioServer.add_bus_effect(AudioServer.get_bus_index(bus),eq)
 	Soundscape.prepare_mountain()
 	for key in ["breeze","grotto","canopy","grove","falls"]:
 		var p := AudioStreamPlayer.new()
@@ -171,7 +228,15 @@ func ambient(key: String) -> void:
 	fade = create_tween().set_parallel()
 	for k in beds:
 		if k==key and not beds[k].playing: beds[k].play()
-		fade.tween_property(beds[k],"volume_linear",0.55 if k==key else 0.0,2.4)
+		fade.tween_property(beds[k],"volume_linear",(0.36 if k in ["grotto","falls"] else 0.43) if k==key else 0.0,2.4)
 	fade.finished.connect(func():
 		for k in beds:
 			if k!=key: beds[k].stop())
+
+func _exit_tree() -> void:
+	for bus in filters:
+		var i := AudioServer.get_bus_index(bus)
+		for slot in AudioServer.get_bus_effect_count(i):
+			if AudioServer.get_bus_effect(i,slot)==filters[bus]:
+				AudioServer.remove_bus_effect(i,slot)
+				break

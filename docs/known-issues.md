@@ -1,3 +1,9 @@
+# 0.6.1 review
+
+The unsigned Mac debug wrapper is for local review. No matching 4.8 release template was installed. One 1.91-second graphical stall and a prior self_list.h condition remain unexplained. One concurrent music loop check was intermittent. The quieter wind and EQ still need listening approval. Hardware rumble and hot-plug need physical testing. Use the prompt override when driver names disagree with the controller.
+
+The lamp gallery is a concealed upper route in the same temple scene. Generated poses use short transitions and limited frames. Fine cutout edges, foot sliding on unusual reversals, surface repetition and reflected background detail still need visual review. A checkpoint restores the latest safe snapshot, not every action since then. Earlier chapters remain on their original save behavior.
+
 # 0.6.0 review
 
 Unsigned local debug app with embedded Godot. Export logged editor help cache, ObjectDB snapshot directory and null image diagnostics. No missing-resource errors appeared on the tested packaged route. Physical controller labels may need the existing manual override. Checkpoints last within this chapter session. Restart or leaving resets them. No save migration. The region is a compact horizontal route with a loft and underpass, not a branching dungeon. Companion navigation uses authored alternate supports and may overlap on reversals. Enemies use single illustrations with procedural motion. The repeated stone edge, static waterfall plates with animated surface effects, gestures and original temporary audio need production review.

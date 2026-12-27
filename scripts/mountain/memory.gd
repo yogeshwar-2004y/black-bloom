@@ -1,5 +1,6 @@
 extends Node2D
 const PAGES = {
+	7:[["The kiln keeper’s niche","A moon pearl rests in the wick. Beneath it someone has scratched a list of names."],["Chola Queen","My mother’s name is here. She kept the lamps lit long after the court called this place empty."],["Arulvendan","We’ll take the pearl back to her."]],
 	4:[["Keeper of the kilns","All the doors face downhill. We meant to see our children coming home."],["Chola Queen","Who led them out?"],["Keeper of the kilns","A woman in your crown. She taught them the order of the sluices. River, then star, then flower."]],
 	5:[["Arulvendan","When the well went black I let my sister drink first. I thought it was only the shadow of a cloud."],["Chola Queen","You’ve been carrying that alone since the coast?"],["Arulvendan","Until this moment."],["Chola Queen","Sit beside me for a little while. I’ll keep watch. And when we bring her the cure, let me meet her."]],
 	6:[["Inscription beneath the shrine","Two courts cut one channel. When the sky opens, turn the water into the roots. Never cut a living stem."]],
@@ -22,6 +23,7 @@ func focus() -> int:
 	return -1
 func read(id:int) -> void:
 	w.hero.set_meta("reading",true)
+	w.hero.get_node("Figure")._process(0)
 	w.talk.begin(PAGES[id].duplicate(true),id)
 	get_tree().set_deferred("paused",true)
 

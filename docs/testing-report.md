@@ -1,3 +1,30 @@
+# 0.6.1 · Apple M2 / Godot 4.8
+
+## Functional checks
+
+All 20 gameplay suites passed at fixed 30, 60 and 120 FPS after reruns. Each rate produced 654 checks including 60 simulated gamepad and 60 keyboard mountain checks, 2 spacing checks, 9 pose checks and 11 prompt checks. The first controller run at 30 expected Auto immediately after PlayStation. The extra generic option now has its own assertion, followed by the original Auto assertion. The controller and mountain suites passed again at all three rates. The earlier Sanctum recovery test still opened with Y and 120 HP.
+
+Separate engine processes tested an empty archive, complete playthrough, restored completion with 34 HP, both skills and 110 max HP, moon pearl, solved sluice, fresh boss replay, checkpoint restart, fallback to the older generation and two invalid slots. The archive fixture was separate from live saves. The normal Mac app opened the chapter and created both live generations. It was left running. The full automated relaunch used engine processes, not a forced shutdown of the live app.
+
+The earlier 49 close-contact ticks became zero in the corner reversal trace. Blocked-lip recovery reached the upper surface with a maximum sampled displacement of 9.94 units or less at 60 FPS. Both travelers reached the loft. Checks exercise traversal through the nine regions and selected reversals and obstacles. They do not exhaustively cover every configuration.
+
+## Rendering and playback
+
+Two graphical QA playthroughs completed 60 checks each. The Apple M2 used GL Compatibility. For each run, a 32-second wall-clock window measured frame_post_draw intervals at Waterfall Ravine before capture. Timing covers that location only.
+
+| Run | Intervals | Mean ms | Median ms | p95 ms | p99 ms | Worst ms |
+|---|---:|---:|---:|---:|---:|---:|
+| First | 3557 | 9.00 | 8.39 | 11.39 | 11.84 | 1909.67 |
+| Second | 2708 | 8.38 | 8.35 | 11.34 | 11.62 | 33.85 |
+
+One long stall remains unexplained. The second sample covers about 22.7 seconds of consecutive callback intervals within its wall-clock window, so no sustained refresh-rate claim follows. The second playthrough produced 1,205 recorded samples in a silent 1280 × 720 H.264 file, 80.334 seconds at nominal 15 FPS. The video is a visual record and does not measure frame pacing.
+
+The packaged game.pck passed 60 headless checks using an external flattened script. The standalone Mac GUI opened at the gate and reached Forgotten Pass. The final isolated export log had no errors. The previous help-cache and ObjectDB writes failed under the restricted editor home. RichTextLabel null-image errors appeared during editor error reporting before resource scanning. Giving export a writable temporary HOME under /tmp eliminated all three together. No runtime scene load errors appeared on the tested route. The previous self_list.h:56 condition was present in old standalone logs. It did not recur in the inspected 0.6.1 output. Its cause remains open.
+
+## Audio and input
+
+The 41 existing mix checks, ten journey loops, two mountain loops and five combined mountain mix checks passed after reruns. One concurrent heights loop check failed with nonzero signal. Both loops passed three consecutive isolated retries. The driver reported PS4 Controller and rumble capability. Simulated disconnect, reconnect, pause, keyboard switching, three prompt families, conflicting names, override persistence, toggle and haptic profiles passed. No physical controller identification, unplug or vibration sign-off.
+
 # 0.6.0 · Mac verification
 
 Godot 4.8 stable. Before expansion the earlier route reached the gate but had no scene change. After linking it, expedition reached Mountain with simulated controller and keyboard. Inspected the gate and two climbs graphically before expanding the terrain. Tested traversal and checkpoint recovery before adding opponents. Tested all Guardian phases before adding the conclusion.

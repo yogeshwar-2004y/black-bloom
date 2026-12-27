@@ -32,7 +32,12 @@ func _ready() -> void:
 	_label(panel,"───   ✧   ───",23,gold)
 	if in_game:
 		_button(panel,"Resume",_toggle)
-		_button(panel,"Restart Level",_restart)
+		_button(panel,"Restart Checkpoint" if get_parent().name=="Mountain" else "Restart Level",_restart)
+		if get_parent().name=="Mountain":
+			_button(panel,"Replay Guardian",func(): get_parent().replay_guardian())
+			panel.get_child(-1).hide()
+			_button(panel,"Replay Chapter",func(): get_parent().replay_chapter())
+			panel.get_child(-1).hide()
 		_button(panel,"Main Menu",_title)
 	else:
 		_button(panel,"Movement Test",_start)
@@ -62,7 +67,8 @@ func _ready() -> void:
 		_button(panel,"Living Forest",_living)
 		_button(panel,"Chola Kingdom",_chola)
 		_button(panel,"The Queen’s Journey",_expedition)
-		_button(panel,"Forgotten Kingdom",_mountain)
+		var run := preload("res://scripts/mountain/archive.gd").load_run()
+		_button(panel,"Forgotten Kingdom" if run.is_empty() else "Continue Kingdom",_mountain)
 		panel.add_theme_constant_override("separation",4)
 		for child in panel.get_children():
 			if child is Button:
@@ -187,7 +193,9 @@ func _refresh() -> void:
 	controls.get_child(4).text = "Stick dead zone   ·   %d%%" % roundi(Controls.ZONES[Controls.zone]*100)
 	controls.get_child(5).text = "Vibration   ·   "+("On" if Controls.vibration else "Off")
 	controls.get_child(6).text = "Restore defaults"
-	controls.get_child(7).text = "Button labels   ·   "+Controls.STYLES[Controls.style]
+	var family:String = Controls.STYLES[Controls.style]
+	if Controls.style==0 and Controls.device>=0: family += " ("+Controls.family+"?)"
+	controls.get_child(7).text = "Button labels   ·   "+family
 	controls.get_child(8).text = "Stealth   ·   "+("Right trigger" if Controls.right_trigger else "Left trigger")
 	controls.get_child(9).text = "Back"
 
@@ -236,7 +244,12 @@ func _step(direction: int) -> void:
 	var first := 2 if controls.visible or mix.visible else 3
 	var focus := get_viewport().gui_get_focus_owner()
 	var index := focus.get_index() if focus and focus.get_parent()==box else first
-	box.get_child(first+posmod(index-first+direction,(3 if roads else 2) if ended else box.get_child_count()-first)).grab_focus()
+	var count := (3 if roads else 2) if ended else box.get_child_count()-first
+	for i in count:
+		index = first+posmod(index-first+direction,count)
+		if box.get_child(index).visible:
+			box.get_child(index).grab_focus()
+			break
 
 func _process(delta: float) -> void:
 	if not visible or held == 0:
@@ -300,6 +313,9 @@ func _input(event: InputEvent) -> void:
 
 func _toggle() -> void:
 	held = 0
+	if in_game and get_parent().name=="Mountain":
+		panel.get_child(5).visible = get_parent().seen.has(12)
+		panel.get_child(6).visible = get_parent().seen.has(12)
 	visible = not visible
 	get_tree().paused = visible or (in_game and get_parent().name in ["Chola","Expedition","Mountain"] and not get_parent().talk.pages.is_empty())
 	Haptics.stop()

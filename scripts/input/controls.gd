@@ -9,7 +9,7 @@ const BASE := {"jump":JOY_BUTTON_A,"attack":JOY_BUTTON_X,"dodge":JOY_BUTTON_B,
 	"menu_up":JOY_BUTTON_DPAD_UP,"menu_down":JOY_BUTTON_DPAD_DOWN}
 const AXES := {"move_left":-1,"move_right":1,"menu_up":-1,"menu_down":1}
 const ZONES := [0.15,0.20,0.25,0.30,0.35,0.40]
-const STYLES := ["Auto","Xbox","PlayStation"]
+const STYLES := ["Auto","Xbox","PlayStation","Gamepad"]
 var style := 0
 
 func prompt_family() -> String:
@@ -44,7 +44,7 @@ func _ready() -> void:
 func read_settings() -> void:
 	var config := ConfigFile.new()
 	if config.load(settings_path) == OK:
-		style = clampi(config.get_value("input","prompts",0),0,2)
+		style = clampi(config.get_value("input","prompts",0),0,STYLES.size()-1)
 		zone = clampi(config.get_value("input","zone",2),0,ZONES.size()-1)
 		right_trigger = config.get_value("input","right_trigger",false)
 		swapped = config.get_value("input","swap",false)
@@ -134,13 +134,17 @@ func connection(id: int, connected: bool) -> void:
 				break
 
 func select_device(id: int, model: String) -> void:
-	var name_lower := model.to_lower()
-	var kind := "Keyboard" if id < 0 else "Gamepad"
-	for token in ["dualshock","dualsense","playstation","ps4","ps5","sony"]:
-		if name_lower.contains(token):
-			kind = "PlayStation"
-	if name_lower.contains("xbox") or name_lower.contains("xinput"):
-		kind = "Xbox"
+	var label_text := model.to_lower()
+	var kind := "Keyboard" if id<0 else "Gamepad"
+	if id>=0:
+		var info := Input.get_joy_info(id) if id in Input.get_connected_joypads() else {}
+		var vendor := int(info.get("vendor_id",0))
+		var xbox := vendor==0x045e or "xbox" in label_text or "xinput" in label_text or "x-box" in label_text
+		var ps := vendor==0x054c
+		for token in ["dualshock","dual shock","dualsense","dual sense","playstation","ps4","ps5"]:
+			if token in label_text: ps = true
+		# Contradictory driver reports are ambiguous. Manual choices always win.
+		if ps!=xbox: kind = "PlayStation" if ps else "Xbox"
 	if kind != family or device != id:
 		device = id
 		family = kind

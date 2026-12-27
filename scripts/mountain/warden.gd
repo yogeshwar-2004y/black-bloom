@@ -45,7 +45,7 @@ func enter(next:int) -> void:
 		ATTACK:
 			connected = false
 			active = 0.81 if move=="Fault" else 0.18
-			Soundscape.play("lunge" if kind==0 else ("toll" if boss else "slam"),0.62)
+			Soundscape.play("lunge" if kind==0 else ("toll" if boss else "slam"),0.45)
 		TRANSITION:
 			pattern = 0
 			Haptics.pulse("corruption")
@@ -54,7 +54,9 @@ func enter(next:int) -> void:
 			hp.set_deferred("monitorable",false)
 			Soundscape.play("release" if boss else "wither")
 			get_parent().seen[int(home)] = true
-			if boss: get_parent().terrain.get_node("ArenaSeal").queue_free()
+			if boss:
+				get_parent().terrain.get_node("ArenaSeal").queue_free()
+				get_parent().write_point(Vector2(10000,122))
 
 func _wounded(_amount:int,direction:float,_source:Vector2,impulse:float) -> void:
 	flash = 0.16

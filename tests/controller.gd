@@ -68,6 +68,8 @@ func run() -> void:
 	await press(JOY_BUTTON_A)
 	check("PS override",inputs.label("interact")=="Triangle")
 	await press(JOY_BUTTON_A)
+	check("Generic override",inputs.label("interact")=="North")
+	await press(JOY_BUTTON_A)
 	check("Auto restored",inputs.style==0)
 	await press(JOY_BUTTON_B)
 	check("P12 cancel",current_scene.panel.visible)

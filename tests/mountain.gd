@@ -25,7 +25,7 @@ func battle(home:int) -> void:
 		if attack!=pressed:
 			button(JOY_BUTTON_X,attack)
 			pressed = attack
-		if pictures and foe.state==foe.ATTACK_TELEGRAPH and not seen.has(foe.move):
+		if pictures and foe.state==foe.ATTACK_TELEGRAPH and foe.age>0.13 and not seen.has(foe.move):
 			seen[foe.move]=true
 			await photo("Warden"+foe.move.replace(" ","")+"06")
 		await ticks(1)
@@ -69,8 +69,10 @@ func run() -> void:
 	await press(JOY_BUTTON_Y)
 	await ticks(108)
 	await travel(2670)
+	await ticks(45)
 	await speak()
 	check("Loft",w.seen.has(3),player.position)
+	check("Climb",w.queen.climb_count>0 and w.queen.land_count>0,[w.queen.position,w.queen.climb_count])
 	await photo("Loft06")
 	await travel(2885)
 	await travel(2700)
@@ -90,6 +92,17 @@ func run() -> void:
 	await speak()
 	check("Reset",w.sluice.step==0 and w.sluice.warning>0)
 	await photo("Temple06")
+	await travel(4710,2)
+	check("Upper path",w.gallery.above(),player.position)
+	await speak()
+	check("Unlit",w.gallery.lights==0)
+	for lamp in [5200,4670,4940]:
+		if lamp==4670: await travel(4950)
+		await travel(lamp,2 if lamp==4940 else 1)
+		await speak()
+	check("Moon pearl",w.seen.has(7))
+	await photo("Pearl61")
+	await travel(5370)
 	for x in [5220,4690,4955]:
 		await travel(x)
 		await speak()

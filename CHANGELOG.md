@@ -1,3 +1,7 @@
+# 0.6.1 · Forgotten Kingdom refinement
+
+Added alternating disk checkpoints, completion replay, a temple lamp gallery and moon pearl. Improved movement spacing, root navigation and pose transitions. Added four motion sheets, painted regional surfaces, landmarks, atmospheric lighting and ravine reflection. Replaced the short wind loop and tuned mountain EQ. Expanded controller prompt overrides and regression coverage. The nine zones, player physics, damage values, boss patterns and main sluice sequence remain intact.
+
 # 0.6.0 · The Forgotten Kingdom
 
 Connected the keepers’ gate to nine mountain areas. Added root climbing, a ravine crossing, sluice sequence, optional lore and vitality, wildlife, wolves, a stone sentinel and the three-phase Guardian. Extended Queen reactions and dialogue. Added original temporary artwork, music, environmental audio, tests and a Mac debug package script.

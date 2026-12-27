@@ -4,6 +4,8 @@ const SEAL = preload("res://assets/mountain/seal.png")
 @onready var w := get_parent().get_parent()
 var mist := ColorRect.new()
 const LANDS = [preload("res://assets/mountain/lands0.png"),preload("res://assets/mountain/lands1.png"),preload("res://assets/mountain/lands2.png"),preload("res://assets/mountain/lands3.png")]
+const TONES = ["fff7ea","ecfaff","ffeace","cff4ff","daeaff","defce7","ffd9c8","e2d6ff","e3edff"]
+var grade := Color.WHITE
 var sunrise := 0.0
 var opening := 0.0
 
@@ -18,7 +20,13 @@ func _process(dt: float) -> void:
 	if w.seen.has(12): sunrise = move_toward(sunrise,1,dt*0.51)
 	if w.seen.has(0): opening = move_toward(opening,1,dt*0.5)
 	mist.material.set_shader_parameter("clock",w.elapsed)
-	mist.material.set_shader_parameter("gale",float(w.zone>=7))
+	var camera: Vector2 = w.get_node("Camera").get_screen_center_position()
+	grade = grade.lerp(Color(TONES[maxi(0,w.zone)]),1-exp(-dt*2.3))
+	mist.material.set_shader_parameter("grade",Vector3(grade.r,grade.g,grade.b))
+	mist.material.set_shader_parameter("surface",(862-camera.y)/720.0)
+	mist.material.set_shader_parameter("falls",smoothstep(2960,3380,camera.x)*(1-smoothstep(4040,4520,camera.x)))
+	mist.material.set_shader_parameter("shrine",float(w.zone in [4,8]))
+	mist.material.set_shader_parameter("gale",smoothstep(7900,8410,camera.x)*(1-smoothstep(9030,9510,camera.x)))
 	queue_redraw()
 
 func _draw() -> void:
@@ -42,17 +50,15 @@ func _draw() -> void:
 		var offset := 330*smoothstep(0,1,opening)*dir
 		draw_texture_rect_region(SEAL,Rect2(pos.x+(side-1)*325+offset,pos.y-544,325,560),Rect2(side*size.x/2,0,size.x/2,size.y),Color(1,1,1,1-opening))
 	for i in 68:
-		var pt := Vector2(fposmod(179*i-w.elapsed*(22+i%20)-camera.x*0.31,1280),fposmod(91*i+w.elapsed*9+12*sin(w.elapsed+i),720))
+		var pt := Vector2(fposmod(179*i-w.elapsed*(22+i%20)*(3 if w.zone in [1,7] else 1)-camera.x*0.31,1280),fposmod(91*i+w.elapsed*9+12*sin(w.elapsed+i),720))
 		draw_circle(pt,1.5,Color(1,0.9,0.61,0.35+0.3*sin(w.elapsed*2+i)))
-	for prop in [[87,550,1,385],[916,550,2,129],[1285,480,1,256],[1650,410,2,95],[2010,410,1,342],[2500,230,2,86],[2990,410,2,148],[4270,410,1,345],[5790,410,2,235],[6480,410,2,147],[6790,410,2,225],[7220,338,1,380],[7955,338,1,255],[8740,196,2,108],[9350,122,1,335],[10730,122,1,405]]:
+	for prop in [[1650,410,2,95],[2010,410,1,342],[2500,230,2,86],[2990,410,2,148],[4270,410,1,345],[5790,410,2,235],[6480,410,2,147],[6790,410,2,225],[8740,196,2,108],[9350,122,1,335],[10730,122,1,405]]:
 		decor(prop[2],Vector2(prop[0],prop[1])-camera+Vector2(640,367),prop[3])
 	decor(0,Vector2(2480,396)-camera+Vector2(640,360),433)
 	if w.zone==3:
-		var water := 862-camera.y
-		draw_rect(Rect2(0,water,1280,270),Color("0d63839a"))
-		for i in 85:
-			var start := Vector2(fposmod(i*278+w.elapsed*18,1280),water+i%17*9+4*sin(w.elapsed*3+i))
-			draw_line(start,start+Vector2(35+14*sin(w.elapsed+i),0),Color("c0ffff85"),1.7,true)
+		for i in 64:
+			var age := fposmod(i*0.17+w.elapsed*0.54,1)
+			draw_circle(Vector2(640+sin(i*53.2+age)*610,862-camera.y-age*125),1+age*3,Color(0.86,1,1,0.38*sin(age*PI)))
 	decor(0,Vector2(55-camera.x*0.2,267),285)
 	decor(2,Vector2(1300-90*sin(camera.x*0.003),830),235,Color("608087"))
 

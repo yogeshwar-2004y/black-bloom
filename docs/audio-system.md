@@ -1,3 +1,9 @@
+# Mountain refinement · 0.6.1
+
+The player reported harsh continuous wind or music. Replaced the 19-second breeze with an original temporary 62-second sheltered meadow ambience using a three-second overlap, bass reduction, treble smoothing and a 0.48 pre-encode peak cap. The two music files remain unchanged. Mountain-only six-band EQ attenuates sub-bass, upper mids and treble. The effects are removed on exit. Water and underground ambience gains are 0.36, other beds 0.43. Reduced stone mechanism and heavy attack playback gain. Music, SFX, ambience, master and haptic preferences remain independent.
+
+The measured gate ambience peak changed from 0.092 to 0.057. Combined step, bridge, mechanism, boss and sword samples produced nonzero levels on all four buses with master peaks below 0.32. These measurements do not substitute for listening on player hardware.
+
 # Mountain audio · 0.6.0
 
 Original temporary generated audio in assets/audio/mountain. heights.ogg and heart.ogg are 59-second exploration and Guardian loops. breeze.ogg and grotto.ogg are 19-second ambience beds. grind.ogg and toll.ogg are five-second stone cues. Stereo Vorbis at 32 kHz. Looping assets have a one-second end-to-start blend baked in, with runtime looping from zero. Existing chapter themes and natural beds fill the remaining zones. Transitions use 2.4 seconds between zones and two seconds on boss entry. Existing bus controls, saved levels and independent haptics remain. mix6 captured nonzero signal after wrap and only one active music track. Listening and final loudness approval remain open.
