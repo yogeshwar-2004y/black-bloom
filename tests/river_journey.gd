@@ -1,7 +1,7 @@
 extends "res://tests/crossing.gd"
 
 func run() -> void:
-	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	change_scene_to_file("res://tests/fixtures/title.tscn")
 	await scene_changed
 	await ticks(30)
 	for i in 5:

@@ -1,0 +1,5 @@
+{"archive":"{\"base\":100,\"flags\":[0,1940,3,6,4,7,9,5,6450,7580,10160],\"generation\":55,\"hp\":34,\"region\":8,\"root\":3,\"version\":1,\"wind\":3,\"x\":10000}\nd4ab48304b4180a49d599df79f0dd97b4309a49e955b787685b284c45e12fffb","boat":10900,"generation":55,"imported":false,"lamp":7,"picked":[0,1,2,3,4,5],"place":"mountain","schema":1.0,"seconds":291.283333333397,"stage":9,"talks":["departure","road","wood","river","coast","shore","ridge","gate"]}
+7ff8abc381d35e0bcf687757dc32406a2a51d088b8708830f5f02e36fe28425c
+
+{"archive":"{\"base\":100,\"flags\":[0,1940,3,6,4,7,9,5,6450,7580,10160,12],\"generation\":56,\"hp\":34,\"region\":8,\"root\":3,\"version\":1,\"wind\":3,\"x\":10000}\n0b757d9d8684c54ca283e6f69719382f93df5f63e34d3bce4b11c7f93de915c4","boat":10900,"generation":56,"imported":false,"lamp":7,"picked":[0,1,2,3,4,5],"place":"mountain","schema":1.0,"seconds":293.083333333395,"stage":9,"talks":["departure","road","wood","river","coast","shore","ridge","gate"]}
+d3ff20caf0bd7691f63f8d568552340bd9f7366ca9432effe113baec125858bf

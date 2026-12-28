@@ -1,0 +1,47 @@
+ M project.godot
+ M scenes/main/title.tscn
+ M scripts/chola/kingdom.gd
+ M scripts/chola/quest.gd
+ M scripts/combat/encounter.gd
+ M scripts/journey/expedition.gd
+ M scripts/mountain/archive.gd
+ M scripts/mountain/region.gd
+ M scripts/ui/menu.gd
+ M scripts/wood/forest.gd
+ M tests/accept.gd
+ M tests/chola.gd
+ M tests/combat.gd
+ M tests/controller.gd
+ M tests/crossing.gd
+ M tests/expedition.gd
+ M tests/feedback.gd
+ M tests/gate.gd
+ M tests/journey.gd
+ M tests/mountain.gd
+ M tests/river_journey.gd
+ M tests/trail.gd
+?? docs/campaign/CAMPAIGN.md
+?? docs/campaign/CONTINUITY.md
+?? docs/campaign/FILES.txt
+?? docs/campaign/RESULTS.md
+?? docs/campaign/qa/.gdignore
+?? docs/campaign/qa/Chera.png
+?? docs/campaign/qa/Empty.png
+?? docs/campaign/qa/Replace.png
+?? docs/campaign/qa/Resume.png
+?? docs/campaign/qa/Saves.png
+?? docs/campaign/qa/Title.png
+?? docs/campaign/qa/campaign.txt
+?? docs/campaign/qa/dawn.txt
+?? docs/campaign/qa/recheck.txt
+?? docs/campaign/qa/regression.txt
+?? docs/campaign/qa/render.log
+?? scenes/main/departure.tscn
+?? scripts/campaign/campaign.gd
+?? scripts/campaign/campaign.gd.uid
+?? scripts/ui/title.gd
+?? scripts/ui/title.gd.uid
+?? tests/campaign.gd
+?? tests/campaign_capture.gd
+?? tests/fixtures/title.tscn
+?? tests/verify_campaign.sh

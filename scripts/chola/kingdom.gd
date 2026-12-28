@@ -103,6 +103,17 @@ func _ready() -> void:
 		add_child(p)
 		p.add_to_group("zone_audio")
 		beds[k] = p
+	if Campaign.active:
+		quest.stage = Campaign.state.stage
+		quest.trust = quest.TRUST_BY_STAGE[quest.stage]
+		if quest.stage>=5:
+			bar.queue_free()
+			$Seal.hide()
+		if quest.stage==9: door.hide()
+		if quest.stage:
+			hero.position = Vector2([0,770,940,1830,4090,6290,7160,4430,7370,8410][quest.stage],548)
+			$Camera.position = hero.position-Vector2(0,165)
+			$Camera.reset_smoothing()
 	_enter(0)
 
 func actor(x: int, kind: int) -> Node2D:
@@ -203,7 +214,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			if quest.stage==5:
 				talk.begin([["Chola Queen","My guards say you came for the jewels. What brings a Chera warrior so far from home?",["Our well has poisoned the village.","Our priest sent me for a mountain flower."]],["Arulvendan","Black threads drift in our water. My people are ill. Only the mountain flower can save them."],["Chola Queen","Then help me protect my people too. I will call off the watch. Fill this cup at the high cistern west of the garden bridge."]],5)
 			elif quest.stage==7:
-				talk.begin([["Chola Queen","The same black threads. Seal the channel! You could have fled, yet you returned to warn us."],["Chola Queen","You are a friend to this house. Take my seal east. The lotus passage leads to the old road. I will come with you."],["Chola Queen","Physician, hold my seal. Send clean water to every ward. I must find where this sickness begins."]],7)
+				talk.begin([["Chola Queen","The same black threads. Seal the channel! You could have fled, yet you returned to warn us."],["Chola Queen","You are a friend to this house. Go east in my name. The lotus passage leads to the old road. I will come with you."],["Chola Queen","Physician, hold my seal. Send clean water to every ward. I must find where this sickness begins."]],7)
 			else: talk.begin([["Chola Queen","Follow the passage east, my friend." if quest.stage>=8 else "Bring me water from the high garden cistern."]],-1)
 			queen.speaking = true
 		4:
@@ -211,7 +222,8 @@ func _unhandled_input(e: InputEvent) -> void:
 				talk.begin([["Arulvendan","Black threads curl beneath the lotus leaves. This is the same blight. I must warn her."]],6)
 		5:
 			if quest.stage==9 and not door.visible:
-				get_tree().change_scene_to_file("res://scenes/levels/expedition.tscn")
+				if Campaign.active: Campaign.advance("court")
+				else: get_tree().change_scene_to_file("res://scenes/levels/expedition.tscn")
 			else: quest.advance(8)
 
 	if not talk.pages.is_empty():
@@ -229,6 +241,9 @@ func _finish(goal: int) -> void:
 	Soundscape.play("confirm",0.35)
 
 func _reward(stage: int) -> void:
+	if Campaign.active:
+		Campaign.state.stage = stage
+		Campaign.save()
 	Haptics.pulse("gate" if stage==9 else ("audience" if stage in [6,8] else "fruit"))
 	Soundscape.play("release" if stage==9 else "gift",0.48)
 	if stage==6:

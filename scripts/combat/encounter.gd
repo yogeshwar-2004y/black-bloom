@@ -55,6 +55,8 @@ func _physics_process(delta: float) -> void:
 				hero.combat.cancel()
 				hero.combat.set_process_unhandled_input(false)
 			await get_tree().create_timer(1.65 if foe.boss and not hero.health.dead else 0.95,false).timeout
+			if Campaign.active and foe.boss and not hero.health.dead:
+				if Campaign.advance("sanctum"): return
 			$Pause.result(not hero.health.dead)
 
 func _process(delta: float) -> void:

@@ -4,7 +4,7 @@ func _initialize() -> void:
 	run.call_deferred()
 
 func run() -> void:
-	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	change_scene_to_file("res://tests/fixtures/title.tscn")
 	for i in 50:
 		await physics_frame
 	if current_scene.name!="Living" or current_scene.hero.health.max_health!=120:

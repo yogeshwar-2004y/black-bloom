@@ -5,6 +5,7 @@ func _draw() -> void:
 	draw_rect(Rect2(26,32,395,50),INK)
 	line(44,64,"%s   ·   %d HP" % [w.ZONES[w.zone][1],w.hero.health.health],19,GOLD)
 	if not w.talk.pages.is_empty():
+		if w.talk.milestone==13: draw_texture_rect(preload("res://assets/bed/palm.png"),Rect2(0,-40,1280,720),false)
 		dialogue()
 		return
 	if w.hint!="":

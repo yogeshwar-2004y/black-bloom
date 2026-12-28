@@ -36,16 +36,19 @@ func battle(home:int) -> void:
 	await ticks(65)
 
 func run() -> void:
-	change_scene_to_file("res://scenes/main/title.tscn")
-	await scene_changed
-	await ticks(18)
-	for i in 8: await press(JOY_BUTTON_DPAD_DOWN)
-	await press(JOY_BUTTON_A)
-	if current_scene and current_scene.name=="Mountain":
-		await ticks(1)
+	if campaign_route():
+		await start_campaign_segment()
 	else:
+		change_scene_to_file("res://tests/fixtures/title.tscn")
 		await scene_changed
-	await ticks(30)
+		await ticks(18)
+		for i in 8: await press(JOY_BUTTON_DPAD_DOWN)
+		await press(JOY_BUTTON_A)
+		if current_scene and current_scene.name=="Mountain":
+			await ticks(1)
+		else:
+			await scene_changed
+		await ticks(30)
 	w = current_scene
 	player = w.hero
 	await press(JOY_BUTTON_START)
@@ -142,6 +145,9 @@ func run() -> void:
 	for i in 7: await press(JOY_BUTTON_A)
 	await ticks(143)
 	check("Ending",w.seen.has(12) and not paused and not player.combat.stage)
+	if campaign_route():
+		await start_campaign_segment()
+		check("Resume at dawn",current_scene.seen.has(12))
 	await photo("Dawn06")
 	print("Profile ",Engine.get_physics_frames()," physics ticks / ",Engine.get_process_frames()," frames in ",Time.get_ticks_msec()," ms")
 	await finish_suite()

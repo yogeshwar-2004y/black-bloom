@@ -81,7 +81,20 @@ func _ready() -> void:
 		creature.setup(row)
 		add_child(creature)
 		animals.append(creature)
-	if get_tree().has_meta("recover_gate"):
+	if Campaign.active:
+		lamp = Campaign.state.lamp
+		for id in Campaign.state.picked:
+			collected[id] = true
+			if id<3: skills.wind += 1
+			elif id<6: skills.root += 1
+			else: reward += 1
+		hero.health.max_health += reward*5
+		hero.health.health = hero.health.max_health
+		if lamp>=0:
+			hero.position = PathData.LAMPS[lamp]-Vector2(0,3)
+			camera.position = hero.position-Vector2(0,142)
+			camera.reset_smoothing()
+	elif get_tree().has_meta("recover_gate"):
 		get_tree().remove_meta("recover_gate")
 		lamp = PathData.LAMPS.size()-1
 		skills.wind = 3
@@ -135,6 +148,9 @@ func collect(id: int) -> void:
 	if collected.has(id):
 		return
 	collected[id] = true
+	if Campaign.active:
+		Campaign.state.picked = collected.keys()
+		Campaign.save()
 	if id>=6:
 		reward += 1
 		hero.health.max_health += 5
@@ -195,6 +211,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if raft.activate():
 		return
 	if hero.position.distance_to(PathData.EXIT)<130 and not departing:
+		if Campaign.active:
+			if skills.wind!=3 or skills.root!=3 or foe.hp.health>0:
+				notify("Awaken wind and roots and break the thorn seal first.")
+				return
+			departing = Campaign.advance("forest")
+			if not departing: notify("Could not save. Try the gate again.")
+			return
 		departing = true
 		get_tree().set_meta("forest_run",Vector3i(skills.wind,skills.root,reward))
 		Haptics.stop()
@@ -261,6 +284,9 @@ func _physics_process(delta: float) -> void:
 		var site: Vector2 = PathData.LAMPS[i]
 		if i>lamp and absf(site.x-p.x)<88 and absf(site.y-p.y)<170 and (i<3 or skills.wind==3) and (i<6 or skills.root==3):
 			lamp = i
+			if Campaign.active:
+				Campaign.state.lamp = lamp
+				Campaign.save()
 			if refill_at_lamp:
 				hero.health.health = hero.health.max_health
 			Soundscape.play("lamp",0.62)

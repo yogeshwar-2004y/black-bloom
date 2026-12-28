@@ -26,14 +26,17 @@ func travel(x: int, leap := 0) -> void:
 	check("Route "+str(x),is_instance_valid(player) and absf(x-player.position.x)<25,player.position)
 
 func run() -> void:
-	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
-	await scene_changed
-	await ticks(30)
-	for i in 5:
-		await press(JOY_BUTTON_DPAD_DOWN)
-	await photo("Menu40")
-	await press(JOY_BUTTON_A)
-	await ticks(12)
+	if campaign_route():
+		await start_campaign_segment(true)
+	else:
+		change_scene_to_file("res://tests/fixtures/title.tscn")
+		await scene_changed
+		await ticks(30)
+		for i in 5:
+			await press(JOY_BUTTON_DPAD_DOWN)
+		await photo("Menu40")
+		await press(JOY_BUTTON_A)
+		await ticks(12)
 	player = current_scene.hero
 	for row in [[715,0],[865,1],[1400,0],[1550,1],[1740,0],[1925,1],[2160,1],[2200,0],[2388,1],[2530,1],[2710,1],[3305,0],[3500,1],[3900,0],[3900,1],[4050,1],[4460,0]]:
 		await travel(row[0],row[1])
@@ -54,7 +57,11 @@ func run() -> void:
 		check("A13 Sanctum",current_scene.name=="Sanctum" and current_scene.hero.traversal.wind==3)
 		await duel()
 		await ticks(123)
-		check("Forest victory",paused and current_scene.get_node("Pause").ended)
+		if campaign_route():
+			check("Road after victory",current_scene.name=="Departure")
+			await press(JOY_BUTTON_A)
+		else:
+			check("Forest victory",paused and current_scene.get_node("Pause").ended)
 		await press(JOY_BUTTON_A)
 		await ticks(10)
 		check("W01",current_scene.name=="Chola" and current_scene.hero.traversal.wind==3)

@@ -13,6 +13,7 @@ const GOALS := [
 	"East • Open the lotus gate beneath the roots",
 	"Follow the Queen onto the royal road"]
 const TRUST := ["Unknown","Suspicious","Curious","Trusting","Ally"]
+const TRUST_BY_STAGE := [0,1,1,1,1,1,2,3,4,4]
 var stage := 0
 var trust := 0
 var notice := 0.0
@@ -21,6 +22,6 @@ func advance(expected: int) -> void:
 	if expected!=stage or stage>=9:
 		return
 	stage += 1
-	trust = [0,1,1,1,1,1,2,3,4,4][stage]
+	trust = TRUST_BY_STAGE[stage]
 	notice = 2.4
 	completed.emit(stage)

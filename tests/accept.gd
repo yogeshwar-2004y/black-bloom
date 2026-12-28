@@ -6,7 +6,7 @@ func run() -> void:
 	await ticks(10)
 	await press(JOY_BUTTON_X)
 	await press(JOY_BUTTON_DPAD_DOWN)
-	check("C07",current_scene.name=="Title" and root.gui_get_focus_owner().text=="Combat Test")
+	check("C07",current_scene.name=="Title" and root.gui_get_focus_owner().text=="SAVE THE GAME")
 	change_scene_to_file("res://scenes/levels/chola.tscn")
 	await scene_changed
 	var w = current_scene

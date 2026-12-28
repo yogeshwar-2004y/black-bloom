@@ -86,12 +86,17 @@ func _ready() -> void:
 		p.add_to_group("zone_audio")
 		beds[key] = p
 	talk.finished.connect(_finish)
-	if get_tree().has_meta("voyage"):
+	if Campaign.active:
+		for key in Campaign.state.talks: story.seen[key] = true
+		if Campaign.state.boat:
+			saved = {"x":Campaign.state.boat,"seen":story.seen.duplicate()}
+	elif get_tree().has_meta("voyage"):
 		saved = get_tree().get_meta("voyage")
 		get_tree().remove_meta("voyage")
 		story.seen = saved.seen.duplicate()
-		for key in barriers:
-			if story.seen.has(key): barriers[key].queue_free()
+	for key in barriers:
+		if story.seen.has(key): barriers[key].queue_free()
+	if saved:
 		hero.position = Vector2(saved.x,550)
 		queen.position = hero.position-Vector2(110,0)
 		raft.done = true
@@ -147,11 +152,15 @@ func reveal(seconds: float) -> void:
 
 func checkpoint(x: int) -> void:
 	saved = {"x":x,"seen":story.seen.duplicate()}
+	if Campaign.active:
+		Campaign.state.boat = x
+		Campaign.state.talks = story.seen.keys()
+		Campaign.save()
 
 func retry_sea() -> void:
 	if resetting: return
 	resetting = true
-	if not saved.is_empty(): get_tree().set_meta("voyage",saved)
+	if not Campaign.active and not saved.is_empty(): get_tree().set_meta("voyage",saved)
 	get_tree().call_deferred("reload_current_scene")
 
 func landed(deck) -> void:
@@ -247,7 +256,10 @@ func _unhandled_input(e: InputEvent) -> void:
 	if action=="" or not e.is_action_pressed("interact") or not hero.is_on_floor() or hero.combat.stage: return
 	if action=="cross":
 		var path := "res://scenes/levels/mountain.tscn"
-		if ResourceLoader.exists(path):
+		if Campaign.active:
+			if ship.done and story.seen.has_all(["departure","wood","shore","gate"]):
+				Campaign.advance("voyage")
+		elif ResourceLoader.exists(path):
 			get_tree().change_scene_to_file(path)
 		return
 	if action=="sail":
@@ -270,6 +282,9 @@ func _finish(result: int) -> void:
 		Haptics.pulse("gate" if id=="gate" else "audience")
 		Soundscape.play("release" if id=="gate" else "confirm",0.48)
 		if id=="shore": checkpoint(10900)
+		elif Campaign.active:
+			Campaign.state.talks = story.seen.keys()
+			Campaign.save()
 		reveal(2.1)
 
 func _draw() -> void:

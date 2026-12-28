@@ -1,0 +1,878 @@
+## chola-120.txt
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Q01 W02 PASS 
+Walk 760 PASS (757.8338, 550.0)
+Q02 PASS 
+Mission 2 PASS 2
+Walk 1630 PASS (1626.996, 550.0)
+Mission 3 PASS 3
+Walk 2210 PASS (2211.496, 550.0)
+Walk 3210 PASS (3211.346, 549.9252)
+Walk 4980 PASS (4981.164, 549.9252)
+Walk 6120 PASS (6120.959, 549.9252)
+Q03 Q04 PASS 
+Mission 5 PASS 5
+Walk 7190 PASS (7190.756, 549.9252)
+Q05 W03 W06 W07 PASS 
+Q06 PASS 
+Dialogue pause PASS 
+Dialogue resume PASS 
+Mission 6 PASS 6
+Walk 5240 PASS (5238.99, 549.9252)
+Walk 4465 PASS (4467.849, 549.9252)
+Mission 7 PASS 7
+Q08 PASS 
+Walk 4980 PASS (4977.666, 549.9252)
+Walk 7190 PASS (7190.756, 549.9252)
+Mission 8 PASS 8
+Q09 PASS 
+Walk 8380 PASS (8377.233, 549.9252)
+Mission 9 PASS 9
+Q10 W08 W09 PASS 
+Passage connects to departure PASS 
+Q01 W02 PASS 
+Walk 760 PASS (757.8338, 550.0)
+Q02 PASS 
+Mission 2 PASS 2
+Walk 1630 PASS (1626.996, 550.0)
+Mission 3 PASS 3
+Walk 2210 PASS (2211.496, 550.0)
+Walk 3210 PASS (3211.346, 549.9252)
+Walk 4980 PASS (4981.164, 549.9252)
+Walk 6120 PASS (6120.959, 549.9252)
+Q03 Q04 PASS 
+Mission 5 PASS 5
+Walk 7190 PASS (7190.756, 549.9252)
+Q05 W03 W06 W07 PASS 
+Q07 PASS 
+Mission 6 PASS 6
+Walk 5240 PASS (5238.99, 549.9252)
+Walk 4465 PASS (4467.849, 549.9252)
+Mission 7 PASS 7
+Q08 PASS 
+Walk 4980 PASS (4977.666, 549.9252)
+Walk 7190 PASS (7190.756, 549.9252)
+Mission 8 PASS 8
+Q09 PASS 
+Walk 8380 PASS (8377.233, 549.9252)
+Mission 9 PASS 9
+Q10 W08 W10 PASS 
+Passage connects to departure PASS 
+
+## chola-30.txt
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Q01 W02 PASS 
+Walk 760 PASS (757.8338, 550.0)
+Q02 PASS 
+Mission 2 PASS 2
+Walk 1630 PASS (1626.996, 550.0)
+Mission 3 PASS 3
+Walk 2210 PASS (2211.496, 550.0)
+Walk 3210 PASS (3211.346, 549.9252)
+Walk 4980 PASS (4981.164, 549.9252)
+Walk 6120 PASS (6120.959, 549.9252)
+Q03 Q04 PASS 
+Mission 5 PASS 5
+Walk 7190 PASS (7190.756, 549.9252)
+Q05 W03 W06 W07 PASS 
+Q06 PASS 
+Dialogue pause PASS 
+Dialogue resume PASS 
+Mission 6 PASS 6
+Walk 5240 PASS (5238.99, 549.9252)
+Walk 4465 PASS (4467.849, 549.9252)
+Mission 7 PASS 7
+Q08 PASS 
+Walk 4980 PASS (4977.666, 549.9252)
+Walk 7190 PASS (7190.756, 549.9252)
+Mission 8 PASS 8
+Q09 PASS 
+Walk 8380 PASS (8377.233, 549.9252)
+Mission 9 PASS 9
+Q10 W08 W09 PASS 
+Passage connects to departure PASS 
+Q01 W02 PASS 
+Walk 760 PASS (757.8338, 550.0)
+Q02 PASS 
+Mission 2 PASS 2
+Walk 1630 PASS (1626.996, 550.0)
+Mission 3 PASS 3
+Walk 2210 PASS (2211.496, 550.0)
+Walk 3210 PASS (3211.346, 549.9252)
+Walk 4980 PASS (4981.164, 549.9252)
+Walk 6120 PASS (6120.959, 549.9252)
+Q03 Q04 PASS 
+Mission 5 PASS 5
+Walk 7190 PASS (7190.756, 549.9252)
+Q05 W03 W06 W07 PASS 
+Q07 PASS 
+Mission 6 PASS 6
+Walk 5240 PASS (5238.99, 549.9252)
+Walk 4465 PASS (4467.849, 549.9252)
+Mission 7 PASS 7
+Q08 PASS 
+Walk 4980 PASS (4977.666, 549.9252)
+Walk 7190 PASS (7190.756, 549.9252)
+Mission 8 PASS 8
+Q09 PASS 
+Walk 8380 PASS (8377.233, 549.9252)
+Mission 9 PASS 9
+Q10 W08 W10 PASS 
+Passage connects to departure PASS 
+
+## chola-60.txt
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Q01 W02 PASS 
+Walk 760 PASS (757.8338, 550.0)
+Q02 PASS 
+Mission 2 PASS 2
+Walk 1630 PASS (1626.996, 550.0)
+Mission 3 PASS 3
+Walk 2210 PASS (2211.496, 550.0)
+Walk 3210 PASS (3211.346, 549.9252)
+Walk 4980 PASS (4981.164, 549.9252)
+Walk 6120 PASS (6120.959, 549.9252)
+Q03 Q04 PASS 
+Mission 5 PASS 5
+Walk 7190 PASS (7190.756, 549.9252)
+Q05 W03 W06 W07 PASS 
+Q06 PASS 
+Dialogue pause PASS 
+Dialogue resume PASS 
+Mission 6 PASS 6
+Walk 5240 PASS (5238.99, 549.9252)
+Walk 4465 PASS (4467.849, 549.9252)
+Mission 7 PASS 7
+Q08 PASS 
+Walk 4980 PASS (4977.666, 549.9252)
+Walk 7190 PASS (7190.756, 549.9252)
+Mission 8 PASS 8
+Q09 PASS 
+Walk 8380 PASS (8377.233, 549.9252)
+Mission 9 PASS 9
+Q10 W08 W09 PASS 
+Passage connects to departure PASS 
+Q01 W02 PASS 
+Walk 760 PASS (757.8338, 550.0)
+Q02 PASS 
+Mission 2 PASS 2
+Walk 1630 PASS (1626.996, 550.0)
+Mission 3 PASS 3
+Walk 2210 PASS (2211.496, 550.0)
+Walk 3210 PASS (3211.346, 549.9252)
+Walk 4980 PASS (4981.164, 549.9252)
+Walk 6120 PASS (6120.959, 549.9252)
+Q03 Q04 PASS 
+Mission 5 PASS 5
+Walk 7190 PASS (7190.756, 549.9252)
+Q05 W03 W06 W07 PASS 
+Q07 PASS 
+Mission 6 PASS 6
+Walk 5240 PASS (5238.99, 549.9252)
+Walk 4465 PASS (4467.849, 549.9252)
+Mission 7 PASS 7
+Q08 PASS 
+Walk 4980 PASS (4977.666, 549.9252)
+Walk 7190 PASS (7190.756, 549.9252)
+Mission 8 PASS 8
+Q09 PASS 
+Walk 8380 PASS (8377.233, 549.9252)
+Mission 9 PASS 9
+Q10 W08 W10 PASS 
+Passage connects to departure PASS 
+
+## controller-120.txt
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Physical devices seen []
+P01 connection PASS 
+P02 PS PASS 
+P03 Xbox PASS 
+P04 dpad menu PASS Combat Test
+P05 stick menu PASS Input Settings
+P06 confirm PASS 
+P07 swap PASS 
+P08 zone PASS 
+P09 saved PASS 
+P10 rumble toggle PASS 
+P11 defaults PASS 
+Xbox override PASS 
+PS override PASS 
+Generic override PASS 
+Auto restored PASS 
+P12 cancel PASS 
+P13 combat PASS SwordYard
+P14 held attack PASS 92
+P15 combo PASS 58
+P16 drift PASS 
+P17 analog PASS 149.33332824707
+P18 digital PASS 
+P19 jump PASS 
+P20 pause PASS 
+P21 resume PASS 
+P22 restart PASS 
+P23 keyboard PASS 
+P24 pad PASS 
+P25 disconnect PASS 
+P26 reconnect PASS 
+P27 title PASS 
+P28 repeat delay PASS 
+P29 repeat PASS Input Settings
+P30 swapped attack PASS 
+P31 swapped jump PASS 
+Controller failures 0
+
+## controller-30.txt
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Physical devices seen []
+P01 connection PASS 
+P02 PS PASS 
+P03 Xbox PASS 
+P04 dpad menu PASS Combat Test
+P05 stick menu PASS Input Settings
+P06 confirm PASS 
+P07 swap PASS 
+P08 zone PASS 
+P09 saved PASS 
+P10 rumble toggle PASS 
+P11 defaults PASS 
+Xbox override PASS 
+PS override PASS 
+Generic override PASS 
+Auto restored PASS 
+P12 cancel PASS 
+P13 combat PASS SwordYard
+P14 held attack PASS 92
+P15 combo PASS 58
+P16 drift PASS 
+P17 analog PASS 149.33332824707
+P18 digital PASS 
+P19 jump PASS 
+P20 pause PASS 
+P21 resume PASS 
+P22 restart PASS 
+P23 keyboard PASS 
+P24 pad PASS 
+P25 disconnect PASS 
+P26 reconnect PASS 
+P27 title PASS 
+P28 repeat delay PASS 
+P29 repeat PASS Input Settings
+P30 swapped attack PASS 
+P31 swapped jump PASS 
+Controller failures 0
+
+## controller-60.txt
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Physical devices seen []
+P01 connection PASS 
+P02 PS PASS 
+P03 Xbox PASS 
+P04 dpad menu PASS Combat Test
+P05 stick menu PASS Input Settings
+P06 confirm PASS 
+P07 swap PASS 
+P08 zone PASS 
+P09 saved PASS 
+P10 rumble toggle PASS 
+P11 defaults PASS 
+Xbox override PASS 
+PS override PASS 
+Generic override PASS 
+Auto restored PASS 
+P12 cancel PASS 
+P13 combat PASS SwordYard
+P14 held attack PASS 92
+P15 combo PASS 58
+P16 drift PASS 
+P17 analog PASS 149.33332824707
+P18 digital PASS 
+P19 jump PASS 
+P20 pause PASS 
+P21 resume PASS 
+P22 restart PASS 
+P23 keyboard PASS 
+P24 pad PASS 
+P25 disconnect PASS 
+P26 reconnect PASS 
+P27 title PASS 
+P28 repeat delay PASS 
+P29 repeat PASS Input Settings
+P30 swapped attack PASS 
+P31 swapped jump PASS 
+Controller failures 0
+
+## crossing-120.txt
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Route 715 PASS (698.3336, 540.0)
+Route 865 PASS (865.1981, 509.9697)
+Route 1400 PASS (1385.529, 509.9697)
+Route 1550 PASS (1547.713, 479.9629)
+Route 1740 PASS (1722.711, 479.9629)
+Route 1925 PASS (1913.336, 438.9253)
+Route 2160 PASS (2153.698, 500.9253)
+Route 2200 PASS (2185.227, 500.9253)
+Route 2388 PASS (2388.008, 489.9253)
+Route 2530 PASS (2530.455, 489.9832)
+Route 2710 PASS (2708.961, 525.9888)
+Route 3305 PASS (3289.971, 525.9888)
+Route 3500 PASS (3486.0, 493.9252)
+Route 3900 PASS (3882.674, 525.9252)
+Route 3900 PASS (3900.174, 442.9991)
+Route 4050 PASS (4047.514, 368.9252)
+Route 4460 PASS (4445.836, 525.9252)
+Wind PASS 
+Controller victory Living PASS [0, 100]
+Route 5480 PASS (5464.097, 525.9252)
+Route 5690 PASS (5675.586, 365.9252)
+Route 5960 PASS (5946.244, 365.9252)
+Route 6156 PASS (6155.071, 287.0357)
+Route 6430 PASS (6428.636, 229.9798)
+Route 6666 PASS (6665.186, 281.9934)
+Route 6890 PASS (6890.351, 349.989)
+Route 7290 PASS (7275.338, 349.989)
+Route 7373 PASS (7372.195, 346.9977)
+Route 7610 PASS (7611.354, 117.9252)
+Route 7770 PASS (7756.016, 117.9252)
+Root PASS 
+Route 8460 PASS (8444.867, -180.0748)
+Route 8320 PASS (8318.756, -415.0243)
+Route 8590 PASS (8590.609, -452.0299)
+Route 8960 PASS (8942.966, -452.0299)
+Route 9200 PASS (9198.501, -513.0115)
+Route 9490 PASS (9488.691, -580.0748)
+Route 9755 PASS (9753.458, -555.0403)
+Route 10360 PASS (10343.83, -555.0403)
+A13 Sanctum PASS 
+Controller victory Sanctum PASS [0, 14]
+Forest victory PASS 
+W01 PASS 
+
+## crossing-30.txt
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Route 715 PASS (698.3336, 540.0)
+Route 865 PASS (865.1981, 509.9697)
+Route 1400 PASS (1385.529, 509.9697)
+Route 1550 PASS (1547.713, 479.9629)
+Route 1740 PASS (1722.711, 479.9629)
+Route 1925 PASS (1913.336, 438.9253)
+Route 2160 PASS (2153.698, 500.9253)
+Route 2200 PASS (2185.227, 500.9253)
+Route 2388 PASS (2388.008, 489.9253)
+Route 2530 PASS (2530.455, 489.9832)
+Route 2710 PASS (2708.961, 525.9888)
+Route 3305 PASS (3289.971, 525.9888)
+Route 3500 PASS (3486.0, 493.9252)
+Route 3900 PASS (3882.674, 525.9252)
+Route 3900 PASS (3900.174, 442.9991)
+Route 4050 PASS (4047.514, 368.9252)
+Route 4460 PASS (4445.836, 525.9252)
+Wind PASS 
+Controller victory Living PASS [0, 100]
+Route 5480 PASS (5464.097, 525.9252)
+Route 5690 PASS (5675.586, 365.9252)
+Route 5960 PASS (5946.244, 365.9252)
+Route 6156 PASS (6155.071, 287.0357)
+Route 6430 PASS (6428.636, 229.9798)
+Route 6666 PASS (6665.186, 281.9934)
+Route 6890 PASS (6890.351, 349.989)
+Route 7290 PASS (7275.338, 349.989)
+Route 7373 PASS (7372.195, 346.9977)
+Route 7610 PASS (7611.354, 117.9252)
+Route 7770 PASS (7756.016, 117.9252)
+Root PASS 
+Route 8460 PASS (8444.867, -180.0748)
+Route 8320 PASS (8318.756, -415.0243)
+Route 8590 PASS (8590.609, -452.0299)
+Route 8960 PASS (8942.966, -452.0299)
+Route 9200 PASS (9198.501, -513.0115)
+Route 9490 PASS (9488.691, -580.0748)
+Route 9755 PASS (9753.458, -555.0403)
+Route 10360 PASS (10343.83, -555.0403)
+A13 Sanctum PASS 
+Controller victory Sanctum PASS [0, 14]
+Forest victory PASS 
+W01 PASS 
+
+## crossing-60.txt
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Route 715 PASS (698.3336, 540.0)
+Route 865 PASS (865.1981, 509.9697)
+Route 1400 PASS (1385.529, 509.9697)
+Route 1550 PASS (1547.713, 479.9629)
+Route 1740 PASS (1722.711, 479.9629)
+Route 1925 PASS (1913.336, 438.9253)
+Route 2160 PASS (2153.698, 500.9253)
+Route 2200 PASS (2185.227, 500.9253)
+Route 2388 PASS (2388.008, 489.9253)
+Route 2530 PASS (2530.455, 489.9832)
+Route 2710 PASS (2708.961, 525.9888)
+Route 3305 PASS (3289.971, 525.9888)
+Route 3500 PASS (3486.0, 493.9252)
+Route 3900 PASS (3882.674, 525.9252)
+Route 3900 PASS (3900.174, 442.9991)
+Route 4050 PASS (4047.514, 368.9252)
+Route 4460 PASS (4445.836, 525.9252)
+Wind PASS 
+Controller victory Living PASS [0, 100]
+Route 5480 PASS (5464.097, 525.9252)
+Route 5690 PASS (5675.586, 365.9252)
+Route 5960 PASS (5946.244, 365.9252)
+Route 6156 PASS (6155.071, 287.0357)
+Route 6430 PASS (6428.636, 229.9798)
+Route 6666 PASS (6665.186, 281.9934)
+Route 6890 PASS (6890.351, 349.989)
+Route 7290 PASS (7275.338, 349.989)
+Route 7373 PASS (7372.195, 346.9977)
+Route 7610 PASS (7611.354, 117.9252)
+Route 7770 PASS (7756.016, 117.9252)
+Root PASS 
+Route 8460 PASS (8444.867, -180.0748)
+Route 8320 PASS (8318.756, -415.0243)
+Route 8590 PASS (8590.609, -452.0299)
+Route 8960 PASS (8942.966, -452.0299)
+Route 9200 PASS (9198.501, -513.0115)
+Route 9490 PASS (9488.691, -580.0748)
+Route 9755 PASS (9753.458, -555.0403)
+Route 10360 PASS (10343.83, -555.0403)
+A13 Sanctum PASS 
+Controller victory Sanctum PASS [0, 14]
+Forest victory PASS 
+W01 PASS 
+
+## expedition-120.txt
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CP01 R01 PASS 
+departure PASS Follow the eastern road
+Walk 1420 PASS (1420.499, 550.0)
+T01 CP02 CP03 PASS 
+road PASS Follow the eastern road
+Walk 2680 PASS (2677.004, 550.0)
+Walk 2970 PASS (2967.508, 481.9252)
+Walk 3450 PASS (3449.349, 549.9252)
+CP04 T02 PASS (3341.513, 549.9252)
+wood PASS Follow the eastern road
+Walk 4710 PASS (4710.506, 549.9252)
+CP06 T04 PASS (4580.751, 549.9252)
+T03 CP05 CP07 PASS 
+river PASS Hold steady   ·   Watch the horizon
+Walk 6750 PASS (6747.65, 549.9252)
+CP08 T05 T06 PASS (6638.973, 549.9252)
+coast PASS Walk aboard the fishing boat
+Walk 7810 PASS (7808.114, 549.9252)
+S01 T07 T08 PASS 0.36041666666667
+T09 S04 S05 S06 PASS [4, 1.0]
+Walk 11100 PASS (11097.32, 549.9603)
+shore PASS Follow the eastern road
+Walk 11460 PASS (11457.84, 549.9603)
+Walk 11650 PASS (11650.35, 476.9253)
+Walk 11940 PASS (11926.87, 549.9252)
+Walk 12315 PASS (12312.31, 549.9252)
+Walk 12650 PASS (12649.5, 481.9252)
+Walk 12800 PASS (12800.01, 481.9252)
+Walk 13120 PASS (13118.53, 412.9251)
+ridge PASS Follow the eastern road
+Walk 13310 PASS (13311.04, 412.9251)
+Walk 13600 PASS (13596.89, 343.9251)
+Walk 14720 PASS (14718.13, 343.9251)
+T11 T12 R06 PASS (14610.3, 343.9253)
+gate PASS North    Cross the mountain gate
+R07 CP10 PASS { "departure": true, "road": true, "wood": true, "river": true, "coast": true, "shore": true, "ridge": true, "gate": true }
+Mountain connection PASS 
+CP01 R01 PASS 
+departure PASS Follow the eastern road
+Walk 1420 PASS (1420.499, 550.0)
+T01 CP02 CP03 PASS 
+road PASS Follow the eastern road
+Walk 2680 PASS (2677.004, 550.0)
+Walk 2970 PASS (2967.508, 481.9252)
+Walk 3450 PASS (3449.349, 549.9252)
+CP04 T02 PASS (3341.513, 549.9252)
+wood PASS Follow the eastern road
+Walk 4710 PASS (4710.506, 549.9252)
+CP06 T04 PASS (4580.751, 549.9252)
+T03 CP05 CP07 PASS 
+river PASS Hold steady   ·   Watch the horizon
+Walk 6750 PASS (6747.65, 549.9252)
+CP08 T05 T06 PASS (6638.973, 549.9252)
+coast PASS Walk aboard the fishing boat
+Walk 7810 PASS (7808.114, 549.9252)
+S01 T07 T08 PASS 0.36041666666667
+T09 S04 S05 S06 PASS [4, 1.0]
+Walk 11100 PASS (11097.32, 549.959)
+shore PASS Follow the eastern road
+Walk 11460 PASS (11457.84, 549.959)
+Walk 11650 PASS (11650.35, 476.9253)
+Walk 11940 PASS (11919.87, 549.9252)
+Walk 12315 PASS (12312.31, 549.9252)
+Walk 12650 PASS (12649.5, 481.9252)
+Walk 12800 PASS (12800.01, 481.9252)
+Walk 13120 PASS (13118.53, 412.9251)
+ridge PASS Follow the eastern road
+Walk 13310 PASS (13311.04, 412.9251)
+Walk 13600 PASS (13596.89, 343.9251)
+Walk 14720 PASS (14718.13, 343.9251)
+T11 T12 R06 PASS (14610.3, 343.9253)
+gate PASS E    Cross the mountain gate
+R07 CP10 PASS { "departure": true, "road": true, "wood": true, "river": true, "coast": true, "shore": true, "ridge": true, "gate": true }
+Mountain connection PASS 
+
+## expedition-30.txt
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CP01 R01 PASS 
+departure PASS Follow the eastern road
+Walk 1420 PASS (1420.499, 550.0)
+T01 CP02 CP03 PASS 
+road PASS Follow the eastern road
+Walk 2680 PASS (2677.004, 550.0)
+Walk 2970 PASS (2967.508, 481.9252)
+Walk 3450 PASS (3449.349, 549.9252)
+CP04 T02 PASS (3341.513, 549.9252)
+wood PASS Follow the eastern road
+Walk 4710 PASS (4710.506, 549.9252)
+CP06 T04 PASS (4580.751, 549.9252)
+T03 CP05 CP07 PASS 
+river PASS Hold steady   ·   Watch the horizon
+Walk 6750 PASS (6747.65, 549.9252)
+CP08 T05 T06 PASS (6638.973, 549.9252)
+coast PASS Walk aboard the fishing boat
+Walk 7810 PASS (7808.114, 549.9252)
+S01 T07 T08 PASS 0.36041666666667
+T09 S04 S05 S06 PASS [4, 1.0]
+Walk 11100 PASS (11097.32, 549.9603)
+shore PASS Follow the eastern road
+Walk 11460 PASS (11457.84, 549.9603)
+Walk 11650 PASS (11650.35, 476.9253)
+Walk 11940 PASS (11926.87, 549.9252)
+Walk 12315 PASS (12312.31, 549.9252)
+Walk 12650 PASS (12649.5, 481.9252)
+Walk 12800 PASS (12800.01, 481.9252)
+Walk 13120 PASS (13118.53, 412.9251)
+ridge PASS Follow the eastern road
+Walk 13310 PASS (13311.04, 412.9251)
+Walk 13600 PASS (13596.89, 343.9251)
+Walk 14720 PASS (14718.13, 343.9251)
+T11 T12 R06 PASS (14610.3, 343.9253)
+gate PASS North    Cross the mountain gate
+R07 CP10 PASS { "departure": true, "road": true, "wood": true, "river": true, "coast": true, "shore": true, "ridge": true, "gate": true }
+Mountain connection PASS 
+CP01 R01 PASS 
+departure PASS Follow the eastern road
+Walk 1420 PASS (1420.499, 550.0)
+T01 CP02 CP03 PASS 
+road PASS Follow the eastern road
+Walk 2680 PASS (2677.004, 550.0)
+Walk 2970 PASS (2967.508, 481.9252)
+Walk 3450 PASS (3449.349, 549.9252)
+CP04 T02 PASS (3341.513, 549.9252)
+wood PASS Follow the eastern road
+Walk 4710 PASS (4710.506, 549.9252)
+CP06 T04 PASS (4580.751, 549.9252)
+T03 CP05 CP07 PASS 
+river PASS Hold steady   ·   Watch the horizon
+Walk 6750 PASS (6747.65, 549.9252)
+CP08 T05 T06 PASS (6638.973, 549.9252)
+coast PASS Walk aboard the fishing boat
+Walk 7810 PASS (7808.114, 549.9252)
+S01 T07 T08 PASS 0.36041666666667
+T09 S04 S05 S06 PASS [4, 1.0]
+Walk 11100 PASS (11097.32, 549.9916)
+shore PASS Follow the eastern road
+Walk 11460 PASS (11457.84, 549.9916)
+Walk 11650 PASS (11650.35, 476.9253)
+Walk 11940 PASS (11961.87, 549.9252)
+Walk 12315 PASS (12312.97, 549.9252)
+Walk 12650 PASS (12650.16, 481.9252)
+Walk 12800 PASS (12800.67, 481.9252)
+Walk 13120 PASS (13119.19, 412.9251)
+ridge PASS Follow the eastern road
+Walk 13310 PASS (13307.03, 412.9251)
+Walk 13600 PASS (13597.55, 343.9251)
+Walk 14720 PASS (14718.79, 343.9251)
+T11 T12 R06 PASS (14610.95, 343.9253)
+gate PASS E    Cross the mountain gate
+R07 CP10 PASS { "departure": true, "road": true, "wood": true, "river": true, "coast": true, "shore": true, "ridge": true, "gate": true }
+Mountain connection PASS 
+
+## expedition-60.txt
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CP01 R01 PASS 
+departure PASS Follow the eastern road
+Walk 1420 PASS (1420.499, 550.0)
+T01 CP02 CP03 PASS 
+road PASS Follow the eastern road
+Walk 2680 PASS (2677.004, 550.0)
+Walk 2970 PASS (2967.508, 481.9252)
+Walk 3450 PASS (3449.349, 549.9252)
+CP04 T02 PASS (3341.513, 549.9252)
+wood PASS Follow the eastern road
+Walk 4710 PASS (4710.506, 549.9252)
+CP06 T04 PASS (4580.751, 549.9252)
+T03 CP05 CP07 PASS 
+river PASS Hold steady   ·   Watch the horizon
+Walk 6750 PASS (6747.65, 549.9252)
+CP08 T05 T06 PASS (6638.973, 549.9252)
+coast PASS Walk aboard the fishing boat
+Walk 7810 PASS (7808.114, 549.9252)
+S01 T07 T08 PASS 0.36041666666667
+T09 S04 S05 S06 PASS [4, 1.0]
+Walk 11100 PASS (11097.32, 549.9603)
+shore PASS Follow the eastern road
+Walk 11460 PASS (11457.84, 549.9603)
+Walk 11650 PASS (11650.35, 476.9253)
+Walk 11940 PASS (11926.87, 549.9252)
+Walk 12315 PASS (12312.31, 549.9252)
+Walk 12650 PASS (12649.5, 481.9252)
+Walk 12800 PASS (12800.01, 481.9252)
+Walk 13120 PASS (13118.53, 412.9251)
+ridge PASS Follow the eastern road
+Walk 13310 PASS (13311.04, 412.9251)
+Walk 13600 PASS (13596.89, 343.9251)
+Walk 14720 PASS (14718.13, 343.9251)
+T11 T12 R06 PASS (14610.3, 343.9253)
+gate PASS North    Cross the mountain gate
+R07 CP10 PASS { "departure": true, "road": true, "wood": true, "river": true, "coast": true, "shore": true, "ridge": true, "gate": true }
+Mountain connection PASS 
+CP01 R01 PASS 
+departure PASS Follow the eastern road
+Walk 1420 PASS (1420.499, 550.0)
+T01 CP02 CP03 PASS 
+road PASS Follow the eastern road
+Walk 2680 PASS (2677.004, 550.0)
+Walk 2970 PASS (2967.508, 481.9252)
+Walk 3450 PASS (3449.349, 549.9252)
+CP04 T02 PASS (3341.513, 549.9252)
+wood PASS Follow the eastern road
+Walk 4710 PASS (4710.506, 549.9252)
+CP06 T04 PASS (4580.751, 549.9252)
+T03 CP05 CP07 PASS 
+river PASS Hold steady   ·   Watch the horizon
+Walk 6750 PASS (6747.65, 549.9252)
+CP08 T05 T06 PASS (6638.973, 549.9252)
+coast PASS Walk aboard the fishing boat
+Walk 7810 PASS (7808.114, 549.9252)
+S01 T07 T08 PASS 0.36041666666667
+T09 S04 S05 S06 PASS [4, 1.0]
+Walk 11100 PASS (11097.32, 549.959)
+shore PASS Follow the eastern road
+Walk 11460 PASS (11457.84, 549.959)
+Walk 11650 PASS (11650.35, 476.9253)
+Walk 11940 PASS (11919.87, 549.9252)
+Walk 12315 PASS (12312.31, 549.9252)
+Walk 12650 PASS (12649.5, 481.9252)
+Walk 12800 PASS (12800.01, 481.9252)
+Walk 13120 PASS (13118.53, 412.9251)
+ridge PASS Follow the eastern road
+Walk 13310 PASS (13311.04, 412.9251)
+Walk 13600 PASS (13596.89, 343.9251)
+Walk 14720 PASS (14718.13, 343.9251)
+T11 T12 R06 PASS (14610.3, 343.9253)
+gate PASS E    Cross the mountain gate
+R07 CP10 PASS { "departure": true, "road": true, "wood": true, "river": true, "coast": true, "shore": true, "ridge": true, "gate": true }
+Mountain connection PASS 
+
+## mountain-120.txt
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Pause PASS 
+Resume PASS 
+Wind PASS 
+Seal PASS 
+Route 990 PASS (973.6684, 550.0)
+Route 1230 PASS (1216.364, 479.9253)
+Route 1400 PASS (1384.363, 479.9253)
+Route 1660 PASS (1645.694, 409.9253)
+Pass PASS (1488.832, 409.9903)
+Controller victory Mountain PASS [1940, 0, 80, { "Bite": true }]
+Route 2515 PASS (2501.477, 409.9253)
+Route 2670 PASS (2652.423, 244.9252)
+Loft PASS (2665.257, 244.9252)
+Climb PASS [(2505.532, 244.9253), 1]
+Route 2885 PASS (2868.26, 244.9252)
+Route 2700 PASS (2717.406, 409.9252)
+Channel stone PASS 
+Route 2910 PASS (2893.575, 409.9252)
+Keeper PASS 
+Route 3150 PASS (3132.746, 409.9252)
+Route 3560 PASS (3543.419, 409.9252)
+Falls PASS 
+Route 3810 PASS (3795.424, 409.924)
+Route 3970 PASS (3954.094, 409.924)
+Route 4205 PASS (4204.926, 409.9605)
+Route 4690 PASS (4673.911, 409.9605)
+Reset PASS 
+Route 4710 PASS (4699.94, 235.9793)
+Upper path PASS (4699.94, 235.9793)
+Unlit PASS 
+Route 5200 PASS (5182.928, 235.9252)
+Route 4950 PASS (4964.769, 235.9252)
+Route 4670 PASS (4684.778, 235.9252)
+Route 4940 PASS (4939.103, 235.9605)
+Moon pearl PASS 
+Route 5370 PASS (5369.589, 409.9597)
+Route 5220 PASS (5236.593, 409.9597)
+Route 4690 PASS (4703.444, 409.9597)
+Route 4955 PASS (4940.269, 409.9597)
+Door PASS 
+Checkpoint PASS (5630.0, 410.0)
+Route 5890 PASS (5874.992, 410.0)
+Queen crossing PASS (5779.995, 409.9253)
+Route 6000 PASS (5983.49, 410.0)
+Spring PASS 
+Route 6130 PASS (6115.32, 410.0)
+Controller victory Mountain PASS [6450, 0, 110, { "Bite": true }]
+Route 6945 PASS (6927.888, 410.0)
+Route 7230 PASS (7212.575, 337.9252)
+Controller victory Mountain PASS [7580, 0, 78, { "Hammer": true }]
+Route 8060 PASS (8042.71, 337.9253)
+Route 8390 PASS (8374.052, 267.9253)
+Route 8750 PASS (8733.41, 195.9252)
+Route 9020 PASS (9004.095, 121.9252)
+Route 9490 PASS (9475.461, 121.9252)
+Summit PASS (9335.288, 121.9253)
+Controller victory Mountain PASS [10160, 0, 34, { "Stone fist": true, "Heel": true, "Fault": true, "Starfall": true }]
+Three phases PASS 
+Score PASS 
+Ending PASS 
+Profile 4974 physics ticks / 9946 frames in 4581 ms
+
+## mountain-30.txt
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Pause PASS 
+Resume PASS 
+Wind PASS 
+Seal PASS 
+Route 990 PASS (973.6684, 550.0)
+Route 1230 PASS (1216.364, 479.9253)
+Route 1400 PASS (1384.363, 479.9253)
+Route 1660 PASS (1645.694, 409.9253)
+Pass PASS (1488.832, 409.9903)
+Controller victory Mountain PASS [1940, 0, 80, { "Bite": true }]
+Route 2515 PASS (2501.477, 409.9253)
+Route 2670 PASS (2652.423, 244.9252)
+Loft PASS (2665.257, 244.9252)
+Climb PASS [(2505.532, 244.9253), 1]
+Route 2885 PASS (2868.26, 244.9252)
+Route 2700 PASS (2717.406, 409.9252)
+Channel stone PASS 
+Route 2910 PASS (2893.575, 409.9252)
+Keeper PASS 
+Route 3150 PASS (3132.746, 409.9252)
+Route 3560 PASS (3543.419, 409.9252)
+Falls PASS 
+Route 3810 PASS (3795.424, 409.924)
+Route 3970 PASS (3954.094, 409.924)
+Route 4205 PASS (4204.926, 409.9605)
+Route 4690 PASS (4673.911, 409.9605)
+Reset PASS 
+Route 4710 PASS (4699.94, 235.9793)
+Upper path PASS (4699.94, 235.9793)
+Unlit PASS 
+Route 5200 PASS (5182.928, 235.9252)
+Route 4950 PASS (4964.769, 235.9252)
+Route 4670 PASS (4684.778, 235.9252)
+Route 4940 PASS (4939.103, 235.9605)
+Moon pearl PASS 
+Route 5370 PASS (5369.589, 409.9597)
+Route 5220 PASS (5236.593, 409.9597)
+Route 4690 PASS (4703.444, 409.9597)
+Route 4955 PASS (4940.269, 409.9597)
+Door PASS 
+Checkpoint PASS (5630.0, 410.0)
+Route 5890 PASS (5874.992, 410.0)
+Queen crossing PASS (5779.995, 409.9253)
+Route 6000 PASS (5983.49, 410.0)
+Spring PASS 
+Route 6130 PASS (6115.32, 410.0)
+Controller victory Mountain PASS [6450, 0, 110, { "Bite": true }]
+Route 6945 PASS (6927.888, 410.0)
+Route 7230 PASS (7212.575, 337.9252)
+Controller victory Mountain PASS [7580, 0, 78, { "Hammer": true }]
+Route 8060 PASS (8042.71, 337.9253)
+Route 8390 PASS (8374.052, 267.9253)
+Route 8750 PASS (8733.41, 195.9252)
+Route 9020 PASS (9004.095, 121.9252)
+Route 9490 PASS (9475.461, 121.9252)
+Summit PASS (9335.288, 121.9253)
+Controller victory Mountain PASS [10160, 0, 34, { "Stone fist": true, "Heel": true, "Fault": true, "Starfall": true }]
+Three phases PASS 
+Score PASS 
+Ending PASS 
+Profile 4974 physics ticks / 2487 frames in 4114 ms
+
+## mountain-60.txt
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Pause PASS 
+Resume PASS 
+Wind PASS 
+Seal PASS 
+Route 990 PASS (973.6684, 550.0)
+Route 1230 PASS (1216.364, 479.9253)
+Route 1400 PASS (1384.363, 479.9253)
+Route 1660 PASS (1645.694, 409.9253)
+Pass PASS (1488.832, 409.9903)
+Controller victory Mountain PASS [1940, 0, 80, { "Bite": true }]
+Route 2515 PASS (2501.477, 409.9253)
+Route 2670 PASS (2652.423, 244.9252)
+Loft PASS (2665.257, 244.9252)
+Climb PASS [(2505.532, 244.9253), 1]
+Route 2885 PASS (2868.26, 244.9252)
+Route 2700 PASS (2717.406, 409.9252)
+Channel stone PASS 
+Route 2910 PASS (2893.575, 409.9252)
+Keeper PASS 
+Route 3150 PASS (3132.746, 409.9252)
+Route 3560 PASS (3543.419, 409.9252)
+Falls PASS 
+Route 3810 PASS (3795.424, 409.924)
+Route 3970 PASS (3954.094, 409.924)
+Route 4205 PASS (4204.926, 409.9605)
+Route 4690 PASS (4673.911, 409.9605)
+Reset PASS 
+Route 4710 PASS (4699.94, 235.9793)
+Upper path PASS (4699.94, 235.9793)
+Unlit PASS 
+Route 5200 PASS (5182.928, 235.9252)
+Route 4950 PASS (4964.769, 235.9252)
+Route 4670 PASS (4684.778, 235.9252)
+Route 4940 PASS (4939.103, 235.9605)
+Moon pearl PASS 
+Route 5370 PASS (5369.589, 409.9597)
+Route 5220 PASS (5236.593, 409.9597)
+Route 4690 PASS (4703.444, 409.9597)
+Route 4955 PASS (4940.269, 409.9597)
+Door PASS 
+Checkpoint PASS (5630.0, 410.0)
+Route 5890 PASS (5874.992, 410.0)
+Queen crossing PASS (5779.995, 409.9253)
+Route 6000 PASS (5983.49, 410.0)
+Spring PASS 
+Route 6130 PASS (6115.32, 410.0)
+Controller victory Mountain PASS [6450, 0, 110, { "Bite": true }]
+Route 6945 PASS (6927.888, 410.0)
+Route 7230 PASS (7212.575, 337.9252)
+Controller victory Mountain PASS [7580, 0, 78, { "Hammer": true }]
+Route 8060 PASS (8042.71, 337.9253)
+Route 8390 PASS (8374.052, 267.9253)
+Route 8750 PASS (8733.41, 195.9252)
+Route 9020 PASS (9004.095, 121.9252)
+Route 9490 PASS (9475.461, 121.9252)
+Summit PASS (9335.288, 121.9253)
+Controller victory Mountain PASS [10160, 0, 34, { "Stone fist": true, "Heel": true, "Fault": true, "Starfall": true }]
+Three phases PASS 
+Score PASS 
+Ending PASS 
+Profile 4974 physics ticks / 4973 frames in 3905 ms

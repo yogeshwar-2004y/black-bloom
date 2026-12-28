@@ -43,15 +43,18 @@ func record() -> void:
 
 func run() -> void:
 	if pictures: RenderingServer.frame_post_draw.connect(record)
-	for mode in [true,false]:
+	for mode in ([true] if campaign_route() else [true,false]):
 		if pictures and not mode: break
 		pad = mode
-		change_scene_to_file("res://scenes/main/title.tscn")
-		await scene_changed
-		await ticks(20)
-		for i in 7: await tap_action(JOY_BUTTON_DPAD_DOWN,KEY_DOWN)
-		await tap_action(JOY_BUTTON_A,KEY_ENTER)
-		await ticks(15)
+		if campaign_route():
+			await start_campaign_segment()
+		else:
+			change_scene_to_file("res://tests/fixtures/title.tscn")
+			await scene_changed
+			await ticks(20)
+			for i in 7: await tap_action(JOY_BUTTON_DPAD_DOWN,KEY_DOWN)
+			await tap_action(JOY_BUTTON_A,KEY_ENTER)
+			await ticks(15)
 		w = current_scene
 		player = w.hero
 		check("CP01 R01",w.queen.is_on_floor() and w.story.seen.is_empty())

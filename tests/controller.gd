@@ -26,7 +26,7 @@ func stick(axis: JoyAxis, value: float) -> void:
 	Input.flush_buffered_events()
 
 func run() -> void:
-	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	change_scene_to_file("res://tests/fixtures/title.tscn")
 	await scene_changed
 	await ticks(6)
 	inputs = root.get_node("Controls")
@@ -131,6 +131,10 @@ func run() -> void:
 	await press(JOY_BUTTON_A)
 	await ticks(5)
 	check("P27 title",current_scene.name=="Title")
+	# Re-enter the developer fixture for the historic settings and sword-yard checks.
+	change_scene_to_file("res://tests/fixtures/title.tscn")
+	await scene_changed
+	await ticks(6)
 	button(JOY_BUTTON_DPAD_DOWN,true)
 	await ticks(14)
 	check("P28 repeat delay",root.gui_get_focus_owner().text=="Combat Test")
@@ -153,3 +157,23 @@ func run() -> void:
 	inputs.save()
 	print("Controller failures ",failures)
 	await finish_suite()
+
+func campaign_route() -> bool:
+	return OS.get_cmdline_user_args().has("--campaign-route")
+
+func start_campaign_segment(fresh := false) -> void:
+	var session = root.get_node("Campaign")
+	var folder := OS.get_environment("BB_ROUTE_DIR")
+	if not folder.begins_with("/tmp/bb-route."):
+		quit(2)
+		return
+	session.prefix = folder + "/slot-"
+	change_scene_to_file("res://scenes/main/title.tscn")
+	await scene_changed
+	await ticks(30)
+	await press(JOY_BUTTON_A)
+	await ticks(12)
+	for i in (3 if fresh else 1):
+		await press(JOY_BUTTON_A)
+	await ticks(30)
+	check("Route slot",session.active==1 and not session.failed,session.state.place)

@@ -51,14 +51,17 @@ func speak(stage: int) -> void:
 	check("Mission "+str(stage),w.quest.stage==stage and not paused,w.quest.stage)
 
 func run() -> void:
-	for use_pad in [true,false]:
+	for use_pad in ([true] if campaign_route() else [true,false]):
 		pad = use_pad
-		change_scene_to_file("res://scenes/main/title.tscn")
-		await scene_changed
-		await ticks(15)
-		for i in 6: await action(JOY_BUTTON_DPAD_DOWN,KEY_DOWN)
-		await action(JOY_BUTTON_A,KEY_ENTER)
-		await ticks(10)
+		if campaign_route():
+			await start_campaign_segment()
+		else:
+			change_scene_to_file("res://tests/fixtures/title.tscn")
+			await scene_changed
+			await ticks(15)
+			for i in 6: await action(JOY_BUTTON_DPAD_DOWN,KEY_DOWN)
+			await action(JOY_BUTTON_A,KEY_ENTER)
+			await ticks(10)
 		w = current_scene
 		player = w.hero
 		check("Q01 W02",w.name=="Chola" and w.quest.stage==0)

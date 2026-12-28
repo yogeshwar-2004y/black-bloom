@@ -2,6 +2,8 @@ extends CanvasLayer
 
 @export var in_game := false
 var ended := false
+var save_prompt := false
+var save_button: Button
 var roads := false
 var panel := VBoxContainer.new()
 var controls := VBoxContainer.new()
@@ -62,13 +64,16 @@ func _ready() -> void:
 	_label(panel,"───   ✧   ───",23,gold)
 	if in_game:
 		_button(panel,"Resume",_toggle)
-		_button(panel,"Restart Checkpoint" if get_parent().name=="Mountain" else "Restart Level",_restart)
-		if get_parent().name=="Mountain":
+		_button(panel,"Restart Checkpoint" if get_parent().name in ["Mountain","OtherBed"] else "Restart Level",_restart)
+		if get_parent().name=="Mountain" and not Campaign.active:
 			_button(panel,"Replay Guardian",func(): get_parent().replay_guardian())
 			panel.get_child(-1).hide()
 			_button(panel,"Replay Chapter",func(): get_parent().replay_chapter())
 			panel.get_child(-1).hide()
 		_button(panel,"Main Menu",_title)
+		if Campaign.active:
+			_button(panel,"Save checkpoint",_confirm_save)
+			save_button = panel.get_child(-1)
 	else:
 		_button(panel,"Movement Test",_start)
 		_button(panel,"Combat Test",_combat)
@@ -90,7 +95,7 @@ func _ready() -> void:
 		if get_tree().has_meta("recover_gate"):
 			_living.call_deferred()
 	else:
-		if get_parent().name not in ["Chola","Expedition","Mountain"]:
+		if get_parent().name not in ["Chola","Expedition","Mountain","OtherBed"]:
 			Soundscape.location({"SwordYard":"combat","Sanctum":"guardian"}.get(get_parent().name,"forest"))
 	if not in_game:
 		_button(panel,"Encounter Test",_forest)
@@ -298,13 +303,19 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	Controls.observe(event)
-	if in_game and not visible and get_parent().name in ["Chola","Expedition","Mountain"] and not get_parent().talk.pages.is_empty():
+	if in_game and not visible and get_parent().name in ["Chola","Expedition","Mountain","OtherBed"] and not get_parent().talk.pages.is_empty():
 		get_viewport().set_input_as_handled()
 		if event.is_action_pressed("ui_pause") and not event.is_action_pressed("ui_cancel"):
 			_toggle()
 		else:
 			get_parent().talk.input(event)
 		return
+	if save_prompt:
+		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("ui_pause"):
+			get_viewport().set_input_as_handled()
+			_cancel_save()
+			return
+		if event.is_action_pressed("restart"): return
 	if ended and (event.is_action_pressed("ui_pause") or event.is_action_pressed("ui_cancel")):
 		_title()
 		return
@@ -352,15 +363,44 @@ func _toggle() -> void:
 	if visible and unavailable(): return
 	if visible: interrupted = false
 	held = 0
-	if in_game and get_parent().name=="Mountain":
+	if in_game and get_parent().name=="Mountain" and not Campaign.active:
 		panel.get_child(5).visible = get_parent().seen.has(12)
 		panel.get_child(6).visible = get_parent().seen.has(12)
 	visible = not visible
-	get_tree().paused = visible or (in_game and get_parent().name in ["Chola","Expedition","Mountain"] and not get_parent().talk.pages.is_empty())
+	get_tree().paused = visible or (in_game and get_parent().name in ["Chola","Expedition","Mountain","OtherBed"] and not get_parent().talk.pages.is_empty())
 	Haptics.stop()
 	Soundscape.play("pause" if visible else "resume")
 	if visible:
 		panel.get_child(3).grab_focus()
+		_refresh()
+		if Campaign.failed: footer.text = "Checkpoint write failed. Check storage and save again."
+
+func _confirm_save() -> void:
+	held = 0
+	save_prompt = true
+	for child in panel.get_children():
+		if child is Button: child.hide()
+	panel.get_child(1).text = "Save progress?"
+	_button(panel,"Cancel",_cancel_save)
+	_button(panel,"Update current checkpoint",_write_save)
+	panel.get_child(-2).grab_focus()
+
+func _cancel_save() -> void:
+	held = 0
+	save_prompt = false
+	for i in 2:
+		var b := panel.get_child(-1)
+		panel.remove_child(b)
+		b.queue_free()
+	for child in panel.get_children(): child.show()
+	panel.get_child(1).text = "Paused"
+	save_button.grab_focus()
+	_refresh()
+
+func _write_save() -> void:
+	var ok := Campaign.save()
+	_cancel_save()
+	footer.text = "Checkpoint saved   ·   "+Campaign.describe(Campaign.state) if ok else "Save failed. Your previous checkpoint is safe."
 
 func _combat() -> void:
 	get_tree().change_scene_to_file("res://scenes/levels/phase_2_combat_test.tscn")
@@ -390,6 +430,9 @@ func _expedition() -> void:
 	get_tree().change_scene_to_file("res://scenes/levels/expedition.tscn")
 
 func _chola() -> void:
+	if Campaign.active:
+		Campaign.advance("sanctum")
+		return
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://scenes/levels/chola.tscn")
 
@@ -419,6 +462,7 @@ func result(won: bool) -> void:
 		panel.move_child(panel.get_child(-1),3)
 	settings.hide()
 	mix_button.hide()
+	if save_button: save_button.hide()
 	panel.get_child(4 if roads and not get_tree().has_meta("forest_run") else 3).grab_focus()
 	_refresh()
 

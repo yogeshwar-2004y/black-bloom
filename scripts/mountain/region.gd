@@ -40,6 +40,8 @@ func _ready() -> void:
 	if get_tree().has_meta("retry6"):
 		saved = get_tree().get_meta("retry6")
 		get_tree().remove_meta("retry6")
+	elif Campaign.active:
+		if Campaign.state.archive: saved = Archive.decode(Campaign.state.archive)
 	else:
 		saved = Archive.load_run()
 	if saved:
@@ -131,8 +133,20 @@ func _physics_process(dt: float) -> void:
 	var site := memory.focus()
 	if site>=0 and not seen.has(site): hint = use+memory.PROMPTS[site]
 	if gallery.above(): hint = gallery.hint()
-	if seen.has(12): hint = "The Forgotten Kingdom    ·    End of chapter     "+Controls.label("pause")+"   Menu"
+	if seen.has(12): hint = "Dawn    ·    A second bed beneath the palace     "+Controls.label("pause")+"   Menu"
 	if hero.traversal.vine and hero.position.y<196: hero.traversal.vine = false
+
+	if Campaign.active and seen.has(12):
+		hint = use+"Examine the stone palm" if x>=9800 else "Return to the open heart"
+		if Campaign.failed: hint = "Save failed. Check storage and try the palm again."
+
+const PALM = [
+	["Chola Queen","Wait. Look at the stone hand beneath the petals."],
+	["Arulvendan","One seed fell into it. The coat is whole. See the little white root pushing through?"],
+	["Chola Queen","It’s alive. Leave the flower where the springs can reach it. Is your cup dry?"],
+	["Arulvendan","Yes. I’ll carry the seed in it. My sister used to cup her hands like this to catch the first rain."],
+	["Chola Queen","That curve in the stone… I know it from the lotus arch. Come. We’ll go back by the coast."]
+]
 
 func checkpoint(x:int,y:int) -> void:
 	if saved and saved.point.x>=x: return
@@ -142,7 +156,11 @@ func checkpoint(x:int,y:int) -> void:
 func write_point(point:Vector2) -> void:
 	if hero.health.dead: return
 	saved = {"point":point,"seen":seen.duplicate(),"hp":hero.health.health,"base":base_hp,"wind":hero.traversal.wind,"root":hero.traversal.root}
-	save_error = not Archive.store_run(saved)
+	if Campaign.active:
+		Campaign.state.archive = Archive.encode(saved,Campaign.state.generation+1)
+		save_error = not Campaign.save()
+	else:
+		save_error = not Archive.store_run(saved)
 	if save_error: push_warning("Mountain checkpoint could not be written")
 
 func respawn() -> void:
@@ -171,7 +189,10 @@ func call_at(key:String,pos:Vector2,volume:float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("interact") or not hero.is_on_floor() or hero.combat.stage or hero.dodge.remaining>0: return
 	var site := memory.focus()
-	if gallery.above():
+	if Campaign.active and seen.has(12) and hero.position.x>=9800:
+		talk.begin(PALM,13)
+		get_tree().set_deferred("paused",true)
+	elif gallery.above():
 		gallery.touch()
 	elif site>=0 and not seen.has(site):
 		memory.read(site)
@@ -194,6 +215,9 @@ func finish(id: int) -> void:
 	hero.remove_meta("reading")
 	get_tree().set_deferred("paused",false)
 	if id<0: return
+	if id==13:
+		Campaign.take_return_road()
+		return
 	seen[id] = true
 	if id==12:
 		reveal_time = 2.4

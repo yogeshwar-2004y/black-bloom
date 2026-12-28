@@ -13,7 +13,7 @@ func run() -> void:
 	haptic.requested.connect(func(event,_device,motors):
 		pulses.append(event)
 		strengths.append(motors.y))
-	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	change_scene_to_file("res://tests/fixtures/title.tscn")
 	await scene_changed
 	await ticks(78)
 	check("A01 title",audio.current=="title" and audio.tracks.title.playing)

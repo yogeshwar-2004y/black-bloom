@@ -15,7 +15,7 @@ func bind_yard() -> void:
 	combat.attack_started.connect(func(s): stages.append(s))
 
 func run() -> void:
-	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	change_scene_to_file("res://tests/fixtures/title.tscn")
 	await scene_changed
 	await ticks(10)
 	await tap(KEY_DOWN)
@@ -131,7 +131,8 @@ func run() -> void:
 	await tap(KEY_ENTER)
 	await ticks(6)
 	check("C25",not is_instance_valid(combat) and current_scene.name=="Title")
-	await tap(KEY_ENTER)
+	change_scene_to_file("res://scenes/levels/phase_1_test_level.tscn")
+	await scene_changed
 	await ticks(6)
 	player = current_scene.get_node("Arulvendan")
 	combat = player.get_node("CombatController")

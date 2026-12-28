@@ -25,7 +25,7 @@ func duel() -> void:
 	check("Controller victory "+current_scene.name,foe.hp.health==0 and player.health.health>0,[foe.hp.health,player.health.health])
 
 func run() -> void:
-	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	change_scene_to_file("res://tests/fixtures/title.tscn")
 	await scene_changed
 	await ticks(28)
 	for i in 4:

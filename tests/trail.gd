@@ -35,7 +35,7 @@ func photo(file: String) -> void:
 		root.get_texture().get_image().save_png("/tmp/bb-"+file+".png")
 
 func run() -> void:
-	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
+	change_scene_to_file("res://tests/fixtures/title.tscn")
 	await scene_changed
 	await ticks(30)
 	check("T01",current_scene.name=="Title")
